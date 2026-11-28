@@ -25,7 +25,7 @@ small,.muted{font-size:10px;color:#cbb2c4}
 .login{max-width:360px;margin:70px auto;text-align:center;display:grid;gap:12px}
 .login form{display:grid;gap:10px}
 .dashboard{margin-top:14px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
 .tab{text-align:center;padding:10px;min-height:40px;display:grid;place-items:center;gap:4px}
 .tab.active{border-color:#edc5d6;background:#d4bac026}
 .tab strong{font-size:12px;color:#f5d1dd}
@@ -72,6 +72,14 @@ small,.muted{font-size:10px;color:#cbb2c4}
 .folder-list{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
 .folder-list button{font-size:10px;padding:4px 7px}
 @media(max-width:560px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.upload-fields,.thumb-tool .crop-controls{grid-template-columns:1fr}}
+#appearanceForm{display:grid;gap:12px;max-width:720px}
+.appearance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.appearance-group{display:grid;gap:7px;border:1px solid #dec4d140;border-radius:10px;padding:10px}
+#appearanceForm label{display:grid;gap:4px}
+.appearance-order{display:grid;gap:4px}
+.appearance-row{display:flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid #dec4d140;border-radius:7px}
+.appearance-row span{flex:1}.appearance-row button{padding:3px 8px;font-size:10px}
+@media(max-width:560px){.appearance-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -79,7 +87,7 @@ small,.muted{font-size:10px;color:#cbb2c4}
 <header class="top"><div><h1>dashboard</h1></div><button class="logout" id="logout" type="button" hidden>log out</button></header>
 <section class="login" id="login"><h2>log in</h2><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="admin password" required><button type="submit">unlock</button></form><p id="loginStatus" role="status"></p></section>
 <section class="dashboard" id="dashboard" hidden>
-<nav class="tabs" aria-label="admin sections"><button class="tab active" type="button" data-panel="guestbook"><strong>guestbook</strong></button><button class="tab" type="button" data-panel="playlist"><strong>playlist</strong></button><button class="tab" type="button" data-panel="art"><strong>art comments</strong></button><button class="tab" type="button" data-panel="uploads"><strong>art uploads</strong></button></nav>
+<nav class="tabs" aria-label="admin sections"><button class="tab active" type="button" data-panel="guestbook"><strong>guestbook</strong></button><button class="tab" type="button" data-panel="playlist"><strong>playlist</strong></button><button class="tab" type="button" data-panel="art"><strong>art comments</strong></button><button class="tab" type="button" data-panel="uploads"><strong>art uploads</strong></button><button class="tab" type="button" data-panel="appearance"><strong>site appearance</strong></button></nav>
 <section class="panel" id="panelGuestbook"><div class="panel-top"><h2>guestbook</h2><button type="button" data-reload="guestbook">refresh</button></div><iframe id="frameGuestbook" title="guestbook editor" loading="lazy"></iframe></section>
 <section class="panel" id="panelPlaylist" hidden><div class="panel-top"><h2>playlist</h2><button type="button" data-reload="playlist">refresh</button></div><iframe id="framePlaylist" title="playlist editor" loading="lazy"></iframe></section>
 <section class="panel" id="panelArt" hidden><div class="panel-top"><h2>art comments</h2><button id="artRefresh" type="button">refresh</button></div><select id="artFilter" class="art-filter" aria-label="filter artworks"><option value="">all artworks</option><option value="sona-teph">jamie & teph</option><option value="sona-feara">jamie & feara</option><option value="kemono-jamie">jamie kemonomimi!!</option><option value="kemono-jp">pen sketch & colouring pencils</option></select><div id="artList" class="art-list" aria-live="polite"></div><p class="status" id="artStatus" role="status"></p></section>
@@ -96,6 +104,18 @@ small,.muted{font-size:10px;color:#cbb2c4}
 <div class="actions"><button type="submit">upload artwork</button></div><p class="upload-status" id="uploadStatus" role="status"></p></form>
 <div class="upload-list" id="uploadList"></div><p class="upload-status" id="uploadListStatus" role="status"></p>
 </section>
+<section class="panel" id="panelAppearance" hidden>
+<div class="panel-top"><h2>site appearance</h2></div>
+<form id="appearanceForm">
+<div class="appearance-grid">
+<div class="appearance-group"><h2>terminal</h2><label>default theme<select id="terminalDefault"></select></label><span>theme order</span><div id="terminalOrder" class="appearance-order"></div></div>
+<div class="appearance-group"><h2>chat</h2><label>default theme<select id="chatDefault"></select></label><span>theme order</span><div id="chatOrder" class="appearance-order"></div></div>
+</div>
+<label>homepage message<input id="homeMessage" type="text" maxlength="200"></label>
+<div class="actions"><button id="appearanceSave" type="submit" disabled>save</button></div>
+<p id="appearanceStatus" role="status"></p>
+</form>
+</section>
 </section>
 </div>
 <script>
@@ -107,12 +127,13 @@ const logout = document.getElementById('logout');
 let password = sessionStorage.getItem(AUTH_KEY) || '';
 const artNames = {'sona-teph':'jamie & teph','sona-feara':'jamie & feara','kemono-jamie':'jamie kemonomimi!!','kemono-jp':'pen sketch & colouring pencils'};
 function openPanel(id){
-  for(const name of ['guestbook','playlist','art','uploads']) {
+  for(const name of ['guestbook','playlist','art','uploads','appearance']) {
     document.getElementById('panel'+name[0].toUpperCase()+name.slice(1)).hidden = name !== id;
     document.querySelector(`[data-panel="${name}"]`).classList.toggle('active',name===id);
   }
   if (id==='art') refreshArt();
   else if (id==='uploads') refreshUploads();
+  else if (id==='appearance') refreshAppearance();
   else {
     const frame = document.getElementById(id==='guestbook'?'frameGuestbook':'framePlaylist');
     if (!frame.getAttribute('src')) frame.src = id==='guestbook'?'../gb/':'../pl/';
@@ -141,6 +162,61 @@ document.getElementById('loginForm').addEventListener('submit',async event=>{
 logout.addEventListener('click',()=>{sessionStorage.removeItem(AUTH_KEY);password='';dashboard.hidden=true;login.hidden=false;logout.hidden=true;for(const id of ['frameGuestbook','framePlaylist'])document.getElementById(id).removeAttribute('src');});
 document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel)));
 document.querySelectorAll('[data-reload]').forEach(button=>button.addEventListener('click',()=>{const frame=document.getElementById(button.dataset.reload==='guestbook'?'frameGuestbook':'framePlaylist');frame.contentWindow?.location.reload();}));
+const appearanceForm=document.getElementById('appearanceForm');
+const appearanceSave=document.getElementById('appearanceSave');
+const appearanceStatus=document.getElementById('appearanceStatus');
+const appearanceLabels={Pastel:'pastel',Halloween:'halloween',Default:'animal crossing',paws:'paws',stars:'stars',original:'original'};
+let appearanceSettings=null;
+let appearanceRequest=0;
+function renderAppearanceOrder(kind){
+  const order=appearanceSettings[kind+'Order'];
+  const container=document.getElementById(kind+'Order');
+  container.replaceChildren();
+  order.forEach((name,index)=>{
+    const row=make('div',undefined,'appearance-row');
+    row.append(make('span',appearanceLabels[name]));
+    for(const [direction,label] of [[-1,'up'],[1,'down']]){
+      const button=make('button',label);button.type='button';button.disabled=index+direction<0||index+direction>=order.length;
+      button.addEventListener('click',()=>{
+        [order[index],order[index+direction]]=[order[index+direction],order[index]];
+        renderAppearanceOrder(kind);
+      });row.append(button);
+    }
+    container.append(row);
+  });
+}
+function renderAppearance(){
+  for(const kind of ['terminal','chat']){
+    const select=document.getElementById(kind+'Default');
+    select.replaceChildren(...appearanceSettings[kind+'Order'].map(name=>new Option(appearanceLabels[name],name)));
+    select.value=appearanceSettings[kind+'Default'];renderAppearanceOrder(kind);
+  }
+  document.getElementById('homeMessage').value=appearanceSettings.homeMessage;
+}
+async function refreshAppearance(){
+  if(!password)return;
+  const requestId=++appearanceRequest;
+  appearanceSave.disabled=true;appearanceStatus.textContent='loading...';
+  try{
+    const res=await fetch(`${API}/api/admin/site/appearance`,{headers:{Authorization:`Bearer ${password}`},cache:'no-store'});
+    if(!res.ok)throw new Error('could not load settings');
+    const data=await res.json();if(requestId!==appearanceRequest||!password)return;
+    appearanceSettings=data;renderAppearance();appearanceStatus.textContent='';appearanceSave.disabled=false;
+  }catch{if(requestId===appearanceRequest)appearanceStatus.textContent='could not load settings';}
+}
+appearanceForm.addEventListener('submit',async event=>{
+  event.preventDefault();if(!password||!appearanceSettings||appearanceSave.disabled)return;
+  appearanceSave.disabled=true;appearanceStatus.textContent='saving...';
+  const data={...appearanceSettings,terminalDefault:document.getElementById('terminalDefault').value,chatDefault:document.getElementById('chatDefault').value,homeMessage:document.getElementById('homeMessage').value.toLowerCase()};
+  const requestId=++appearanceRequest;
+  try{
+    const res=await fetch(`${API}/api/admin/site/appearance`,{method:'POST',headers:{Authorization:`Bearer ${password}`,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store'});
+    if(!res.ok)throw new Error('could not save settings');
+    const saved=await res.json();if(requestId!==appearanceRequest||!password)return;
+    appearanceSettings=saved;renderAppearance();appearanceStatus.textContent='saved';
+  }catch{if(requestId===appearanceRequest)appearanceStatus.textContent='could not save settings';}
+  finally{if(requestId===appearanceRequest&&password)appearanceSave.disabled=false;}
+});
 const artList=document.getElementById('artList');const artStatus=document.getElementById('artStatus');
 function make(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 async function refreshArt(){
