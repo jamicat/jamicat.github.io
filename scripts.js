@@ -310,7 +310,45 @@ function halloweenLetterText(text, offset = 0) {
   ).join('');
 }
 
-function applyTheme(themeName) {
+const siteAppearanceDefaults = { terminalDefault: 'Pastel', terminalOrder: ['Pastel', 'Halloween', 'Default'], chatDefault: 'paws', chatOrder: ['paws', 'stars', 'original'], homeMessage: 'happy halloween!!!' };
+let siteAppearance = siteAppearanceDefaults;
+function getSiteTheme() {
+  const saved = localStorage.getItem('theme');
+  return saved && Object.hasOwn(themes, saved) ? saved : siteAppearance.terminalDefault;
+}
+function orderSiteThemeMenus() {
+  const menu = document.getElementById('tooltip');
+  for (const name of siteAppearance.terminalOrder) {
+    const button = document.getElementById('theme' + name);
+    if (button && menu) menu.appendChild(button);
+  }
+  const chatMenu = document.getElementById('chatThemeMenu');
+  for (const name of siteAppearance.chatOrder) {
+    const button = chatMenu?.querySelector(`[data-chat-theme-choice="${name}"]`);
+    if (button) chatMenu.appendChild(button);
+  }
+}
+window.getSiteTheme = getSiteTheme;
+window.getSiteChatDefault = () => siteAppearance.chatDefault;
+window.orderSiteThemeMenus = orderSiteThemeMenus;
+async function loadSiteAppearance() {
+  try {
+    const response = await fetch('https://api.jmeow.co.uk/api/site/appearance', {cache:'no-store'});
+    if (!response.ok) return;
+    const data = await response.json();
+    const validOrder = (order, allowed) => Array.isArray(order) && order.length === allowed.length && new Set(order).size === allowed.length && order.every(value => allowed.includes(value));
+    if (!validOrder(data.terminalOrder, siteAppearanceDefaults.terminalOrder) || !validOrder(data.chatOrder, siteAppearanceDefaults.chatOrder) || !data.terminalOrder.includes(data.terminalDefault) || !data.chatOrder.includes(data.chatDefault) || typeof data.homeMessage !== 'string' || data.homeMessage.length > 200) return;
+    const previousTheme = getSiteTheme();
+    const previousMessage = siteAppearance.homeMessage;
+    siteAppearance = data;
+    orderSiteThemeMenus();
+    const currentTheme = getSiteTheme();
+    if (currentTheme !== previousTheme) applyTheme(currentTheme);
+    if (currentTheme !== previousTheme || previousMessage !== data.homeMessage) initTyped(currentTheme);
+    window.chat?.syncChatPastelTheme();
+  } catch {}
+}
+function applyTheme(themeName, savePreference = false) {
   const theme = themes[themeName];
   if (!theme) return console.warn(`theme not found: ${themeName}`);
 
@@ -533,7 +571,7 @@ if (toggleBtn) {
   el.classList.remove('text-blue-glow', 'text-pink-glow', 'text-red-glow', 'text-aquag-glow', 'text-cyan-glow', 'text-darkblue-glow', 'text-halloween-glow', 'text-halloween-glow-soft');
   el.classList.add(theme.glowPrimary);
 });
-  localStorage.setItem('theme', themeName);
+  if (savePreference) localStorage.setItem('theme', themeName);
 
   window.dispatchEvent(
     new CustomEvent(
@@ -674,7 +712,7 @@ submitButtons.forEach(btn => {
 }
 
 function updatePlayButtonTheme() {
-  const themeName = localStorage.getItem('theme') || 'Halloween';
+  const themeName = getSiteTheme();
   const theme = themes[themeName];
   const toggleBtn = document.getElementById('videoToggle');
   Object.values(themes).forEach(t => {
@@ -700,7 +738,7 @@ function initTyped(themeName = 'Halloween') {
   const glow = themes[themeName].glowPrimary || 'text-aquag-glow';
 
  const strings = [
-  `<span class="typed-paw-text theme-body text-sm mr-2">happy halloween!!!</span>`,
+  `<span class="typed-paw-text theme-body text-sm mr-2">${siteAppearance.homeMessage.replace(/[&<>"'`^]/g, ch => `&#${ch.charCodeAt(0)};`)}</span>`,
 ];
 
   typedInstance = new Typed('#typed', {
@@ -4894,32 +4932,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   catBtn.addEventListener('click', () => {
-    applyTheme('Cat');
+    applyTheme('Cat', true);
     initTyped('Cat');
     hideTooltip();
   });
   defaultBtn.addEventListener('click', () => {
-    applyTheme('Default');
+    applyTheme('Default', true);
     initTyped('Default');
     hideTooltip();
   });
   starsBtn.addEventListener('click', () => {
-    applyTheme('Stars');
+    applyTheme('Stars', true);
     initTyped('Stars');
     hideTooltip();
   });
   aeroBtn.addEventListener('click', () => {
-    applyTheme('Aero');
+    applyTheme('Aero', true);
     initTyped('Aero');
     hideTooltip();
   });
   halloweenBtn?.addEventListener('click', () => {
-    applyTheme('Halloween');
+    applyTheme('Halloween', true);
     initTyped('Halloween');
     hideTooltip();
   });
   pastelBtn?.addEventListener('click', () => {
-    applyTheme('Pastel');
+    applyTheme('Pastel', true);
     initTyped('Pastel');
     hideTooltip();
   });
@@ -5213,7 +5251,7 @@ function showArt() {
   setTerminalContent('<section id="artGallery" class="jami-gallery" aria-label="art gallery"></section>');
   jamiRenderArtGallery();
   jamiLoadUploadedArt();
-  applyTheme(localStorage.getItem('theme') || 'Halloween');
+  applyTheme(getSiteTheme());
 }
 
 function changeTyped3(newText) {
@@ -5398,7 +5436,7 @@ function siteFAQ() {
     aboutScroll.scrollTop = 0;
   }
 
-  const currentTheme = localStorage.getItem('theme') || 'Halloween';
+  const currentTheme = getSiteTheme();
   applyTheme(currentTheme);
 }
 
@@ -5439,7 +5477,7 @@ terminal.classList.add('sm:w-[600px]');
   `);
 
 
- const currentTheme = localStorage.getItem('theme') || 'Halloween';
+ const currentTheme = getSiteTheme();
  applyTheme(currentTheme);
 }
 
@@ -5447,7 +5485,7 @@ function somethingNew() {
   setTerminalContent(`
   `);
 
-  const currentTheme = localStorage.getItem('theme') || 'Halloween';
+  const currentTheme = getSiteTheme();
   applyTheme(currentTheme);
 }*/
 
@@ -5462,8 +5500,7 @@ function showGuestBook() {
   }
 
   const activeThemeName =
-    localStorage.getItem('theme') ||
-    'Halloween';
+    getSiteTheme();
 
   const activeTheme =
     themes[activeThemeName] ||
@@ -5766,7 +5803,7 @@ welcomeMessage.dataset.submitting = "true";
 welcomeMessage.textContent = "ദ്ദി◝ ⩊ ◜.ᐟ";
 
   setTimeout(() => {
-    if (localStorage.getItem('theme') === 'Pastel') {
+    if (getSiteTheme() === 'Pastel') {
       welcomeMessage.innerHTML = pastelFullText('/ᐠ > ˕ <マ♡!!');
     } else {
       welcomeMessage.textContent = '/ᐠ > ˕ <マ♡!!';
@@ -5823,13 +5860,13 @@ function connectGuestbookSocket() {
 connectGuestbookSocket();
 loadGuestbookComments();
 
-const currentTheme = localStorage.getItem('theme') || 'Halloween';
+const currentTheme = getSiteTheme();
 applyTheme(currentTheme);
 }
                                                           
 async function loadGuestbookComments() {
 
-  const themeName = localStorage.getItem('theme') || 'Halloween';
+  const themeName = getSiteTheme();
 
   fetchDiscordStatus();
 
@@ -6017,7 +6054,7 @@ terminal.classList.add('sm:w-[480px]');
 <button class="terminal-button theme-body text-xs" type="button" onclick="toggleHomepageChat()" aria-controls="chatWindow" aria-pressed="true">chat</button>
   </div>
 `);
-const currentTheme = localStorage.getItem('theme') || 'Halloween';
+const currentTheme = getSiteTheme();
 applyTheme(currentTheme);
 initTyped(currentTheme);
 }
@@ -6028,16 +6065,7 @@ tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
 
 function initializeSavedTheme() {
-  let savedTheme =
-    localStorage.getItem('theme');
-
-  if (!savedTheme || !themes[savedTheme]) {
-    savedTheme = 'Pastel';
-    localStorage.setItem(
-      'theme',
-      savedTheme
-    );
-  }
+  const savedTheme = getSiteTheme();
 
   applyTheme(savedTheme);
   initTyped(savedTheme);
@@ -6055,6 +6083,7 @@ function initializeSavedTheme() {
 }
 
 initializeSavedTheme();
+loadSiteAppearance();
 
 if (document.readyState === 'loading') {
   window.addEventListener(
@@ -6067,9 +6096,7 @@ if (document.readyState === 'loading') {
 
 window.addEventListener('chat-theme-change', () => {
   const activeSiteTheme =
-    localStorage.getItem('theme') ||
-    document.documentElement.getAttribute('data-theme') ||
-    'Halloween';
+    getSiteTheme();
 
   if (themes[activeSiteTheme]) {
     applyTheme(activeSiteTheme);
