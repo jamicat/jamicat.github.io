@@ -22421,14 +22421,10 @@ keepTitleBarInViewport() {
             : "";
 
     if (!nextTheme) {
-        nextTheme =
-            "paws";
-
-        localStorage.setItem(
-            "chat_theme",
-            nextTheme
-        );
+        nextTheme = window.getSiteChatDefault?.() || "paws";
     }
+
+    window.orderSiteThemeMenus?.();
 
     this.applyChatTheme(
         nextTheme,
@@ -25596,7 +25592,7 @@ keepTitleBarInViewport() {
 
 	applyCurrentTheme() {
     const themeName =
-        localStorage.getItem("theme") || "Stars";
+        window.getSiteTheme?.() || localStorage.getItem("theme") || "Pastel";
 
     if (typeof window.applyTheme === "function") {
         window.applyTheme(themeName);
