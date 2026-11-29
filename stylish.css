@@ -4722,10 +4722,10 @@ body:has(.lg-backdrop.in) .homepage-social-links {
   transform-origin: right center;
 }
 
-#terminalContent:has(> #buttonRow) > #typed {
+/*#terminalContent:has(> #buttonRow) > #typed {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
     padding: 0 !important;
-}
+}*/
