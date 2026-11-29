@@ -4721,3 +4721,11 @@ body:has(.lg-backdrop.in) .homepage-social-links {
   transform: scale(0.8);
   transform-origin: right center;
 }
+
+#terminalContent:has(> #buttonRow) > #typed {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
