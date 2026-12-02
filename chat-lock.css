@@ -1,0 +1,47 @@
+html body #chatWindow #mainChatLock[hidden] { display: none !important; }
+html body #chatWindow #mainChatLock {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2147483646 !important;
+    display: grid !important;
+    place-items: center;
+    background: rgba(8, 13, 22, .52) !important;
+    color: #e3e8f0 !important;
+    border-radius: inherit;
+    font: 12px/1.5 "Nunito", sans-serif !important;
+    text-shadow: none !important;
+    cursor: default;
+}
+html body #chatWindow #mainChatLock form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: min(180px, 85%);
+    padding: 14px;
+    background: rgba(12, 18, 28, .94) !important;
+    border: 1px solid rgba(255,255,255,.19) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 5px 18px #0003 !important;
+}
+html body #chatWindow #mainChatLock :is(input, button, span) {
+    font: inherit !important;
+    color: inherit !important;
+    text-shadow: none !important;
+    letter-spacing: normal !important;
+}
+html body #chatWindow #mainChatLock :is(input, button) {
+    background: rgba(255,255,255,.10) !important;
+    border: 1px solid rgba(128,128,128,.35) !important;
+    border-radius: 8px !important;
+    padding: 4px 8px !important;
+    width: 100%;
+    text-align: center;
+}
+html body #chatWindow #mainChatLock input::placeholder { color: inherit !important; opacity: .65; }
+html body #chatWindow #mainChatLock button:hover { background: rgba(255,255,255,.20) !important; }
+html body #chatWindow #mainChatLock button:disabled { opacity: .5; }
+html body #chatWindow[data-chat-theme="paws"] #mainChatLock { background: rgba(255,226,235,.52) !important; color: #97566b !important; font-family: "Nunito", sans-serif !important; }
+html body #chatWindow[data-chat-theme="paws"] #mainChatLock form { background: linear-gradient(145deg,#ffdfebf5,#fff0e9f5) !important; border-color: #fff6f9 !important; }
+html body #chatWindow[data-chat-theme="stars"] #mainChatLock { background: rgba(85,76,145,.43) !important; color: #fff !important; font-family: "JamiFredoka", "Fredoka", "Nunito", sans-serif !important; }
+html body #chatWindow[data-chat-theme="stars"] #mainChatLock form { background: linear-gradient(145deg,#bcb0e9f5,#8584c9f5) !important; border-color: #e9deff !important; }
