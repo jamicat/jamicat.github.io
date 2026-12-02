@@ -318,6 +318,7 @@ this.setupChatPastelThemeSync();
 this.restoreSettings();
 this.setupDiscordAuthentication();
 
+this.setupChatLock();
 this.setupAdminAuthentication();
 this.setupAvatarPicker();
 this.setupEmojiPicker();
@@ -1317,6 +1318,88 @@ document.addEventListener(
 	   
 	
 }
+setupChatLock() {
+    this.chatLocked = false;
+    this.chatLockRevision = -1;
+    this.chatLockInert = new Map();
+    const overlay = document.createElement("div");
+    overlay.id = "mainChatLock";
+    overlay.hidden = true;
+    overlay.innerHTML = `<form><span>chat locked</span><input type="password" aria-label="lock password" placeholder="password" autocomplete="off" required><button type="submit">unlock</button><span role="status"></span></form>`;
+    this.window.append(overlay);
+    this.chatLockOverlay = overlay;
+    const form = overlay.querySelector("form"), field = form.querySelector("input"), button = form.querySelector("button"), status = form.querySelector('[role="status"]');
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        const key = field.value;
+        field.value = "";
+        button.disabled = true;
+        status.textContent = "";
+        try {
+            const result = await this.requestChatLock(key, false);
+            if (!result.ok) status.textContent = result.error;
+        } catch { status.textContent = "could not unlock chat"; }
+        finally { button.disabled = false; }
+    });
+    const refresh = async () => {
+        try {
+            const result = await fetch(`${this.API}/api/chat/lock`, { cache: "no-store" });
+            if (result.ok) this.applyChatLock(await result.json());
+        } catch {}
+    };
+    this.refreshChatLock = refresh;
+    refresh();
+    setInterval(refresh, 15000);
+    new MutationObserver(() => {
+        if (this.chatLocked) this.freezeChatLockElements();
+    }).observe(this.window, { childList: true });
+}
+
+async requestChatLock(key, locked) {
+    const result = await fetch(`${this.API}/api/chat/lock`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, locked })
+    });
+    const state = await result.json();
+    if (result.ok) this.applyChatLock(state);
+    return { ok: result.ok, status: result.status, error: state.error || "could not change chat lock" };
+}
+
+freezeChatLockElements() {
+    const items = [...this.window.children, ...["avatarPicker", "emojiPickerContainer", "reactionEmojiPickerContainer", "emojiAnimationPickerContainer", "emojiPartyPickerContainer", "emojiPartyMenu", "emojiAnimationCombineMenu", "moderationMenu", "partyManager", "banManager", "savedRemixManager", "nameHistoryManager", "watchPartyVisualizerMenu", "chatThemeMenu", "chatTreeReveal", "watchPartyPanel"].map(key => this[key])];
+    for (const element of items) {
+        if (!(element instanceof HTMLElement) || element === this.chatLockOverlay || element.contains(this.chatLockOverlay)) continue;
+        if (!this.chatLockInert.has(element)) this.chatLockInert.set(element, element.inert);
+        element.inert = true;
+    }
+}
+
+applyChatLock(state) {
+    if (typeof state.locked !== "boolean" || !Number.isSafeInteger(state.revision) || state.revision < this.chatLockRevision) return;
+    this.chatLockRevision = state.revision;
+    if (this.chatLocked === state.locked) return;
+    this.chatLocked = state.locked;
+    if (state.locked) {
+        if (this.isMinimized) this.setMinimized(false);
+        for (const method of ["closeAvatarPicker", "closeEmojiPicker", "closeReactionPicker", "closeModerationMenu", "closeAdminManagers", "closeSavedRemixManager", "closeNameHistoryManager", "closeWatchPartyVisualizerMenu", "closeEmojiAnimationPicker", "closeEmojiAnimationCombineMenu", "closeEmojiPartyMenu", "closeEmojiPartyPicker", "closeChatTreeReveal"]) {
+            try { this[method]?.(); } catch {}
+        }
+        this.setChatThemeMenuOpen(false);
+        if (this.watchPartyOpen) { this.watchPartyOpen = false; this.renderWatchParty(); }
+        this.freezeChatLockElements();
+        this.chatLockOverlay.hidden = false;
+    } else {
+        this.chatLockOverlay.hidden = true;
+        this.chatLockOverlay.querySelector("input").value = "";
+        this.chatLockOverlay.querySelector('[role="status"]').textContent = "";
+        for (const [element, previous] of this.chatLockInert) element.inert = previous;
+        this.chatLockInert.clear();
+        this.sendPresence();
+    }
+}
+
 setupAdminAuthentication() {
     const title =
         this.window.querySelector(
@@ -1388,15 +1471,17 @@ setupAdminAuthentication() {
         return;
     }
 
-    const isValid =
-        await this.verifyAdminKey(
-            cleanedKey
-        );
-
+    const isValid = await this.verifyAdminKey(cleanedKey);
     if (!isValid) {
-        window.alert(
-            "incorrect admin key"
-        );
+        try {
+            const lock = await this.requestChatLock(cleanedKey, true);
+            if (lock.ok) return;
+            if (lock.status === 429 || lock.status === 503) {
+                window.alert(lock.error);
+                return;
+            }
+        } catch {}
+        window.alert("incorrect admin or lock key");
         return;
     }
 
@@ -13315,6 +13400,11 @@ connect() {
 
     try {
         const data = JSON.parse(event.data);
+
+        if (data.type === "chat-lock") {
+            this.applyChatLock(data);
+            return;
+        }
 
         console.log("chat websocket data:", data);
 
