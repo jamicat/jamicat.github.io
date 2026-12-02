@@ -1322,26 +1322,6 @@ setupChatLock() {
     this.chatLocked = false;
     this.chatLockRevision = -1;
     this.chatLockInert = new Map();
-    const overlay = document.createElement("div");
-    overlay.id = "mainChatLock";
-    overlay.hidden = true;
-    overlay.innerHTML = `<form><span>chat locked</span><input type="password" aria-label="lock password" placeholder="password" autocomplete="off" required><button type="submit">unlock</button><span role="status"></span></form>`;
-    this.window.append(overlay);
-    this.chatLockOverlay = overlay;
-    const form = overlay.querySelector("form"), field = form.querySelector("input"), button = form.querySelector("button"), status = form.querySelector('[role="status"]');
-    form.addEventListener("submit", async event => {
-        event.preventDefault();
-        if (button.disabled) return;
-        const key = field.value;
-        field.value = "";
-        button.disabled = true;
-        status.textContent = "";
-        try {
-            const result = await this.requestChatLock(key, false);
-            if (!result.ok) status.textContent = result.error;
-        } catch { status.textContent = "could not unlock chat"; }
-        finally { button.disabled = false; }
-    });
     const refresh = async () => {
         try {
             const result = await fetch(`${this.API}/api/chat/lock`, { cache: "no-store" });
@@ -1353,7 +1333,7 @@ setupChatLock() {
     setInterval(refresh, 15000);
     new MutationObserver(() => {
         if (this.chatLocked) this.freezeChatLockElements();
-    }).observe(this.window, { childList: true });
+    }).observe(this.window, { childList: true, subtree: true });
 }
 
 async requestChatLock(key, locked) {
@@ -1369,11 +1349,20 @@ async requestChatLock(key, locked) {
 
 freezeChatLockElements() {
     const items = [...this.window.children, ...["avatarPicker", "emojiPickerContainer", "reactionEmojiPickerContainer", "emojiAnimationPickerContainer", "emojiPartyPickerContainer", "emojiPartyMenu", "emojiAnimationCombineMenu", "moderationMenu", "partyManager", "banManager", "savedRemixManager", "nameHistoryManager", "watchPartyVisualizerMenu", "chatThemeMenu", "chatTreeReveal", "watchPartyPanel"].map(key => this[key])];
-    for (const element of items) {
-        if (!(element instanceof HTMLElement) || element === this.chatLockOverlay || element.contains(this.chatLockOverlay)) continue;
+    const allowed = [this.titleBar, this.minimizeButton, this.connectionStatus, this.window.querySelector("#chatTitle")].filter(Boolean);
+    const freeze = element => {
+        if (!(element instanceof HTMLElement)) return;
+        if (allowed.includes(element) && element !== this.titleBar) return;
+        if (element === this.titleBar || allowed.some(node => element.contains(node))) {
+            for (const child of element.children) freeze(child);
+            return;
+        }
         if (!this.chatLockInert.has(element)) this.chatLockInert.set(element, element.inert);
         element.inert = true;
-    }
+        element.classList.add("main-chat-lock-disabled");
+    };
+    for (const element of items) freeze(element);
+    if (this.connectionStatus && this.connectionStatus.textContent !== "locked") this.connectionStatus.textContent = "locked";
 }
 
 applyChatLock(state) {
@@ -1381,20 +1370,23 @@ applyChatLock(state) {
     this.chatLockRevision = state.revision;
     if (this.chatLocked === state.locked) return;
     this.chatLocked = state.locked;
+    this.window.classList.toggle("main-chat-locked", state.locked);
     if (state.locked) {
-        if (this.isMinimized) this.setMinimized(false);
+        window.jamiImageRemixEditor?.close();
+        this.cancelInlineEdit();
+        this.clearReplyTarget();
         for (const method of ["closeAvatarPicker", "closeEmojiPicker", "closeReactionPicker", "closeModerationMenu", "closeAdminManagers", "closeSavedRemixManager", "closeNameHistoryManager", "closeWatchPartyVisualizerMenu", "closeEmojiAnimationPicker", "closeEmojiAnimationCombineMenu", "closeEmojiPartyMenu", "closeEmojiPartyPicker", "closeChatTreeReveal"]) {
             try { this[method]?.(); } catch {}
         }
         this.setChatThemeMenuOpen(false);
         if (this.watchPartyOpen) { this.watchPartyOpen = false; this.renderWatchParty(); }
         this.freezeChatLockElements();
-        this.chatLockOverlay.hidden = false;
     } else {
-        this.chatLockOverlay.hidden = true;
-        this.chatLockOverlay.querySelector("input").value = "";
-        this.chatLockOverlay.querySelector('[role="status"]').textContent = "";
-        for (const [element, previous] of this.chatLockInert) element.inert = previous;
+        for (const [element, previous] of this.chatLockInert) {
+            element.inert = previous;
+            element.classList.remove("main-chat-lock-disabled");
+        }
+        if (this.connectionStatus) this.connectionStatus.textContent = this.isBanned ? "banned" : this.socket?.readyState === WebSocket.OPEN ? "online" : "reconnecting";
         this.chatLockInert.clear();
         this.sendPresence();
     }
@@ -1420,6 +1412,13 @@ setupAdminAuthentication() {
         }
     );
 
+    this.titleBar.addEventListener("dblclick", event => {
+        if (!this.chatLocked || title.contains(event.target) || event.target.closest("button")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        this.promptForAdminLogin();
+    });
+
     window.addEventListener("storage", event => {
         if (event.key !== "jami_chat_member_hidden") return;
         this.memberPresenceHidden = event.newValue === "true";
@@ -1443,7 +1442,7 @@ setupAdminAuthentication() {
 }
 	async promptForAdminLogin() {
     const key = window.prompt(
-        "enter the chat admin key:"
+        this.chatLocked ? "enter the chat lock key:" : "enter the chat admin key:"
     );
 
     if (key === null) {
@@ -1452,6 +1451,15 @@ setupAdminAuthentication() {
 
     const cleanedKey =
         key.trim();
+
+    if (this.chatLocked) {
+        if (!cleanedKey) return;
+        try {
+            const lock = await this.requestChatLock(cleanedKey, false);
+            if (!lock.ok) window.alert(lock.error);
+        } catch { window.alert("could not unlock chat"); }
+        return;
+    }
 
     if (cleanedKey.toLowerCase() === "h") {
         this.memberPresenceHidden = !this.memberPresenceHidden;
