@@ -4722,16 +4722,22 @@ body:has(.lg-backdrop.in) .homepage-social-links {
   transform-origin: right center;
 }
 
-/*#terminalContent:has(> #buttonRow) > #typed {
+#terminalContent:has(> #buttonRow) > #typed {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
     padding: 0 !important;
-}*/
+}
 
 .theme-pastel #terminal:not(.terminal-minimized) #typed3::before,
 .theme-pastel #terminal:not(.terminal-minimized) #typed3::after {
+    content: none;
+    display: none;
+}
+
+.theme-default #terminal:not(.terminal-minimized) #typed3::before,
+.theme-default #terminal:not(.terminal-minimized) #typed3::after {
     content: none;
     display: none;
 }
