@@ -312,6 +312,37 @@ function halloweenLetterText(text, offset = 0) {
 
 const siteAppearanceDefaults = { terminalDefault: 'Pastel', terminalOrder: ['Pastel', 'Halloween', 'Default'], chatDefault: 'paws', chatOrder: ['paws', 'stars', 'original'], homeMessage: 'happy halloween!!!' };
 let siteAppearance = siteAppearanceDefaults;
+let siteThemeImages = {};
+function applySiteThemeImages(themeName) {
+  const theme = themes[themeName];
+  if (!theme) return;
+  for (const [slot,id,original] of [['terminal','mainAvatar',theme.avatar],['guestbook','gbAvatar',theme.gbAvatar]]) {
+    const img = document.getElementById(id);
+    if (!img || !original) continue;
+    const config = siteThemeImages[themeName]?.[slot];
+    const url = typeof config?.url === 'string' && /^\/api\/site\/theme-images\/media\/(Pastel|Halloween|Default|Stars|Cat|Aero)\/(terminal|guestbook)\/[0-9a-f-]{36}\.png$/.test(config.url) ? 'https://api.jmeow.co.uk'+config.url : null;
+    const custom = config?.useDefault === false && url;
+    img.onerror = custom ? () => { img.onerror = null; img.src = original; } : null;
+    const src = custom || original;
+    if (img.getAttribute('src') !== src) img.src = src;
+    const rendering = ['auto','pixelated','crisp-edges'].includes(config?.rendering) ? config.rendering : '';
+    img.style.imageRendering = rendering === 'crisp-edges' && !CSS.supports('image-rendering','crisp-edges') ? 'pixelated' : rendering;
+    if (custom && themeName === 'Halloween') {
+      img.style.maxHeight = slot === 'terminal' ? '151px' : '150px';
+    } else img.style.maxHeight = '';
+  }
+}
+async function loadSiteThemeImages() {
+  try {
+    const response = await fetch('https://api.jmeow.co.uk/api/site/theme-images',{cache:'no-store'});
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!data || typeof data !== 'object') return;
+    siteThemeImages = data;
+    applySiteThemeImages(getSiteTheme());
+  } catch {}
+}
+
 function getSiteTheme() {
   const saved = localStorage.getItem('theme');
   return saved && Object.hasOwn(themes, saved) ? saved : siteAppearance.terminalDefault;
@@ -379,15 +410,7 @@ document.documentElement.classList.toggle(
   themeName === 'Halloween'
 );
 
-  const mainAvatar = document.getElementById('mainAvatar');
-  if (mainAvatar && theme.avatar) {
-    mainAvatar.src = theme.avatar;
-  }
-
-  const gbAvatar = document.getElementById('gbAvatar');
-  if (gbAvatar && theme.gbAvatar) {
-    gbAvatar.src = theme.gbAvatar;
-  }
+  applySiteThemeImages(themeName);
 
   document.querySelectorAll('.replyAvatar').forEach(img => {
     if (theme.replyAvatar) {
@@ -6084,6 +6107,7 @@ function initializeSavedTheme() {
 
 initializeSavedTheme();
 loadSiteAppearance();
+loadSiteThemeImages();
 
 if (document.readyState === 'loading') {
   window.addEventListener(
