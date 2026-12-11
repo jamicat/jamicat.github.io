@@ -3310,9 +3310,12 @@ if (wasAtBottom) {
 }
 
 async loadWatchParty() {
+    const revision = this.watchPartyRevision || 0;
+    const requestId = this.watchPartyLoadId = (this.watchPartyLoadId || 0) + 1;
+    const sentAt = Date.now();
     try {
         const response = await fetch(
-            `${this.API}/api/watchparty`
+            `${this.API}/api/watchparty`, { cache: "no-store" }
         );
 
         if (!response.ok) {
@@ -3324,6 +3327,8 @@ async loadWatchParty() {
         const result =
             await response.json();
 
+        window.watchPartyPlayer?.sampleClock?.(result.serverTime, sentAt, Date.now());
+        if ((this.watchPartyRevision || 0) !== revision || requestId !== this.watchPartyLoadId) return;
         if (!result.success) {
             throw new Error(
                 result.error ||
@@ -3352,7 +3357,7 @@ async loadWatchParty() {
                 result.state?.paused === true,
 
             pausedAt:
-                result.state?.pausedAt || null,
+                result.state?.pausedAt ?? null,
 
             queue:
                 Array.isArray(result.queue)
@@ -3372,17 +3377,6 @@ async loadWatchParty() {
             error
         );
 
-        this.watchParty = {
-            enabled: false,
-            currentVideoId: null,
-            currentIndex: 0,
-            startedAt: null,
-            paused: false,
-            pausedAt: null,
-            queue: []
-        };
-
-        this.renderWatchParty();
     }
 }
 
@@ -3791,8 +3785,7 @@ const playerState =
     window.watchPartyPlayer?.getState?.();
 
 const playerIsCurrentlyPlaying =
-    playerState?.mode === "watch-party" &&
-    playerState?.playing === true;
+    this.watchParty.enabled && !this.watchParty.paused && Boolean(this.watchParty.currentVideoId);
 
 const englishSubtitlesEnabled =
     playerState?.englishSubtitlesEnabled ===
@@ -4253,6 +4246,7 @@ const hasWatchPartyVideo =
             )}
         </span>
 
+        <button type="button" data-watch-party-resync class="watch-party-subtitles inline-flex h-4 shrink-0 items-center justify-center rounded border px-1 text-[7px] leading-none" title="resync your playback">resync</button>
         <button
             type="button"
             data-watch-party-subtitles
@@ -4837,6 +4831,14 @@ if (addForm) {
     );
 }
 
+const resyncButton = this.watchPartyPanel.querySelector("[data-watch-party-resync]");
+if (resyncButton) resyncButton.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    const accepted = window.watchPartyPlayer?.resync?.();
+    resyncButton.title = accepted ? "local resync requested" : "resync unavailable or cooling down";
+});
+
 const subtitlesButton =
     this.watchPartyPanel.querySelector(
         "[data-watch-party-subtitles]"
@@ -4883,26 +4885,8 @@ if (playButton) {
                 return;
             }
 
-            const playerState =
-                window.watchPartyPlayer?.getState?.();
-
-            const endpoint =
-                playerState?.playing
-                    ? "pause"
-                    : "play";
-
-            const body = {
-                clientId: this.clientId
-            };
-
-            if (
-                Number.isFinite(
-                    playerState?.currentTime
-                )
-            ) {
-                body.currentTime =
-                    playerState.currentTime;
-            }
+            const endpoint = this.watchParty.paused ? "play" : "pause";
+            const body = {clientId: this.clientId};
 
             try {
                 const response =
@@ -5371,10 +5355,7 @@ const targetTime =
 
 updateSeekPreview();
 
-window.watchPartyPlayer
-    ?.seekTo?.(
-        targetTime
-    );
+
 
         if (
             !Number.isFinite(targetTime) ||
@@ -5383,9 +5364,7 @@ window.watchPartyPlayer
             return;
         }
 
-		window.watchPartyPlayer?.seekTo?.(
-    targetTime
-);
+		
 		
         this.watchPartySeekBusy = true;
         progressInput.disabled = true;
@@ -5438,6 +5417,7 @@ window.watchPartyPlayer
             progressInput.disabled = false;
         } finally {
             this.watchPartySeekBusy = false;
+            progressInput.disabled = false;
         }
     };
 
@@ -5584,67 +5564,7 @@ if (
                     );
                 }
 
-                if (
-                    result?.success === true &&
-                    result?.switched === true &&
-                    typeof result.currentVideoId ===
-                        "string" &&
-                    result.currentVideoId
-                ) {
-                    const confirmedIndex =
-                        Number(result.currentIndex);
-
-                    const currentStateChanged =
-                        this.watchParty.currentVideoId !==
-                            previousVideoId ||
-                        this.watchParty.currentIndex !==
-                            previousIndex;
-
-                    const alreadyOnConfirmedState =
-                        this.watchParty.currentVideoId ===
-                            result.currentVideoId &&
-                        this.watchParty.currentIndex ===
-                            confirmedIndex;
-
-                    if (
-                        !currentStateChanged ||
-                        alreadyOnConfirmedState
-                    ) {
-                        const confirmedState = {
-                            ...this.watchParty,
-                            currentVideoId:
-                                result.currentVideoId,
-                            currentIndex:
-                                Number.isInteger(
-                                    confirmedIndex
-                                )
-                                    ? confirmedIndex
-                                    : 0,
-                            startedAt:
-                                Number.isFinite(
-                                    Number(
-                                        result.startedAt
-                                    )
-                                )
-                                    ? Number(
-                                        result.startedAt
-                                    )
-                                    : Date.now(),
-                            paused: false,
-                            pausedAt: null
-                        };
-
-                        this.watchParty =
-                            confirmedState;
-
-                        window.watchPartyPlayer
-                            ?.applyState?.(
-                                confirmedState
-                            );
-
-                        this.renderWatchParty();
-                    }
-                }
+                if (result?.success && this.socket?.readyState !== WebSocket.OPEN) await this.loadWatchParty();
 
             } catch (error) {
                 console.error(
@@ -13315,8 +13235,17 @@ connect() {
 
     this.socket = new WebSocket(socketUrl);
 
+    if (!this.watchPartyClockTimer) {
+        this.watchPartyClockTimer = setInterval(() => {
+            if (this.watchParty.enabled && !document.hidden) this.loadWatchParty();
+        }, 300000);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && this.watchParty.enabled) this.loadWatchParty();
+        });
+    }
     this.socket.addEventListener("open", () => {
     console.log("chat websocket connected");
+    this.loadWatchParty();
     this.eggHatchLastTickAt = null;
 
     if (this.connectionStatus) {
@@ -13483,6 +13412,7 @@ if (data.type === "motd") {
 }
 
 if (data.type === "watchparty-state") {
+    this.watchPartyRevision = (this.watchPartyRevision || 0) + 1;
     this.watchParty = {
         enabled:
             data.state?.enabled === true,
@@ -13504,7 +13434,7 @@ if (data.type === "watchparty-state") {
             data.state?.paused === true,
 
         pausedAt:
-            data.state?.pausedAt || null,
+            data.state?.pausedAt ?? null,
 
         queue:
             Array.isArray(data.queue)
