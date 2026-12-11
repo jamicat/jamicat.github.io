@@ -951,7 +951,7 @@ input[data-watch-party-url],
     #chatWatchPartyPanel[data-theme="rainbow"]
 [data-watch-party-resize-grip],
 #chatWatchPartyPanel[data-theme="rainbow"]
-[data-watch-party-subtitles],
+:is([data-watch-party-subtitles],[data-watch-party-resync]),
 
 #chatWatchPartyPanel[data-theme="rainbow"]
 [data-watch-party-subtitles-text],
@@ -1608,7 +1608,7 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel
-[data-watch-party-subtitles] {
+:is([data-watch-party-subtitles],[data-watch-party-resync]) {
     border-color:
         rgba(255, 255, 255, 0.12);
 
@@ -1622,7 +1622,7 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel
-[data-watch-party-subtitles]:hover {
+:is([data-watch-party-subtitles],[data-watch-party-resync]):hover {
     border-color:
         rgba(255, 255, 255, 0.28);
 
@@ -1634,7 +1634,7 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel
-[data-watch-party-subtitles][aria-pressed="true"] {
+:is([data-watch-party-subtitles],[data-watch-party-resync])[aria-pressed="true"] {
     border-color:
         rgba(255, 255, 255, 0.46);
 
@@ -1646,7 +1646,7 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel
-[data-watch-party-subtitles]:focus-visible {
+:is([data-watch-party-subtitles],[data-watch-party-resync]):focus-visible {
     outline:
         1px solid
         currentColor;
@@ -1664,7 +1664,7 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel
-[data-watch-party-subtitles][aria-pressed="true"]
+:is([data-watch-party-subtitles],[data-watch-party-resync])[aria-pressed="true"]
 [data-watch-party-subtitles-badge] {
     border-color:
         rgba(255, 255, 255, 0.65);
@@ -1681,7 +1681,7 @@ input[data-watch-party-url]::placeholder{
 ):not(
     [data-theme="rainbow"]
 )
-[data-watch-party-subtitles] {
+:is([data-watch-party-subtitles],[data-watch-party-resync]) {
     border-color:
         rgba(
             var(--watch-party-accent-rgb),
@@ -1706,7 +1706,7 @@ input[data-watch-party-url]::placeholder{
 ):not(
     [data-theme="rainbow"]
 )
-[data-watch-party-subtitles]:hover {
+:is([data-watch-party-subtitles],[data-watch-party-resync]):hover {
     border-color:
         rgba(
             var(--watch-party-accent-rgb),
@@ -1731,7 +1731,7 @@ input[data-watch-party-url]::placeholder{
 ):not(
     [data-theme="rainbow"]
 )
-[data-watch-party-subtitles][aria-pressed="true"] {
+:is([data-watch-party-subtitles],[data-watch-party-resync])[aria-pressed="true"] {
     border-color:
         var(--watch-party-accent);
 
@@ -1770,7 +1770,7 @@ input[data-watch-party-url]::placeholder{
 ):not(
     [data-theme="rainbow"]
 )
-[data-watch-party-subtitles][aria-pressed="true"]
+:is([data-watch-party-subtitles],[data-watch-party-resync])[aria-pressed="true"]
 [data-watch-party-subtitles-badge] {
     border-color:
         var(--watch-party-accent);
@@ -1783,7 +1783,7 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel[data-theme="rainbow"]
-[data-watch-party-subtitles] {
+:is([data-watch-party-subtitles],[data-watch-party-resync]) {
     border: 1px solid transparent;
 
     background:
@@ -1818,13 +1818,13 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel[data-theme="rainbow"]
-[data-watch-party-subtitles]:hover {
+:is([data-watch-party-subtitles],[data-watch-party-resync]):hover {
     color:
         rgba(255, 255, 255, 0.95);
 }
 
 #chatWatchPartyPanel[data-theme="rainbow"]
-[data-watch-party-subtitles][aria-pressed="true"] {
+:is([data-watch-party-subtitles],[data-watch-party-resync])[aria-pressed="true"] {
     box-shadow:
         0 0 9px rgba(255, 59, 48, 0.13),
         0 0 12px rgba(10, 132, 255, 0.13),
@@ -1876,7 +1876,7 @@ input[data-watch-party-url]::placeholder{
 }
 
 #chatWatchPartyPanel[data-theme="rainbow"]
-[data-watch-party-subtitles][aria-pressed="true"]
+:is([data-watch-party-subtitles],[data-watch-party-resync])[aria-pressed="true"]
 [data-watch-party-subtitles-badge] {
     border-color: transparent;
 
