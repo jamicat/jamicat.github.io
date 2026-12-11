@@ -2131,7 +2131,64 @@ document.addEventListener(
   { once: true }
 );
 
+const partySync = { clockOffset: 0, clockRtt: Infinity, clockSampleAt: 0, stableSince: 0, nextCorrection: 0, attempts: 0, samples: 0, rate: 1, rateUntil: 0, rateFailures: 0, drift: null, reason: "idle", blocked: false, buffering: false, pendingSeek: false, lastSeek: 0 };
+function partyClockSample(serverTime, sentAt, receivedAt) {
+  const rtt = receivedAt - sentAt;
+  if (!Number.isFinite(serverTime) || !Number.isFinite(rtt) || rtt < 0 || rtt > 4000) return;
+  if (rtt <= partySync.clockRtt * 1.5 || Date.now() - partySync.clockSampleAt > 120000) {
+    partySync.clockOffset = serverTime - (sentAt + receivedAt) / 2;
+    partySync.clockRtt = rtt;
+    partySync.clockSampleAt = Date.now();
+  }
+}
+function partyTargetTime() {
+  const s = watchPartyState;
+  let target = s.paused ? (s.pausedAt ?? 0) : s.startedAt == null ? 0 : (Date.now() + partySync.clockOffset - s.startedAt) / 1000;
+  const duration = player?.getDuration?.();
+  if (Number.isFinite(duration) && duration > 0 && loadedVideoId === s.currentVideoId) target = Math.min(target, duration);
+  return Math.max(0, target);
+}
+function partyRate(rate = 1) {
+  if (partySync.rate === rate && (rate !== 1 || !playerReady || player?.getPlaybackRate?.() === 1)) return;
+  try { player?.setPlaybackRate?.(rate); } catch {}
+  partySync.rate = rate;
+  if (rate === 1) partySync.rateUntil = 0;
+}
+function partyReset(reason) {
+  partyRate();
+  Object.assign(partySync, {stableSince: 0, nextCorrection: performance.now() + 5000, attempts: 0, samples: 0, rateFailures: 0, drift: null, reason, blocked: false, buffering: false, pendingSeek: false, lastSeek: 0});
+}
+function partySeek(target, reason, automatic = false) {
+  partyRate();
+  player.seekTo(target, true);
+  const now = performance.now();
+  partySync.lastSeek = now;
+  partySync.stableSince = 0;
+  partySync.samples = 0;
+  partySync.pendingSeek = false;
+  partySync.attempts = automatic ? Math.min(4, partySync.attempts + 1) : 0;
+  partySync.nextCorrection = now + (automatic ? Math.min(60000, 15000 * 2 ** (partySync.attempts - 1)) : 5000);
+  partySync.reason = reason;
+}
+function partyLocalResync() {
+  if (!playerReady || !player || !watchPartyState.enabled || !watchPartyState.currentVideoId) return false;
+  const now = performance.now();
+  if (partySync.lastSeek && now - partySync.lastSeek < 3000) return false;
+  partySync.blocked = false;
+  if (player.getPlayerState?.() === YT.PlayerState.BUFFERING && !watchPartyState.paused) {
+    partySync.pendingSeek = true;
+    partySync.reason = "waiting for buffering";
+    return true;
+  }
+  partySeek(partyTargetTime(), "manual resync");
+  if (watchPartyState.paused) player.pauseVideo();
+  else player.playVideo();
+  return true;
+}
+
 function applyWatchPartyState(state) {
+  const previous = watchPartyState;
+
   const previousEnabled =
     watchPartyState.enabled;
 
@@ -2151,9 +2208,7 @@ function applyWatchPartyState(state) {
         : 0,
 
     startedAt:
-      Number.isFinite(
-        Number(state?.startedAt)
-      )
+      state?.startedAt != null && Number.isFinite(Number(state.startedAt))
         ? Number(state.startedAt)
         : null,
 
@@ -2161,9 +2216,7 @@ function applyWatchPartyState(state) {
       state?.paused === true,
 
     pausedAt:
-      Number.isFinite(
-        Number(state?.pausedAt)
-      )
+      state?.pausedAt != null && Number.isFinite(Number(state.pausedAt))
         ? Number(state.pausedAt)
         : null,
 
@@ -2226,7 +2279,7 @@ if (
 }
 
   if (!watchPartyState.enabled) {
-    if (previousEnabled) setVideoBackdropPlaying(false);
+    if (previousEnabled) { partyReset("idle"); setVideoBackdropPlaying(false); }
     const leavingWatchParty =
         previousEnabled === true;
 
@@ -2247,168 +2300,95 @@ if (
     watchPartyState.currentVideoId;
 
   if (!videoId) {
-    loadActiveVideo({
-      force: true
-    });
-
+    if (previousVideoId || previousEnabled !== true) {
+      partyReset("empty queue");
+      loadActiveVideo({ force: true });
+    }
     return;
   }
-
-  const videoChanged =
-    previousVideoId !== videoId ||
-    previousEnabled !== true ||
-    loadedVideoId !== videoId;
-
-  const pausedTime =
-    Number.isFinite(
-      watchPartyState.pausedAt
-    )
-      ? Math.max(
-          0,
-          watchPartyState.pausedAt
-        )
-      : 0;
-
-  const playingTime =
-    Number.isFinite(
-      watchPartyState.startedAt
-    )
-      ? Math.max(
-          0,
-          (
-            Date.now() -
-            watchPartyState.startedAt
-          ) / 1000
-        )
-      : 0;
-
-  const targetTime =
-    watchPartyState.paused
-      ? pausedTime
-      : playingTime;
-
- if (videoChanged) {
+  const videoChanged = previousVideoId !== videoId || previousEnabled !== true || loadedVideoId !== videoId;
+  const timelineChanged = previous.startedAt !== watchPartyState.startedAt || previous.pausedAt !== watchPartyState.pausedAt || previous.paused !== watchPartyState.paused;
+  if (videoChanged) {
+    partyReset("loading video");
+    const targetTime = watchPartyState.paused ? Math.max(0, watchPartyState.pausedAt ?? 0) : Math.max(0, watchPartyState.startedAt == null ? 0 : (Date.now() + partySync.clockOffset - watchPartyState.startedAt) / 1000);
     loadedVideoId = videoId;
     setPoster(videoId);
-
-    player.loadVideoById({
-        videoId,
-        startSeconds: targetTime
-    });
-
     if (watchPartyState.paused) {
-        setVideoBackdropPlaying(false);
-        player.pauseVideo();
-        updatePlaybackIcons(false);
+      player.cueVideoById({videoId, startSeconds: targetTime});
+      setVideoBackdropPlaying(false);
+      updatePlaybackIcons(false);
     } else {
-        player.playVideo();
-        updatePlaybackIcons(true);
+      player.loadVideoById({videoId, startSeconds: targetTime});
     }
-
     return;
-}
-
-  const actualTime =
-    typeof player.getCurrentTime ===
-      "function"
-      ? player.getCurrentTime()
-      : 0;
-
-  if (
-    Number.isFinite(actualTime) &&
-    Math.abs(
-      actualTime - targetTime
-    ) > 1.5
-  ) {
-    player.seekTo(
-      targetTime,
-      true
-    );
   }
-
+  if (!timelineChanged) return;
+  partyReset("room playback changed");
+  const target = partyTargetTime();
+  const actual = player.getCurrentTime?.();
+  const playerState = player.getPlayerState?.();
   if (watchPartyState.paused) {
+    if (playerState !== YT.PlayerState.PAUSED && playerState !== YT.PlayerState.CUED) player.pauseVideo();
+    if (!Number.isFinite(actual) || Math.abs(actual - target) > 0.3) {
+      if (playerState === YT.PlayerState.CUED) player.cueVideoById({videoId, startSeconds: target});
+      else { partySeek(target, "room seek"); player.pauseVideo(); }
+    }
     setVideoBackdropPlaying(false);
-    player.pauseVideo();
     updatePlaybackIcons(false);
   } else {
-    player.playVideo();
-    updatePlaybackIcons(true);
+    if (!Number.isFinite(actual) || Math.abs(actual - target) > 0.3) {
+      if (playerState === YT.PlayerState.BUFFERING) partySync.pendingSeek = true;
+      else partySeek(target, "room seek");
+    }
+    if (playerState !== YT.PlayerState.PLAYING && playerState !== YT.PlayerState.BUFFERING) player.playVideo();
   }
 }
 
 function correctWatchPartyDrift() {
-  if (
-    !player ||
-    !playerReady ||
-    playbackMode !== "watch-party" ||
-    !watchPartyState.enabled ||
-    watchPartyState.paused ||
-    !watchPartyState.currentVideoId ||
-    !Number.isFinite(
-      watchPartyState.startedAt
-    )
-  ) {
+  if (!player || !playerReady || playbackMode !== "watch-party" || !watchPartyState.enabled || watchPartyState.paused || !watchPartyState.currentVideoId || watchPartyState.startedAt == null) return;
+  const now = performance.now();
+  const state = player.getPlayerState?.();
+  if (state !== YT.PlayerState.PLAYING) {
+    partyRate();
+    partySync.stableSince = 0;
+    partySync.samples = 0;
+    if (state === YT.PlayerState.BUFFERING) { partySync.buffering = true; partySync.reason = "buffering"; }
     return;
   }
-
-  if (
-    typeof player.getCurrentTime !==
-      "function" ||
-    typeof player.seekTo !==
-      "function"
-  ) {
+  if (!partySync.stableSince) partySync.stableSince = now;
+  if (partySync.buffering) { partySync.buffering = false; partySync.reason = "recovering"; }
+  const target = partyTargetTime();
+  const actual = player.getCurrentTime?.();
+  if (!Number.isFinite(actual)) return;
+  const drift = target - actual;
+  const duration = player.getDuration?.();
+  if (duration > 0 && target >= duration - 0.5) { partyRate(); return; }
+  partySync.drift = drift;
+  if (partySync.rate !== 1 && now >= partySync.rateUntil && player.getPlaybackRate?.() !== partySync.rate) partySync.rateFailures++;
+  if (partySync.rate !== 1 && (Math.abs(drift) < 0.7 || now >= partySync.rateUntil || Math.sign(drift) !== Math.sign(partySync.rate - 1))) partyRate();
+  if (now - partySync.stableSince < 5000 || now < partySync.nextCorrection) return;
+  if (partySync.pendingSeek) { partySeek(target, "manual resync"); return; }
+  if (Math.abs(drift) < 1) {
+    partySync.samples = 0;
+    partySync.attempts = 0;
+    partySync.reason = "in sync";
     return;
   }
-
-  const playerState =
-    typeof player.getPlayerState ===
-      "function"
-      ? player.getPlayerState()
-      : null;
-
-  if (
-    playerState !==
-    YT.PlayerState.PLAYING
-  ) {
-    return;
-  }
-
-  const expectedTime =
-    Math.max(
-      0,
-      (
-        Date.now() -
-        watchPartyState.startedAt
-      ) / 1000
-    );
-
-  const actualTime =
-    player.getCurrentTime();
-
-  if (!Number.isFinite(actualTime)) {
-    return;
-  }
-
-  const drift =
-    expectedTime - actualTime;
-
-  if (Math.abs(drift) <= 0.75) {
-    return;
-  }
-
-  console.debug(
-    "correcting watch party drift:",
-    {
-      expectedTime,
-      actualTime,
-      drift
+  if (++partySync.samples < 2) return;
+  if (Math.abs(drift) <= 3) {
+    const rate = drift > 0 ? 1.25 : 0.75;
+    if (partySync.rate !== 1) return;
+    if (partySync.rateFailures < 1 && (player.getAvailablePlaybackRates?.() || []).includes(rate)) {
+      partyRate(rate);
+      partySync.rateUntil = now + 8000;
+      partySync.nextCorrection = now + 10000;
+      partySync.samples = 0;
+      partySync.reason = "gentle correction";
+      return;
     }
-  );
-
-  player.seekTo(
-    expectedTime,
-    true
-  );
+    if (Math.abs(drift) < 1.5) return;
+  }
+  partySeek(target, "automatic resync", true);
 }
 
 function startWatchPartySyncLoop() {
@@ -2419,7 +2399,7 @@ function startWatchPartySyncLoop() {
   watchPartySyncTimer =
   window.setInterval(
     correctWatchPartyDrift,
-    1000
+    2000
   );
 }
 
@@ -2488,76 +2468,7 @@ player =
             savedVolume;
     }
 
-    const rebuildState =
-        pendingPlayerRebuildState;
-
     pendingPlayerRebuildState = null;
-
-    if (
-        rebuildState &&
-        playbackMode === "watch-party" &&
-        watchPartyState.enabled === true &&
-        rebuildState.videoId
-    ) {
-        loadedVideoId =
-            rebuildState.videoId;
-
-        setPoster(
-            rebuildState.videoId
-        );
-
-        window.watchPartyPlayer?.setVideoMode?.(
-            loungeLocalStorage.getItem(
-                "watch_party_video_mode"
-            ) || "cinematic"
-        );
-
-        if (rebuildState.wasPlaying) {
-            player.loadVideoById({
-                videoId:
-                    rebuildState.videoId,
-
-                startSeconds:
-                    rebuildState.currentTime
-            });
-
-            player.playVideo();
-            updatePlaybackIcons(true);
-        } else {
-            setVideoBackdropPlaying(false);
-            player.cueVideoById({
-                videoId:
-                    rebuildState.videoId,
-
-                startSeconds:
-                    rebuildState.currentTime
-            });
-
-            updatePlaybackIcons(false);
-
-            const posterEl =
-                document.getElementById(
-                    "videoPoster"
-                );
-
-            const iframeEl =
-                document.getElementById(
-                    "background-video-iframe"
-                );
-
-            if (posterEl) {
-                posterEl.style.opacity =
-                    "1";
-            }
-
-            if (iframeEl) {
-                iframeEl.style.opacity =
-                    "0";
-            }
-        }
-
-        return;
-    }
 
     if (watchPartyState.enabled) {
         applyWatchPartyState(
@@ -2571,7 +2482,21 @@ player =
     }
 },
 
+          onAutoplayBlocked: () => {
+            if (watchPartyState.enabled) { partySync.blocked = true; partySync.reason = "autoplay blocked - select resync"; }
+          },
           onStateChange: event => {
+            if (watchPartyState.enabled && !suppressPlayerEvents) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                if (!partySync.stableSince) partySync.stableSince = performance.now();
+                partySync.blocked = false;
+              } else {
+                partySync.stableSince = 0;
+                partySync.samples = 0;
+                partyRate();
+                if (event.data === YT.PlayerState.BUFFERING) { partySync.buffering = true; partySync.reason = "buffering"; }
+              }
+            }
             if (suppressPlayerEvents) {
               return;
             }
@@ -2659,6 +2584,8 @@ if (
         "watch-party" &&
     watchPartyState.currentVideoId
 ) {
+    const endedDuration = player.getDuration?.();
+    if (watchPartyState.paused || player.getVideoData?.()?.video_id !== watchPartyState.currentVideoId || (endedDuration > 0 && partyTargetTime() < endedDuration - 4)) return;
     if (
         watchPartyAutomaticNextPending
     ) {
@@ -3704,6 +3631,11 @@ const watchPartyVisualizers = (() => {
 window.watchPartyVisualizers = watchPartyVisualizers;
 
 window.watchPartyPlayer = {
+  sampleClock: partyClockSample,
+  resync: partyLocalResync,
+  getSyncDiagnostics() {
+    return {reason: partySync.reason, drift: partySync.drift, clockOffset: partySync.clockOffset, clockRtt: Number.isFinite(partySync.clockRtt) ? partySync.clockRtt : null, buffering: partySync.buffering, autoplayBlocked: partySync.blocked, rate: partySync.rate, correctionAttempts: partySync.attempts, cooldownSeconds: Math.max(0, Math.ceil((partySync.nextCorrection - performance.now()) / 1000))};
+  },
  applyState(state) {
   currentWatchPartyState = state;
   applyWatchPartyState(state);
