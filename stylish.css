@@ -4741,3 +4741,31 @@ body:has(.lg-backdrop.in) .homepage-social-links {
     content: none;
     display: none;
 }
+
+
+html.theme-doodle #terminal #mainAvatar.avatar-icon,
+html.theme-doodle #guestBookWindow #gbAvatar.avatar-icon2 {
+  display:block;
+  width:auto;
+  height:176px;
+  max-width:130px;
+  max-height:176px;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+  image-rendering:auto;
+  flex:0 0 auto;
+  transform:none!important;
+  filter:none!important;
+  transition:none;
+}
+html.theme-doodle #guestBookWindow #gbAvatar.avatar-icon2 {max-width:110px;}
+html.theme-doodle #terminal.terminal-minimized #mainAvatar {display:none;}
+@media(max-width:640px), (max-height:500px) and (pointer:coarse) {
+  html.theme-doodle #terminal #mainAvatar.avatar-icon,
+  html.theme-doodle #guestBookWindow #gbAvatar.avatar-icon2 {
+    height:136px;
+    max-height:136px;
+    max-width:100px;
+  }
+}
