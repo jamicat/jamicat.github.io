@@ -175,7 +175,7 @@ document.querySelectorAll('[data-reload]').forEach(button=>button.addEventListen
 const appearanceForm=document.getElementById('appearanceForm');
 const appearanceSave=document.getElementById('appearanceSave');
 const appearanceStatus=document.getElementById('appearanceStatus');
-const appearanceLabels={Pastel:'pastel',Halloween:'halloween',Default:'animal crossing',Doodle:'doodle',paws:'paws',stars:'stars',original:'original'};
+const appearanceLabels={Pastel:'pastel',Halloween:'halloween',Default:'animal crossing',paws:'paws',stars:'stars',original:'original'};
 let appearanceSettings=null;
 let appearanceRequest=0;
 function renderAppearanceOrder(kind){
@@ -211,6 +211,10 @@ async function refreshAppearance(){
     const res=await fetch(`${API}/api/admin/site/appearance`,{headers:{Authorization:`Bearer ${password}`},cache:'no-store'});
     if(!res.ok)throw new Error('could not load settings');
     const data=await res.json();if(requestId!==appearanceRequest||!password)return;
+    if (Array.isArray(data.terminalOrder) && data.terminalOrder.includes('Doodle')) {
+      data.terminalOrder=data.terminalOrder.filter(name=>name!=='Doodle');
+      if(data.terminalDefault==='Doodle')data.terminalDefault='Pastel';
+    }
     appearanceSettings=data;renderAppearance();appearanceStatus.textContent='';appearanceSave.disabled=false;
   }catch{if(requestId===appearanceRequest)appearanceStatus.textContent='could not load settings';}
 }
@@ -468,6 +472,6 @@ document.getElementById('artRefresh').addEventListener('click',refreshArt);
 document.getElementById('artFilter').addEventListener('change',refreshArt);
 if(password){verify(password).then(ok=>{if(ok)showDashboard();else{sessionStorage.removeItem(AUTH_KEY);password='';}}).catch(()=>{sessionStorage.removeItem(AUTH_KEY);password='';});}
 </script>
-<script src="theme-images.js?v=doodle-2"></script>
+<script src="theme-images.js?v=3"></script>
 </body>
 </html>
