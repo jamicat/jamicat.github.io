@@ -43,8 +43,9 @@ color: #fff6ff !important;
   background: rgba(255, 246, 255, 0.055) !important;
 }
 
-.theme-doodle #welcomeMessage {
-color: #d8bdc8 !important;
+.theme-doodle #guestBookWindow #welcomeMessage {
+  color:#fff!important;
+  text-shadow:none!important;
 }
 
 .theme-doodle #name,
@@ -715,9 +716,9 @@ html.theme-doodle body { background-color:#34394c; }
 .theme-doodle #terminal:not(.terminal-minimized) #typed3,
 .theme-doodle #typed2 {color:var(--doodle-rose)!important;text-shadow:none!important;font-family:"DynaPuff",Nunito,sans-serif!important;}
 .theme-doodle #terminal:not(.terminal-minimized) #typed3::before,
-.theme-doodle #guestBookWindow #typed2::before {content:"✧";color:#d8a2b9;font-size:.46em;position:static;display:inline-block;margin-right:6px;transform:rotate(-11deg);}
+.theme-doodle #guestBookWindow #typed2::before {content:none!important;display:none!important;}
 .theme-doodle #terminal:not(.terminal-minimized) #typed3::after,
-.theme-doodle #guestBookWindow #typed2::after {content:"";display:block;width:88%;height:5px;margin:1px auto 0;border-bottom:2px solid rgba(241,196,217,.62);border-radius:50%;transform:rotate(-3deg);}
+.theme-doodle #guestBookWindow #typed2::after {content:"";display:block;width:88%;height:5px;margin:1px auto 0;border-bottom:2px solid var(--doodle-apricot);border-radius:50%;transform:rotate(-3deg);}
 .theme-doodle #terminalContent #typed {background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
 .theme-doodle #typed, .theme-doodle #typed span,.theme-doodle .typed-paw-text {color:var(--doodle-ink)!important;text-shadow:none!important;}
 .theme-doodle .terminal-button,.theme-doodle .guestbook-submit,.theme-doodle #tooltip button {color:var(--doodle-rose)!important;text-shadow:none!important;}
@@ -804,6 +805,7 @@ html.theme-doodle[data-chat-theme="original"] .jami-remix-editor,html.theme-dood
 .theme-doodle #guestBookWindow #typed2::after {position:relative;inset:auto;}
 .theme-doodle :is(#terminal,#guestBookWindow,#guestbookComments,#discordStatus) .text-halloween-glow {color:var(--doodle-rose);text-shadow:none;}
 .theme-doodle :is(#terminal,#guestBookWindow,#guestbookComments) .text-halloween-glow-soft {color:var(--doodle-muted);text-shadow:none;}
+/* Keep transfer interactions intact, while matching their frames to the notebook. */
 html.theme-doodle[data-chat-theme="original"] :is(.jami-transfer-window,.jami-program-message) {
   background:var(--doodle-panel);border-color:var(--doodle-line);color:var(--doodle-ink);
   border-radius:7px;box-shadow:var(--doodle-shadow);
@@ -816,6 +818,7 @@ html.theme-doodle[data-chat-theme="original"] .jami-transfer-progress-fill {back
   --jg-text:#faf0ed;--jg-muted:#e1e8fa;--jg-accent:#f1c4d9;--jg-border:rgba(213,227,249,.40);--jg-frame:rgba(214,230,255,.10);
 }
 
+/* Restore colour to the original artwork and site imagery. */
 .theme-doodle #discordAvatar,
 .theme-doodle #tillyVideoTrigger img,
 .theme-doodle #letterMakerTrigger img {filter:none!important;}
@@ -835,8 +838,6 @@ html.theme-doodle[data-chat-theme="original"] .jami-transfer-progress-fill {back
 .theme-doodle #guestBookWindow :is(#name,#message) {border-radius:8px;}
 .theme-doodle #guestbookComments > .gb-entry {background:rgba(214,230,255,.055)!important;}
 
-.theme-doodle #terminal:not(.terminal-minimized) #typed3::before,
-.theme-doodle #guestBookWindow #typed2::before,
 .theme-doodle .local-playlist-track.is-playing::before {color:var(--doodle-apricot)!important;}
 .theme-doodle .jami-gallery .jami-gallery-card[data-paw-tone="1"] .jami-gallery-paw {color:var(--doodle-lavender)!important;}
 .theme-doodle .jami-gallery .jami-gallery-card[data-paw-tone="2"] .jami-gallery-paw {color:var(--doodle-apricot)!important;}
@@ -870,6 +871,7 @@ html.theme-doodle[data-chat-theme="original"] #chatWindow[data-chat-theme="origi
   }
 }
 
+/* Keep the home message white. */
 .theme-doodle #terminal #typed,
 .theme-doodle #terminal #typed span,
 .theme-doodle #terminal #typed .typed-paw-text {
