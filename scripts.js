@@ -150,7 +150,7 @@ const themes = {
   Doodle: {
     glowPrimary: 'text-halloween-glow', glowSecondary: 'text-halloween-glow-soft',
     typedOverride: 'text-zinc-300', typed2Text: 'guestbook!', typed3Text: 'Jamie',
-    avatar: 'doodle-terminal.png', gbAvatar: 'doodle-guestbook.png',
+    avatar: 'doodle-terminal.png?v=2', gbAvatar: 'doodle-guestbook.png?v=2',
     headingFont: '"DynaPuff"', bodyFont: 'Nunito',
     buttonColor: 'bg-transparent hover:bg-white/5', buttonTextColor: 'text-zinc-300 hover:text-white',
     aboutButtonStyle: 'bg-transparent hover:bg-white/5 text-zinc-300 hover:text-white',
