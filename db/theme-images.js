@@ -6,7 +6,7 @@
     Stars: ['pixel cat','g1.gif','pbcat.gif'],
     Cat: ['starcat','haato1.png','haatowing.png'],
     Aero: ['sky','acl.png','aclolly.png'],
-    Doodle: ['doodle','doodle-terminal.png','doodle-guestbook.png']
+    Doodle: ['doodle','doodle-terminal.png?v=2','doodle-guestbook.png?v=2']
   };
   const slots = ['terminal','guestbook'];
   const container = document.getElementById('themeImageSettings');
@@ -31,6 +31,7 @@
   }
   function release() { previews.forEach(url => URL.revokeObjectURL(url)); previews = []; }
   function boxSize(theme, slot) {
+    if (theme === 'Doodle') return slot === 'terminal' ? [130,176] : [110,176];
     if (slot === 'terminal') return theme === 'Halloween' ? [138,151] : [130,151];
     return theme === 'Halloween' ? [124,150] : [110,150];
   }
