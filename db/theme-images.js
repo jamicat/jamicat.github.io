@@ -5,7 +5,8 @@
     Default: ['animal crossing','acl.png','aclolly.png'],
     Stars: ['pixel cat','g1.gif','pbcat.gif'],
     Cat: ['starcat','haato1.png','haatowing.png'],
-    Aero: ['sky','acl.png','aclolly.png']
+    Aero: ['sky','acl.png','aclolly.png'],
+    Doodle: ['doodle','doodle-terminal.png','doodle-guestbook.png']
   };
   const slots = ['terminal','guestbook'];
   const container = document.getElementById('themeImageSettings');
@@ -153,7 +154,12 @@
       const res=await fetch(root,{headers:{Authorization:`Bearer ${credential}`},cache:'no-store'});
       if(!res.ok)throw new Error('could not load theme images');
       const data=await res.json();if(id!==generation||credential!==password)return;
-      settings=data;render();status.textContent='';
+      settings=data;
+      // Do not expose unsupported image slots until the Worker has been updated.
+      const previous=selector.value;
+      selector.replaceChildren(...Object.entries(definitions).filter(([key])=>settings[key]).map(([key,value])=>new Option(value[0],key)));
+      if(settings[previous])selector.value=previous;
+      render();status.textContent='';
     }catch(error){if(id===generation&&credential===password)status.textContent=error.message||'could not load theme images';}
     finally{if(id===generation&&credential===password)setBusy(false);}
   };
