@@ -147,6 +147,20 @@ window.jamiLoadScript = jamiLoadScript;
 window.jamiLoadStylesheet = jamiLoadStylesheet;
 
 const themes = {
+  Doodle: {
+    glowPrimary: 'text-halloween-glow', glowSecondary: 'text-halloween-glow-soft',
+    typedOverride: 'text-zinc-300', typed2Text: 'guestbook!', typed3Text: 'Jamie',
+    avatar: 'doodle-terminal.png', gbAvatar: 'doodle-guestbook.png',
+    headingFont: '"DynaPuff"', bodyFont: 'Nunito',
+    buttonColor: 'bg-transparent hover:bg-white/5', buttonTextColor: 'text-zinc-300 hover:text-white',
+    aboutButtonStyle: 'bg-transparent hover:bg-white/5 text-zinc-300 hover:text-white',
+    iconColor: 'text-zinc-300 hover:text-white', hoverRing: 'hover:ring-zinc-300',
+    galaxyActive: 'text-white', galaxyInactive: 'text-zinc-400',
+    playActive: 'text-white', playInactive: 'text-zinc-300',
+    terminalColor: 'doodle-terminal', terminal2Bg: 'doodle-terminal', gwterminalBg: 'doodle-terminal',
+    borderColor: 'rgba(210,175,192,.55)', shadowColor: 'none'
+  },
+
   Halloween: {
     glowPrimary: 'text-halloween-glow',
     glowSecondary: 'text-halloween-glow-soft',
@@ -310,7 +324,7 @@ function halloweenLetterText(text, offset = 0) {
   ).join('');
 }
 
-const siteAppearanceDefaults = { terminalDefault: 'Pastel', terminalOrder: ['Pastel', 'Halloween', 'Default'], chatDefault: 'paws', chatOrder: ['paws', 'stars', 'original'], homeMessage: 'happy halloween!!!' };
+const siteAppearanceDefaults = { terminalDefault: 'Pastel', terminalOrder: ['Pastel', 'Halloween', 'Default', 'Doodle'], chatDefault: 'paws', chatOrder: ['paws', 'stars', 'original'], homeMessage: 'happy halloween!!!' };
 let siteAppearance = siteAppearanceDefaults;
 let siteThemeImages = {};
 function applySiteThemeImages(themeName) {
@@ -320,7 +334,7 @@ function applySiteThemeImages(themeName) {
     const img = document.getElementById(id);
     if (!img || !original) continue;
     const config = siteThemeImages[themeName]?.[slot];
-    const url = typeof config?.url === 'string' && /^\/api\/site\/theme-images\/media\/(Pastel|Halloween|Default|Stars|Cat|Aero)\/(terminal|guestbook)\/[0-9a-f-]{36}\.png$/.test(config.url) ? 'https://api.jmeow.co.uk'+config.url : null;
+    const url = typeof config?.url === 'string' && /^\/api\/site\/theme-images\/media\/(Pastel|Halloween|Default|Stars|Cat|Aero|Doodle)\/(terminal|guestbook)\/[0-9a-f-]{36}\.png$/.test(config.url) ? 'https://api.jmeow.co.uk'+config.url : null;
     const custom = config?.useDefault === false && url;
     img.onerror = custom ? () => { img.onerror = null; img.src = original; } : null;
     const src = custom || original;
@@ -368,6 +382,10 @@ async function loadSiteAppearance() {
     if (!response.ok) return;
     const data = await response.json();
     const validOrder = (order, allowed) => Array.isArray(order) && order.length === allowed.length && new Set(order).size === allowed.length && order.every(value => allowed.includes(value));
+    // A pre-doodle Worker can still supply the previous three-theme ordering.
+    if (validOrder(data.terminalOrder, siteAppearanceDefaults.terminalOrder.filter(name => name !== 'Doodle'))) {
+      data.terminalOrder = [...data.terminalOrder, 'Doodle'];
+    }
     if (!validOrder(data.terminalOrder, siteAppearanceDefaults.terminalOrder) || !validOrder(data.chatOrder, siteAppearanceDefaults.chatOrder) || !data.terminalOrder.includes(data.terminalDefault) || !data.chatOrder.includes(data.chatDefault) || typeof data.homeMessage !== 'string' || data.homeMessage.length > 200) return;
     const previousTheme = getSiteTheme();
     const previousMessage = siteAppearance.homeMessage;
@@ -410,6 +428,7 @@ document.documentElement.classList.toggle(
   themeName === 'Halloween'
 );
 
+  document.documentElement.classList.toggle('theme-doodle', themeName === 'Doodle');
   applySiteThemeImages(themeName);
 
   document.querySelectorAll('.replyAvatar').forEach(img => {
@@ -4872,6 +4891,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const aeroBtn = document.getElementById('themeAero');
   const halloweenBtn = document.getElementById('themeHalloween');
   const pastelBtn = document.getElementById('themePastel');
+  document.getElementById('themeDoodle')?.addEventListener('click', () => {
+    applyTheme('Doodle', true);
+    initTyped('Doodle');
+    hideTooltip();
+  });
 
   changeThemeBtn.addEventListener('click', (e) => {
     e.stopPropagation(); 
