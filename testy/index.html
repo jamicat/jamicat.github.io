@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Jamie ✦ moonlit playground</title>
+<link rel="stylesheet" href="moon.css">
+<link rel="icon" href="media/chibi1.png">
+<script defer src="moon.js"></script>
+</head>
+<body>
+<header><div class="pill"><button data-do="mute" aria-label="Mute" id="mute">♫</button><button data-do="play" aria-label="Play or pause" class="play">▶</button><button data-do="next" aria-label="Next track">⏭</button></div>
+<button class="pill preview" data-do="help">✧　testy • local preview</button>
+<div class="social">
+<a href="https://discord.com/users/160899636637204482" target="_blank" rel="noreferrer" aria-label="Discord"><svg viewBox="0 0 32 32"><path d="M7 6L12 4l1 2h6l1-2 5 2q5 7 5 17l-7 4-2-3 3-2q-8 4-16 0l3 2-2 3-7-4Q2 13 7 6"/><g fill="#20203b"><ellipse cx="11" cy="16" rx="2.5" ry="3"/><ellipse cx="21" cy="16" rx="2.5" ry="3"/></g></svg></a>
+<a href="https://steamcommunity.com/id/jmiie" target="_blank" rel="noreferrer" aria-label="Steam"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><g fill="#20203b"><path d="M0 14l11 5 6-8 6 6-11 7L0 18"/><circle cx="21" cy="12" r="6"/><circle cx="11" cy="21" r="4"/></g><g fill="none" stroke="currentColor"><circle cx="21" cy="12" r="4"/><circle cx="11" cy="21" r="3"/></g></svg></a>
+</div></header>
+<button id="dog" data-do="tilly"><img src="media/tilly.png" alt="Tilly"><span>doggy vids!!</span></button>
+<main>
+<section id="music" class="panel side">
+<div class="bar"><b>♫　moon radio</b><i class="cat"></i><button data-do="music" aria-label="Minimise music">−</button></div>
+<div class="player">
+<div class="track"><div class="cover"></div><div><strong id="title"></strong><small id="artist">testy • music box</small></div><button data-do="love" aria-label="Favourite song" id="love">♡</button></div>
+<input type="range" min="0" max="100" value="0" id="seek" aria-label="Seek"><small class="row"><span id="elapsed">0:00</span><span id="duration"></span></small>
+<div class="transport"><button data-do="prev" aria-label="Previous track">⏮</button><button class="play" data-do="play" aria-label="Play or pause">▶</button><button data-do="next" aria-label="Next track">⏭</button><button data-do="loop" id="loop" aria-label="Repeat">↻</button><input id="volume" type="range" value="60" aria-label="Volume"></div>
+<div class="row listhead">playlist <label>＋ add audio<input id="files" type="file" accept="audio/*" multiple hidden></label></div>
+<div id="songs"></div></div>
+</section>
+<section id="home" class="panel">
+<div class="bar"><button data-do="skin" aria-label="Change colour palette" title="Change colours">☾</button><button data-do="reset" title="Reset window positions" aria-label="Reset window positions">⟲</button></div>
+<div class="hero"><button data-do="wave" aria-label="Say hi to Jamie"><img id="fox" src="media/chibi1.png" alt="Jamie"></button><div><h1>Jamie</h1><p id="bio">guh nuh ugh muh wuh nuh uh</p></div></div>
+<div class="divider">✧</div>
+<nav>
+<button data-do="gallery"><svg viewBox="0 0 48 48"><g transform="rotate(-10 24 24)"><rect x="5" y="9" width="37" height="29" rx="4"/><circle cx="16" cy="18" r="4"/><path d="M6 34l11-9 6 5 8-10 11 12"/></g></svg>gallery</button>
+<button data-do="music"><svg viewBox="0 0 48 48"><path d="M15 36V11l25-6v26M15 18l25-6"/><ellipse cx="9" cy="36" rx="6" ry="5"/><ellipse cx="34" cy="31" rx="6" ry="5"/></svg>music player</button>
+<button data-do="book"><svg viewBox="0 0 48 48"><path d="M24 13Q15 6 3 10v27q12-4 21 3 9-7 21-3V10Q33 6 24 13v27M9 17l9 1m-9 6 9 1m12-7 9-2m-9 9 9-2"/></svg>guestbook</button>
+<button data-do="chat"><svg viewBox="0 0 48 48"><path d="M10 34C-9 15 17 1 33 8c20 8 11 31-10 29l-13 6z"/><path stroke-width="4" d="M15 22h.2m8 0h.2m8 0h.2"/></svg>chat</button>
+</nav>
+</section>
+<section class="panel side" id="chat"><div class="bar"><b>cat chat  ฅ</b><small>●　local only</small><button data-do="chat" aria-label="Minimise chat">−</button></div>
+<div class="motd">message of the day　<strong>guh nuh ugh muh wuh nuh uh</strong></div>
+<div id="log" aria-live="polite"><div id="sleep"><i class="cat"></i><strong>nobody online</strong><small>try a message here ♡</small></div></div>
+<form id="talk"><button type="button" data-do="emoji" aria-label="Add a cat face">ฅ</button><input required maxlength="400" placeholder="type a message…" aria-label="Chat message"><button aria-label="Send locally">➜</button></form></section>
+</main>
+<footer><button class="pill status" data-do="wave"><img src="media/chibi1.png" alt=""><span>jmiie<small>Idle</small></span></button><button id="mail" data-do="mail">send me mail!</button><button class="pill" data-do="reset">✧ reset</button></footer>
+<dialog><button id="close" aria-label="Close">×</button><article></article></dialog>
+<div id="notice" role="status"></div>
+</body></html>
