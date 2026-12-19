@@ -38,7 +38,7 @@ html.mobile-site #mobileSiteNav {
   background: var(--desktop-paper, #292b32);
   color: var(--desktop-ink, #f5f0e1);
   border-top: 2px solid var(--desktop-line, #879d82);
-  font-family: "Site Fredoka", sans-serif;
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif);
   box-shadow: 0 -2px 0 rgba(0,0,0,.12);
 }
 html.mobile-site #mobileSiteNav button {
@@ -53,7 +53,7 @@ html.mobile-site #mobileSiteNav button {
   border-radius: 4px;
   background: transparent;
   color: inherit;
-  font: 500 12px/1.15 "Site Fredoka", sans-serif;
+  font: 500 12px/1.15 var(--site-body-family, "Site Fredoka", sans-serif);
   text-align: center;
   touch-action: manipulation;
 }
