@@ -34,7 +34,6 @@
 })();
 
 
-// Independent heading preference for each existing website theme.
 (() => {
   const root = document.documentElement;
   const themes = ['Pastel', 'Halloween', 'Default'];
@@ -43,16 +42,26 @@
   function currentTheme() {
     return root.dataset.theme || 'Pastel';
   }
-  function refresh() {
+  function refresh(override) {
     const theme = currentTheme();
     let selected = themes.includes(theme) ? 'fredoka' : 'original';
     try {
       const saved = localStorage.getItem(key + theme);
       if (themes.includes(theme) && choices.includes(saved)) selected = saved;
     } catch {}
+    if (themes.includes(theme) && choices.includes(override)) selected = override;
     root.dataset.siteHeading = selected;
     const menu = document.getElementById('siteHeadingFont');
-    if (menu) menu.value = selected;
+    if (menu) {
+      const original = menu.querySelector('option[value="original"]');
+      const fink = menu.querySelector('option[value="fink"]');
+      if (original) {
+        original.textContent = theme === 'Default' ? 'fink' : 'dynapuff';
+        original.hidden = theme === 'Default' && selected === 'fink';
+      }
+      if (fink) fink.hidden = theme === 'Default' && selected !== 'fink';
+      menu.value = selected;
+    }
   }
   root.dataset.siteHeading = 'fredoka';
   window.addEventListener('site-theme-change', refresh);
@@ -65,6 +74,7 @@
       if (!themes.includes(theme) || !choices.includes(menu.value)) return;
       root.dataset.siteHeading = menu.value;
       try { localStorage.setItem(key + theme, menu.value); } catch {}
+      refresh(menu.value);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
