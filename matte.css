@@ -897,3 +897,11 @@ html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2,#terminalM
 html.theme-pastel body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-heart,.local-playlist-transport button,.local-playlist-volume svg,.local-playlist-jamie-heart) {
   color: #80385f !important;
 }
+
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatBanManagerButton,#chatPartyManagerButton,#chatMembersToggle,#chatThemeButton) {
+  color: var(--desktop-ink) !important;
+  text-shadow: none !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatBanManagerButton,#chatPartyManagerButton,#chatMembersToggle,#chatThemeButton):is(:hover,:focus-visible) {
+  color: var(--desktop-accent) !important;
+}
