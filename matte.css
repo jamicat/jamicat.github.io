@@ -1195,3 +1195,60 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
   font-family: "Fink", serif;
   font-weight: 400;
 }
+
+html.theme-pastel {
+  --desktop-title-first: #f6d98b;
+  --desktop-title-second: #9fc8ea;
+  --desktop-title-shadow: #6c84a4;
+}
+html.theme-halloween {
+  --desktop-title-first: #e1e2e9;
+  --desktop-title-second: #b5bac8;
+  --desktop-title-shadow: #1b1d23;
+}
+html.theme-default {
+  --desktop-title-first: #cde1b6;
+  --desktop-title-second: #efd3a2;
+  --desktop-title-shadow: #28362f;
+}
+#chatWindow #chatTitle .chat-title-wordmark,
+#chatWindow #chatTitle .chat-title-wordmark span {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+  text-shadow: inherit !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitle {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: .035em !important;
+  white-space: nowrap;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-cat {
+  color: var(--desktop-title-first) !important;
+  text-shadow: 1px 2px 0 var(--desktop-title-shadow) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-chat {
+  color: var(--desktop-title-second) !important;
+  text-shadow: 1px 2px 0 var(--desktop-title-shadow) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow #localPlaylistCat {
+  font-family: "Nunito", "DejaVu Sans", sans-serif !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow #localPlaylistCat .local-playlist-cat-edge {
+  color: var(--desktop-title-second) !important;
+  text-shadow: 1px 1px 0 var(--desktop-title-shadow) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow #localPlaylistCat .local-playlist-cat-face {
+  color: var(--desktop-title-first) !important;
+  text-shadow: 1px 1px 0 var(--desktop-title-shadow) !important;
+}
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitle {
+  font-size: 14px !important;
+}
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow #localPlaylistCat {
+  font-size: 14px;
+}

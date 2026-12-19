@@ -392,7 +392,7 @@ transition-[height] duration-200
                     text-white text-pink-glow
                 "
             >
-                cat chat
+                <span class="chat-title-wordmark"><span class="chat-title-cat">cat</span> <span class="chat-title-chat">chat</span><span class="chat-title-unread"></span></span>
             </span>
 
            <div class="flex items-center gap-3">
@@ -9368,10 +9368,13 @@ updateUnreadDisplay() {
         return;
     }
 
-    this.chatTitle.textContent =
-        this.unreadCount > 0
-            ? `cat chat (${this.unreadCount})`
-            : "cat chat";
+    const unread = this.chatTitle.querySelector(".chat-title-unread");
+    const suffix = this.unreadCount > 0 ? ` (${this.unreadCount})` : "";
+    if (unread) {
+        unread.textContent = suffix;
+    } else {
+        this.chatTitle.textContent = `cat chat${suffix}`;
+    }
 }
 	
 
