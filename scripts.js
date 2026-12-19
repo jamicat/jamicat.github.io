@@ -354,6 +354,8 @@ function orderSiteThemeMenus() {
     const button = document.getElementById('theme' + name);
     if (button && menu) menu.appendChild(button);
   }
+  const headingOptions = document.getElementById('siteHeadingOptions');
+  if (menu && headingOptions) menu.appendChild(headingOptions);
   const chatMenu = document.getElementById('chatThemeMenu');
   for (const name of siteAppearance.chatOrder) {
     const button = chatMenu?.querySelector(`[data-chat-theme-choice="${name}"]`);
@@ -1016,6 +1018,7 @@ mainTerminal?.setAttribute(
 
 interact('#terminal').draggable({
   allowFrom: '.drag-area',
+  ignoreFrom: '#siteHeadingOptions',
   inertia: true,
   modifiers: [
     interact.modifiers.restrictRect({
@@ -6445,143 +6448,75 @@ function applyLetterMakerLayout(index = letterMakerState.index) {
   }
 }
 
-function initializeLetterMakerDrag(
-  handle,
-  block,
-  layoutKey
-) {
-  const paper =
-    document.getElementById(
-      'letterMakerPaper'
-    );
+function initializeLetterMakerDrag(handle, block, layoutKey) {
+  const paper = document.getElementById('letterMakerPaper');
+  if (!handle || !block || !paper) return;
+  let active = false;
 
-  if (!handle || !block || !paper) {
-    return;
-  }
+  handle.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || active) return;
+    event.preventDefault();
+    event.stopPropagation();
 
-  handle.addEventListener(
-    'pointerdown',
-    event => {
-      if (event.button !== 0) {
-        return;
-      }
+    const paperRect = paper.getBoundingClientRect();
+    const blockRect = block.getBoundingClientRect();
+    const startLeft = blockRect.left - paperRect.left;
+    const startTop = blockRect.top - paperRect.top;
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const maxLeft = Math.max(0, paperRect.width - blockRect.width);
+    const maxTop = Math.max(0, paperRect.height - blockRect.height);
+    const pointerId = event.pointerId;
+    const templateIndex = letterMakerState.index;
+    const layout = letterMakerState.layouts[templateIndex];
+    let pending = null;
+    let frame = 0;
+    active = true;
+    block.classList.add('is-dragging');
+    try { handle.setPointerCapture(pointerId); }
+    catch { active = false; block.classList.remove('is-dragging'); return; }
 
-      event.preventDefault();
-      event.stopPropagation();
-
-      const paperRect =
-        paper.getBoundingClientRect();
-
-      const blockRect =
-        block.getBoundingClientRect();
-
-      const startLeft =
-        blockRect.left - paperRect.left;
-
-      const startTop =
-        blockRect.top - paperRect.top;
-
-      const startX = event.clientX;
-      const startY = event.clientY;
-
-      const maxLeft = Math.max(
-        0,
-        paperRect.width - blockRect.width
-      );
-
-      const maxTop = Math.max(
-        0,
-        paperRect.height - blockRect.height
-      );
-
-      block.classList.add('is-dragging');
-      handle.setPointerCapture(event.pointerId);
-
-      const move = moveEvent => {
-        const nextLeft = Math.min(
-          maxLeft,
-          Math.max(
-            0,
-            startLeft +
-              moveEvent.clientX - startX
-          )
-        );
-
-        const nextTop = Math.min(
-          maxTop,
-          Math.max(
-            0,
-            startTop +
-              moveEvent.clientY - startY
-          )
-        );
-
-        const x =
-          paperRect.width > 0
-            ? nextLeft / paperRect.width * 100
-            : 0;
-
-        const y =
-          paperRect.height > 0
-            ? nextTop / paperRect.height * 100
-            : 0;
-
-        const layout =
-          letterMakerState.layouts[
-            letterMakerState.index
-          ];
-
-        layout[layoutKey] = { x, y };
-
-        block.style.left = `${x}%`;
-        block.style.top = `${y}%`;
+    function position(moveEvent) {
+      const left = Math.min(maxLeft, Math.max(0, startLeft + moveEvent.clientX - startX));
+      const top = Math.min(maxTop, Math.max(0, startTop + moveEvent.clientY - startY));
+      return {
+        x: paperRect.width > 0 ? left / paperRect.width * 100 : 0,
+        y: paperRect.height > 0 ? top / paperRect.height * 100 : 0
       };
-
-      const stop = stopEvent => {
-        block.classList.remove('is-dragging');
-
-        handle.removeEventListener(
-          'pointermove',
-          move
-        );
-
-        handle.removeEventListener(
-          'pointerup',
-          stop
-        );
-
-        handle.removeEventListener(
-          'pointercancel',
-          stop
-        );
-
-        if (
-          handle.hasPointerCapture(
-            stopEvent.pointerId
-          )
-        ) {
-          handle.releasePointerCapture(
-            stopEvent.pointerId
-          );
-        }
-      };
-
-      handle.addEventListener(
-        'pointermove',
-        move
-      );
-
-      handle.addEventListener(
-        'pointerup',
-        stop
-      );
-
-      handle.addEventListener(
-        'pointercancel',
-        stop
-      );
     }
-  );
+    function flush() {
+      frame = 0;
+      if (!pending) return;
+      layout[layoutKey] = pending;
+      if (letterMakerState.index === templateIndex) {
+        block.style.left = `${pending.x}%`;
+        block.style.top = `${pending.y}%`;
+      }
+      pending = null;
+    }
+    function move(moveEvent) {
+      if (moveEvent.pointerId !== pointerId) return;
+      pending = position(moveEvent);
+      if (!frame) frame = requestAnimationFrame(flush);
+    }
+    function stop(stopEvent) {
+      if (stopEvent.pointerId !== pointerId || !active) return;
+      active = false;
+      if (stopEvent.type === 'pointerup') pending = position(stopEvent);
+      if (frame) cancelAnimationFrame(frame);
+      flush();
+      block.classList.remove('is-dragging');
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', stop);
+      handle.removeEventListener('pointercancel', stop);
+      handle.removeEventListener('lostpointercapture', stop);
+      if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+    }
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', stop);
+    handle.addEventListener('pointercancel', stop);
+    handle.addEventListener('lostpointercapture', stop);
+  });
 }
 
 function updateLetterMakerTemplate(index, movePicker = true) {
@@ -6606,8 +6541,8 @@ function updateLetterMakerTemplate(index, movePicker = true) {
     const number =
       String(normalized + 1).padStart(2, '0');
 
-    preview.src =
-      letterMakerTemplatePath(normalized);
+    const path = letterMakerTemplatePath(normalized);
+    if (preview.getAttribute('src') !== path) preview.src = path;
 
     preview.alt =
       `letter paper ${number}`;
@@ -6637,11 +6572,12 @@ function updateLetterMakerTemplate(index, movePicker = true) {
       );
 
       if (selected && movePicker) {
-        button.scrollIntoView({
-          behavior: 'smooth',
-          block: 'nearest',
-          inline: 'center'
-        });
+        const strip = button.parentElement;
+        if (strip) {
+          const bounds = strip.getBoundingClientRect();
+          const card = button.getBoundingClientRect();
+          strip.scrollLeft += card.left - bounds.left - (bounds.width - card.width) / 2;
+        }
       }
     });
 }
@@ -7302,10 +7238,9 @@ function openLetterMaker() {
     'letter-maker-open'
   );
 
-  requestAnimationFrame(() => {
-    overlay.classList.add('is-open');
-    closeButton?.focus();
-  });
+  overlay.classList.add('is-open');
+  window.dispatchEvent(new CustomEvent('site-letter-maker-state', { detail: { open: true } }));
+  closeButton?.focus();
 }
 
 function closeLetterMaker() {
@@ -7325,9 +7260,8 @@ function closeLetterMaker() {
     'letter-maker-open'
   );
 
-  window.setTimeout(() => {
-    overlay.hidden = true;
-  }, 170);
+  overlay.hidden = true;
+  window.dispatchEvent(new CustomEvent('site-letter-maker-state', { detail: { open: false } }));
 
   const previousFocus =
     letterMakerState.previousFocus;
@@ -7703,21 +7637,20 @@ function initializeLetterMaker() {
     sendLetterMakerLetter
   );
 
-  document.addEventListener(
-    'selectionchange',
-    () => {
-      const editor =
-        document.activeElement?.closest?.(
-          '.letter-maker-message, .letter-maker-signature'
-        );
-
+  let letterSelectionFrame = 0;
+  document.addEventListener('selectionchange', () => {
+    if (overlay.hidden || letterSelectionFrame) return;
+    letterSelectionFrame = requestAnimationFrame(() => {
+      letterSelectionFrame = 0;
+      if (overlay.hidden) return;
+      const editor = document.activeElement?.closest?.('.letter-maker-message, .letter-maker-signature');
       if (editor?.isContentEditable) {
         letterMakerState.activeEditorId = editor.id;
         saveLetterSelection(editor);
         syncLetterStyleButtons();
       }
-    }
-  );
+    });
+  });
 
   document.addEventListener(
     'pointerdown',
