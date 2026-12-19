@@ -80,3 +80,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
+
+
+(() => {
+  function initClock() {
+    const clock = document.getElementById('siteClock');
+    if (!clock) return;
+    const formatter = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    let timer;
+    function tick() {
+      clearTimeout(timer);
+      if (document.hidden) return;
+      const now = new Date();
+      clock.textContent = formatter.format(now);
+      clock.dateTime = now.toISOString();
+      clock.hidden = false;
+      timer = setTimeout(tick, 60000 - now.getTime() % 60000);
+    }
+    document.addEventListener('visibilitychange', tick);
+    tick();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initClock, { once: true });
+  else initClock();
+})();
