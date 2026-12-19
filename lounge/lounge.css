@@ -461,3 +461,35 @@ html[data-chat-theme="original"] body.lounge-only :is(#chatWatchPartyPanel,#chat
     box-shadow: 0 8px 24px rgba(0,0,0,.25) !important;
     color: #fff7fb !important;
 }
+
+@media (min-width: 951px) and (pointer: fine) {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode):not(.h-10) {
+    width: 480px !important;
+    height: 500px !important;
+    max-width: calc(100vw - 2rem) !important;
+    scale: .9 !important;
+  }
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) #chatTitle.theme-heading {
+    font-size: 14px !important;
+  }
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) #chatTitleBar :is(#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatConnectionStatus,.jami-lounge-emoji-button) {
+    font-size: 11px !important;
+  }
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(#chatMotd,#chatMotd span,#chatMembersPanel .theme-heading,#chatMembers > div > span:not(.jami-member-presence),#chatTyping) {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.chatMessage,.chatText,.chatMessageName) {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.chatTime,.chatContinuationTime) {
+    font-size: 10px !important;
+  }
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.jami-original-name-input,.jami-original-message-input,.jami-original-send-button) {
+    font-size: 12px !important;
+  }
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
+    font-size: 12px !important;
+  }
+}
