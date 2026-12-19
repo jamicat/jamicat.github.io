@@ -16561,11 +16561,20 @@ restoreSettings() {
         return;
     }
 
-    const x =
-        localStorage.getItem("chat_x") || "0";
+    let x = localStorage.getItem("chat_x") || "0";
+    let y = localStorage.getItem("chat_y") || "0";
 
-    const y =
-        localStorage.getItem("chat_y") || "0";
+    if (!Number(x) && !Number(y) && this.window.dataset.chatTheme === "original" && window.matchMedia("(min-width: 1440px) and (min-height: 740px) and (pointer: fine)").matches) {
+        const terminal = document.getElementById("terminal");
+        const terminalRect = terminal?.getBoundingClientRect();
+        const chatRect = this.window.getBoundingClientRect();
+        if (terminalRect?.width && chatRect.width && terminalRect.right + 24 + chatRect.width <= window.innerWidth - 24) {
+            const scale = parseFloat(getComputedStyle(this.window).scale) || 1;
+            const top = Math.max(52, Math.min(terminalRect.top, window.innerHeight - chatRect.height - 24));
+            x = String(Math.round((terminalRect.right + 24 - chatRect.left) / scale));
+            y = String(Math.round((top - chatRect.top) / scale));
+        }
+    }
 
     this.window.dataset.x = x;
     this.window.dataset.y = y;
