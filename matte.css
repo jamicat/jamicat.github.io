@@ -446,7 +446,7 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) {
   --site-body-family: var(--site-heading-family, "Site Fredoka", sans-serif);
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default)[data-site-heading="original"] {
-  --site-body-family: var(--body-font, "Site Fredoka"), sans-serif;
+  --site-body-family: var(--heading-font, "Site Fredoka"), sans-serif;
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-entry :is(.gb-name,.gb-name span,.gb-reply-head) {
   font-weight: 500 !important;
@@ -458,4 +458,14 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#guestBookWindow
   html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#guestBookWindow #typed2,#guestBookWindow #typed2 span) {
     font-size: 1.05rem !important;
   }
+}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] {
+  border-radius: 4px !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatTitleBar,#chatMain,#chatMessages,#chatMembersPanel,#chatMotd,#chatControls) {
+  border-radius: 0 !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input,.jami-cute-message-shell,.jami-cute-avatar-button,.jami-cute-square-button,.jami-original-emoji-button,.jami-original-image-button,.jami-original-send-button,#chatWatchPartyButton) {
+  border-radius: 3px !important;
 }
