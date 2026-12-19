@@ -38,25 +38,38 @@
   const root = document.documentElement;
   const themes = ['Pastel', 'Halloween', 'Default'];
   const choices = ['fredoka', 'retro', 'serif', 'fink', 'dynapuff', 'nunito', 'sans'];
-  const key = 'jami-site-heading-font:';
+  const key = 'jami-site-heading-font';
+  let selected = 'fredoka';
+  let initialized = false;
+
   function currentTheme() {
     return root.dataset.theme || 'Pastel';
   }
-  function refresh(override) {
-    const theme = currentTheme();
-    let selected = themes.includes(theme) ? 'fredoka' : 'original';
+
+  function loadSelection() {
+    if (initialized) return;
+    initialized = true;
     try {
-      const saved = localStorage.getItem(key + theme);
-      if (themes.includes(theme)) {
-        if (saved === 'original') selected = theme === 'Default' ? 'fink' : 'dynapuff';
-        else if (choices.includes(saved)) selected = saved;
+      const saved = localStorage.getItem(key);
+      if (choices.includes(saved)) {
+        selected = saved;
+      } else {
+        const theme = root.dataset.theme || localStorage.getItem('theme') || 'Pastel';
+        const legacy = localStorage.getItem(key + ':' + theme);
+        if (choices.includes(legacy)) selected = legacy;
+        else if (legacy === 'original') selected = theme === 'Default' ? 'fink' : 'dynapuff';
+        localStorage.setItem(key, selected);
       }
     } catch {}
-    if (themes.includes(theme) && choices.includes(override)) selected = override;
-    root.dataset.siteHeading = selected;
-    const menu = document.getElementById('siteHeadingFont');
-    if (menu) menu.value = selected;
   }
+
+  function refresh() {
+    loadSelection();
+    root.dataset.siteHeading = themes.includes(currentTheme()) ? selected : 'original';
+    const menu = document.getElementById('siteHeadingFont');
+    if (menu && themes.includes(currentTheme())) menu.value = selected;
+  }
+
   root.dataset.siteHeading = 'fredoka';
   window.addEventListener('site-theme-change', refresh);
   function init() {
@@ -64,11 +77,10 @@
     const menu = document.getElementById('siteHeadingFont');
     if (!menu) return;
     menu.addEventListener('change', () => {
-      const theme = currentTheme();
-      if (!themes.includes(theme) || !choices.includes(menu.value)) return;
-      root.dataset.siteHeading = menu.value;
-      try { localStorage.setItem(key + theme, menu.value); } catch {}
-      refresh(menu.value);
+      if (!themes.includes(currentTheme()) || !choices.includes(menu.value)) return;
+      selected = menu.value;
+      try { localStorage.setItem(key, selected); } catch {}
+      refresh();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
