@@ -866,8 +866,8 @@ html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
   --rgb-background: 232, 178, 204;
-  --rgb-color: 89, 61, 78;
-  --rgb-accent: 128, 56, 95;
+  --rgb-color: 88, 81, 91;
+  --rgb-accent: 116, 82, 103;
   --rgb-input: 240, 201, 219;
   --rgb-input-border: 196, 137, 166;
   --rgb-border: 173, 113, 142;
@@ -918,10 +918,10 @@ html.theme-pastel body #guestBookWindow :is(#name,#message)::placeholder {
   color: #644457 !important;
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatWindow[data-chat-theme="original"],#chatAvatarPicker,#chatEmojiPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
-  --desktop-ink: #593d4e;
-  --desktop-muted: #644457;
-  --desktop-accent: #80385f;
-  --desktop-accent2: #70538a;
+  --desktop-ink: #58515b;
+  --desktop-muted: #625963;
+  --desktop-accent: #745267;
+  --desktop-accent2: #686379;
 }
 
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
@@ -988,7 +988,7 @@ html:is(.theme-default,.theme-pastel) body #letterMakerTrigger .letter-mail-pink
 }
 html.theme-pastel body #letterMakerTrigger .letter-mail-blue {
   display: block;
-  filter: saturate(.9) brightness(.82);
+  filter: saturate(.8) brightness(1.08);
 }
 html.theme-default body #letterMakerTrigger .letter-mail-green {
   display: block;
@@ -999,4 +999,9 @@ html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2,#terminal 
   -webkit-text-stroke: .8px rgba(91,57,73,.72);
   paint-order: stroke fill;
   text-shadow: none !important;
+}
+
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
+  color: var(--desktop-muted) !important;
+  opacity: 1 !important;
 }
