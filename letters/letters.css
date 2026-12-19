@@ -1,3 +1,23 @@
+
+@font-face {
+  font-family: "Site Fredoka";
+  src: url("/fredoka.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "spirits";
+  src: url("/spirits.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fink";
+  src: url("/fink.ttf") format("truetype");
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'nunito';
   src: url('/nunito.ttf') format('truetype');
@@ -452,4 +472,19 @@ button {
 .mailbox-unread {
   opacity: .92;
   font-weight: 700;
+}
+
+.mailbox-paper[data-letter-font="fredoka"] :is(.mailbox-message,.mailbox-signature) {
+  font-family: "Site Fredoka", sans-serif;
+  font-weight: 400;
+}
+
+.mailbox-paper[data-letter-font="storybook"] :is(.mailbox-message,.mailbox-signature) {
+  font-family: "spirits", serif;
+  font-weight: 400;
+}
+
+.mailbox-paper[data-letter-font="fink"] :is(.mailbox-message,.mailbox-signature) {
+  font-family: "Fink", serif;
+  font-weight: 400;
 }
