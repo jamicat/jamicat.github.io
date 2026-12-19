@@ -37,7 +37,7 @@
 (() => {
   const root = document.documentElement;
   const themes = ['Pastel', 'Halloween', 'Default'];
-  const choices = ['fredoka', 'retro', 'serif', 'fink', 'original'];
+  const choices = ['fredoka', 'retro', 'serif', 'fink', 'dynapuff', 'nunito', 'sans'];
   const key = 'jami-site-heading-font:';
   function currentTheme() {
     return root.dataset.theme || 'Pastel';
@@ -47,21 +47,15 @@
     let selected = themes.includes(theme) ? 'fredoka' : 'original';
     try {
       const saved = localStorage.getItem(key + theme);
-      if (themes.includes(theme) && choices.includes(saved)) selected = saved;
+      if (themes.includes(theme)) {
+        if (saved === 'original') selected = theme === 'Default' ? 'fink' : 'dynapuff';
+        else if (choices.includes(saved)) selected = saved;
+      }
     } catch {}
     if (themes.includes(theme) && choices.includes(override)) selected = override;
     root.dataset.siteHeading = selected;
     const menu = document.getElementById('siteHeadingFont');
-    if (menu) {
-      const original = menu.querySelector('option[value="original"]');
-      const fink = menu.querySelector('option[value="fink"]');
-      if (original) {
-        original.textContent = theme === 'Default' ? 'fink' : 'dynapuff';
-        original.hidden = theme === 'Default' && selected === 'fink';
-      }
-      if (fink) fink.hidden = theme === 'Default' && selected !== 'fink';
-      menu.value = selected;
-    }
+    if (menu) menu.value = selected;
   }
   root.dataset.siteHeading = 'fredoka';
   window.addEventListener('site-theme-change', refresh);
