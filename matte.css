@@ -1005,7 +1005,7 @@ html.theme-default body #letterMakerTrigger .letter-mail-green {
 
 html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-jamie-letter {
   -webkit-text-stroke: 0;
-  text-shadow: 0 1px 1px rgba(62,85,124,.55) !important;
+  text-shadow: 1px 2px 0 #6c84a4 !important;
 }
 
 html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
