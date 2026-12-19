@@ -16,19 +16,19 @@ html.theme-pastel {
   --desktop-heart-mint: #cce9d9;
   --desktop-tile-size: 208px 52px;
   --desktop-tile:
-    radial-gradient(circle 3.8px at 22.5px 22px, var(--desktop-pattern) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 29.5px 22px, var(--desktop-pattern) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 74.5px 22px, var(--desktop-heart-lilac) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 81.5px 22px, var(--desktop-heart-lilac) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 126.5px 22px, var(--desktop-heart-blue) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 133.5px 22px, var(--desktop-heart-blue) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 178.5px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 185.5px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
-    linear-gradient(to bottom, var(--desktop-bg) 0 23px, transparent 23px 31px, var(--desktop-bg) 31px),
-    conic-gradient(from 315deg at 26px 30px, var(--desktop-pattern) 0deg 90deg, transparent 90deg),
-    conic-gradient(from 315deg at 78px 30px, var(--desktop-heart-lilac) 0deg 90deg, transparent 90deg),
-    conic-gradient(from 315deg at 130px 30px, var(--desktop-heart-blue) 0deg 90deg, transparent 90deg),
-    conic-gradient(from 315deg at 182px 30px, var(--desktop-heart-mint) 0deg 90deg, transparent 90deg);
+    radial-gradient(circle 4.2px at 23.03px 22px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(circle 4.2px at 28.97px 22px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(circle 4.2px at 75.03px 22px, var(--desktop-heart-lilac) 95%, transparent 100%),
+    radial-gradient(circle 4.2px at 80.97px 22px, var(--desktop-heart-lilac) 95%, transparent 100%),
+    radial-gradient(circle 4.2px at 127.03px 22px, var(--desktop-heart-blue) 95%, transparent 100%),
+    radial-gradient(circle 4.2px at 132.97px 22px, var(--desktop-heart-blue) 95%, transparent 100%),
+    radial-gradient(circle 4.2px at 179.03px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
+    radial-gradient(circle 4.2px at 184.97px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
+    linear-gradient(to bottom, var(--desktop-bg) 0 24.4px, transparent 24.4px 31px, var(--desktop-bg) 31px),
+    conic-gradient(from 315deg at 26px 30.91px, var(--desktop-pattern) 0deg 90deg, transparent 90deg),
+    conic-gradient(from 315deg at 78px 30.91px, var(--desktop-heart-lilac) 0deg 90deg, transparent 90deg),
+    conic-gradient(from 315deg at 130px 30.91px, var(--desktop-heart-blue) 0deg 90deg, transparent 90deg),
+    conic-gradient(from 315deg at 182px 30.91px, var(--desktop-heart-mint) 0deg 90deg, transparent 90deg);
   --desktop-dog-bg: #f5cce1;
   --desktop-dog-ink: #642c4a;
 }
@@ -655,10 +655,10 @@ html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami
       var(--desktop-heart-mint) 126.3088px 163.0784px);
     background-size: 208px 208px;
     mask-image:
-      radial-gradient(circle 3.8px at 22.5px 22px, #000 95%, transparent 100%),
-      radial-gradient(circle 3.8px at 29.5px 22px, #000 95%, transparent 100%),
-      conic-gradient(from 315deg at 26px 30px, #000 0deg 90deg, transparent 90deg),
-      linear-gradient(to bottom, transparent 0 23px, #000 23px 31px, transparent 31px);
+      radial-gradient(circle 4.2px at 23.03px 22px, #000 95%, transparent 100%),
+      radial-gradient(circle 4.2px at 28.97px 22px, #000 95%, transparent 100%),
+      conic-gradient(from 315deg at 26px 30.91px, #000 0deg 90deg, transparent 90deg),
+      linear-gradient(to bottom, transparent 0 24.4px, #000 24.4px 31px, transparent 31px);
     mask-size: 52px 52px;
     mask-repeat: repeat;
     mask-composite: add, add, intersect;
@@ -969,4 +969,13 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigge
     transition: none;
     transform: none;
   }
+}
+
+html.theme-pastel body #homepageViewCounter,
+html.theme-pastel body #homepageViewCounter :is(#siteViewCount,.homepage-view-icon) {
+  color: #fff7fc !important;
+  text-shadow: 0 1px 1px rgba(91,46,74,.85) !important;
+}
+html.theme-pastel body #homepageViewCounter .homepage-view-icon {
+  filter: drop-shadow(0 1px 1px rgba(91,46,74,.5)) !important;
 }
