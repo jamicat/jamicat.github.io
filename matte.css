@@ -1160,18 +1160,25 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow
 
 html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] {
   --watch-party-site-font: var(--site-heading-family, "Site Fredoka", sans-serif);
-}
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"][data-site-heading="original"] {
-  --watch-party-site-font: "DynaPuff", sans-serif;
+  --watch-party-heading-weight: var(--site-heading-weight, 500);
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) {
   --heading-font: var(--watch-party-site-font);
   --body-font: var(--watch-party-site-font);
   --site-body-family: var(--watch-party-site-font);
   font-family: var(--watch-party-site-font) !important;
+  font-weight: 400 !important;
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) * {
   font-family: var(--watch-party-site-font) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) :is(.theme-heading,[data-watch-party-heading],[data-watch-party-add-heading],[data-watch-party-now-playing-heading],[data-watch-party-queue-heading],.watch-party-visualizer-title) {
+  font-weight: var(--watch-party-heading-weight) !important;
+  letter-spacing: .015em !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) :is([data-watch-party-time],.watch-party-time) {
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
 }
 
 .letter-maker-paper[data-letter-font="fredoka"] :is(.letter-maker-message,.letter-maker-signature) {
