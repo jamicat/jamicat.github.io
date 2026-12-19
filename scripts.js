@@ -4486,6 +4486,15 @@ function syncLocalPlaylistPixelCat() {
 const localPlaylistMusicNotes = ["", "♪", "♫", "♬", "♩", "♪", "♬", ""];
 const localPlaylistFaces = ["≽ᖰ^-⩊-^ᖳ≼", "≽ᖰ^-o-^ᖳ≼", "≽ᖰ^-O-^ᖳ≼", "≽ᖰ^˘⩊˘^ᖳ≼", "≽ᖰ^>⩊<^ᖳ≼", "≽ᖰ^ᵔoᵔ^ᖳ≼", "≽ᖰ^ᵔOᵔ^ᖳ≼"];
 const localPlaylistIdleFaces = ["≽ᖰ^-⩊-^ᖳ≼", "≽ᖰ^-ᴗ-^ᖳ≼", "≽ᖰ^-ω-^ᖳ≼", "≽ᖰ^-ᵕ-^ᖳ≼"];
+function renderLocalPlaylistCat(face) {
+  if (!localPlaylistCat) return;
+  const middle = localPlaylistCat.querySelector(".local-playlist-cat-face");
+  if (middle && face.startsWith("≽ᖰ^") && face.endsWith("^ᖳ≼")) {
+    middle.textContent = face.slice(3, -3);
+  } else {
+    localPlaylistCat.textContent = face;
+  }
+}
 let localPlaylistIdleTicks = 0;
 let localPlaylistIdleFaceIndex = 0;
 let localPlaylistIdleNext = 5 + Math.floor(Math.random() * 4);
@@ -4570,7 +4579,7 @@ function updateLocalPlaylistCat() {
   const singing = isPlaying && playbackMode === "normal" && visible;
   if (singing) {
     localPlaylistFaceIndex = (localPlaylistFaceIndex + 1) % localPlaylistFaces.length;
-    localPlaylistCat.textContent = localPlaylistFaces[localPlaylistFaceIndex];
+    renderLocalPlaylistCat(localPlaylistFaces[localPlaylistFaceIndex]);
     localPlaylistIdleTicks = 0;
     localPlaylistIdleFaceIndex = 0;
   } else {
@@ -4585,7 +4594,7 @@ function updateLocalPlaylistCat() {
     } else {
       localPlaylistIdleFaceIndex = 0;
     }
-    localPlaylistCat.textContent = localPlaylistIdleFaces[localPlaylistIdleFaceIndex];
+    renderLocalPlaylistCat(localPlaylistIdleFaces[localPlaylistIdleFaceIndex]);
   }
   if (localPlaylistNotes) {
     const note = singing ? localPlaylistMusicNotes[Math.floor(Math.random() * localPlaylistMusicNotes.length)] : "";
@@ -4660,7 +4669,7 @@ function updateLocalPlaylistWindow() {
     localPlaylistFaceIndex = 0;
     localPlaylistIdleFaceIndex = 0;
     localPlaylistIdleTicks = 0;
-    localPlaylistCat.textContent = localPlaylistIdleFaces[0];
+    renderLocalPlaylistCat(localPlaylistIdleFaces[0]);
     if (localPlaylistNotes) localPlaylistNotes.textContent = "";
   }
   document.getElementById("localPlaylistCount").textContent = `${PLAYLIST.length} ${PLAYLIST.length === 1 ? "video" : "videos"}`;
