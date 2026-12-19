@@ -1,7 +1,7 @@
 (() => {
   const definitions = {
     Pastel: ['pastel','chibi1.png','chibi2.png'],
-    Halloween: ['halloween','halloween1.png','halloween2.png'],
+    Halloween: ['dark','g2.gif','g2.gif'],
     Default: ['animal crossing','acl.png','aclolly.png'],
     Stars: ['pixel cat','g1.gif','pbcat.gif'],
     Cat: ['starcat','haato1.png','haatowing.png'],
