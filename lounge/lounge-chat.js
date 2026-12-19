@@ -440,7 +440,7 @@ transition-[height] duration-200
                 vaporwave
             </button>
             <button type="button" data-chat-theme-choice="original" role="menuitem">
-                original
+                transparent
             </button>
             <button type="button" data-chat-theme-choice="halloween" role="menuitem">
                 halloween
