@@ -6,7 +6,7 @@ html.theme-pastel {
   --desktop-hover: #f2c1d9;
   --desktop-line: #ad718e;
   --desktop-divider: #c489a6;
-  --desktop-ink: #45618a;
+  --desktop-ink: #4e586a;
   --desktop-muted: #53698e;
   --desktop-accent: #486b99;
   --desktop-accent2: #4b719a;
@@ -866,7 +866,7 @@ html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
   --rgb-background: 232, 178, 204;
-  --rgb-color: 63, 88, 123;
+  --rgb-color: 65, 76, 96;
   --rgb-accent: 66, 97, 139;
   --rgb-input: 240, 201, 219;
   --rgb-input-border: 196, 137, 166;
@@ -911,14 +911,14 @@ html.theme-pastel body :is(#terminal,#guestBookWindow,#guestbookComments,#localP
   text-shadow: none !important;
 }
 html.theme-pastel body #guestBookWindow :is(#name,#message) {
-  color: #3f587b !important;
+  color: #414c60 !important;
   text-shadow: none !important;
 }
 html.theme-pastel body #guestBookWindow :is(#name,#message)::placeholder {
   color: #405d83 !important;
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatWindow[data-chat-theme="original"],#chatAvatarPicker,#chatEmojiPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
-  --desktop-ink: #3f587b;
+  --desktop-ink: #414c60;
   --desktop-muted: #405d83;
   --desktop-accent: #42618b;
   --desktop-accent2: #4b719a;
