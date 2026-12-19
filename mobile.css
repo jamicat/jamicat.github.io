@@ -1,0 +1,397 @@
+#mobileSiteNav { display: none; }
+
+html.mobile-site {
+  --mobile-gap: 12px;
+  --mobile-bar: 58px;
+  --mobile-player: 48px;
+  --mobile-vh: 100dvh;
+  --mobile-bottom: calc(var(--mobile-bar) + var(--mobile-player) + env(safe-area-inset-bottom) + 12px);
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scroll-padding-bottom: var(--mobile-bottom);
+}
+html.mobile-site body {
+  box-sizing: border-box;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: var(--mobile-gap);
+  width: 100% !important;
+  height: auto !important;
+  min-height: var(--mobile-vh);
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right), calc((100vw - 600px) / 2)) var(--mobile-bottom) max(12px, env(safe-area-inset-left), calc((100vw - 600px) / 2)) !important;
+  overflow: visible !important;
+}
+html.mobile-site #mobileSiteNav {
+  position: fixed;
+  z-index: 100010;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 3px;
+  min-height: var(--mobile-bar);
+  padding: 5px max(6px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  background: var(--desktop-paper, #292b32);
+  color: var(--desktop-ink, #f5f0e1);
+  border-top: 2px solid var(--desktop-line, #879d82);
+  font-family: "Site Fredoka", sans-serif;
+  box-shadow: 0 -2px 0 rgba(0,0,0,.12);
+}
+html.mobile-site #mobileSiteNav button {
+  display: grid;
+  grid-template-rows: 20px auto;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 500 12px/1.15 "Site Fredoka", sans-serif;
+  text-align: center;
+  touch-action: manipulation;
+}
+html.mobile-site #mobileSiteNav button svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html.mobile-site #mobileSiteNav button[aria-current="page"] {
+  background: var(--desktop-inset, #202229);
+  border-color: var(--desktop-line, #879d82);
+  color: var(--desktop-accent, #e1e2e9);
+}
+html.mobile-site #mobileSiteNav button:focus-visible {
+  outline: 2px solid var(--desktop-accent, #fff);
+  outline-offset: -2px;
+}
+html.mobile-site:not([data-mobile-view="home"]) body :is(#siteClock,#siteBackgroundSelector,#homepageSocialLinks,#discordStatus,#tillyVideoTrigger,#letterMakerTrigger,#homepageViewCounter),
+html.mobile-site:not([data-mobile-view="home"]):not([data-mobile-view="gallery"]) body #terminal,
+html.mobile-site:not([data-mobile-view="guestbook"]) body :is(#guestBookWindow,#guestbookComments),
+html.mobile-site:not([data-mobile-view="music"]) body #localPlaylistWindow,
+html.mobile-site:not([data-mobile-view="chat"]) body #chatWindow,
+html.mobile-site:not([data-mobile-view="music"]) body #chatWatchPartyPanel,
+html.mobile-site.site-watch-party-active body #localPlaylistWindow {
+  display: none !important;
+}
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal#terminal,#guestBookWindow#guestBookWindow,#guestbookComments#guestbookComments,#localPlaylistWindow#localPlaylistWindow,#chatWindow#chatWindow) {
+  position: relative !important;
+  inset: auto !important;
+  grid-column: 1 / -1;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  box-sizing: border-box;
+  animation: none !important;
+  transition: none !important;
+}
+html.mobile-site body :is(#terminal,#guestBookWindow,#guestbookComments,#localPlaylistWindow) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 16px !important;
+  order: 2;
+}
+html.mobile-site body #terminal .drag-area,
+html.mobile-site body #guestBookWindow .drag-area {
+  min-height: 76px;
+  margin: 0 0 8px !important;
+  cursor: default;
+  touch-action: pan-y !important;
+}
+html.mobile-site body :is(#terminal,#guestBookWindow) .drag-area > div {
+  align-self: flex-start;
+  margin: 0 !important;
+  gap: 4px;
+}
+html.mobile-site body #terminal #terminalMinimize { display: none !important; }
+html.mobile-site body #terminal #changeTheme,
+html.mobile-site body #guestBookWindow button[onclick="closeGuestBook()"] {
+  display: grid;
+  place-items: center;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 !important;
+}
+html.mobile-site body #terminal .drag-area > div > div { width: 44px; height: 44px; }
+html.mobile-site body #terminal #tooltip {
+  left: auto !important;
+  right: 0 !important;
+  transform: none !important;
+  min-width: 155px;
+}
+html.mobile-site body #terminal #tooltip :is(button,select) { min-height: 40px; font-size: 14px !important; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed3,#terminal #typed3 span,#guestBookWindow #typed2,#guestBookWindow #typed2 span) {
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+html.mobile-site body :is(#terminal #mainAvatar,#guestBookWindow #gbAvatar) {
+  width: 92px !important;
+  height: 112px !important;
+  object-fit: contain;
+}
+html.mobile-site.theme-halloween body :is(#terminal #mainAvatar,#guestBookWindow #gbAvatar) {
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+html.mobile-site body #terminalContent {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+html.mobile-site[data-mobile-view="home"] body #terminal #buttonRow { display: none !important; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed,#terminal #typed span,#guestBookWindow #welcomeMessage) {
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+  margin: 9px auto !important;
+  padding: 0 !important;
+}
+html.mobile-site body #terminalContent #artGallery {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+html.mobile-site body .jami-gallery { max-height: none !important; overflow: visible !important; }
+html.mobile-site body .jami-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+html.mobile-site body :is(.jami-gallery-folder-name,.jami-gallery-name,.jami-art-comment-name,.jami-art-comment-text) {
+  font-size: 14px !important;
+  overflow-wrap: anywhere;
+}
+html.mobile-site body :is(.jami-gallery-folder-count,.jami-gallery-detail,.jami-gallery-credit,.jami-art-comment-time,.jami-gallery-count) { font-size: 12px !important; }
+html.mobile-site body :is(#terminalContent .terminal-button,.jami-gallery button,.jami-art-comment-form button) { min-height: 42px; }
+html.mobile-site body #guestBookWindow #name,
+html.mobile-site body #guestBookWindow #message {
+  font-size: 16px !important;
+  padding: 11px !important;
+  min-height: 44px;
+}
+html.mobile-site body #guestBookWindow #message { min-height: 88px; resize: vertical; }
+html.mobile-site body #guestBookWindow .guestbook-submit { min-height: 44px; width: 100%; font-size: 15px !important; }
+html.mobile-site body #guestbookComments { order: 3; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-entry :is(.gb-name,.gb-name span,.gb-reply-head) { font-size: 15px !important; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-entry .gb-comment { font-size: 14px !important; overflow-wrap: anywhere; word-break: normal; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-entry .gb-timestamp { font-size: 11px !important; transform: none; }
+html.mobile-site body #siteClock,
+html.mobile-site body #homepageSocialLinks,
+html.mobile-site body #discordStatus,
+html.mobile-site body #siteBackgroundSelector,
+html.mobile-site body #homepageViewCounter,
+html.mobile-site body #tillyVideoTrigger,
+html.mobile-site body #letterMakerTrigger {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  scale: 1 !important;
+  margin: 0 !important;
+  align-self: center;
+}
+html.mobile-site body #siteClock { order: 0; justify-self: start; font-size: 16px; padding: 7px 12px; }
+html.mobile-site body #homepageSocialLinks { order: 0; justify-self: end; gap: 8px; }
+html.mobile-site body #homepageSocialLinks a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+html.mobile-site body #homepageSocialLinks img { width: 28px; height: 28px; }
+html.mobile-site body #discordStatus { grid-column: 1 / -1; order: 3; width: 100% !important; max-width: 100% !important; min-width: 0; }
+html.mobile-site body #tillyVideoTrigger {
+  order: 4;
+  min-height: 62px;
+  width: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--desktop-line);
+  background: var(--desktop-paper);
+  border-radius: 4px;
+}
+html.mobile-site body #tillyVideoTrigger img { width: 57px; max-height: 58px; object-fit: contain; }
+html.mobile-site body #tillyVideoTrigger .tilly-video-tooltip {
+  position: static !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: 12px !important;
+  white-space: normal;
+}
+html.mobile-site body #letterMakerTrigger {
+  order: 4;
+  justify-self: center;
+  width: 100% !important;
+  min-height: 62px;
+  height: 62px !important;
+  border: 1px solid var(--desktop-line) !important;
+  background: var(--desktop-paper) !important;
+  border-radius: 4px;
+  filter: none !important;
+}
+html.mobile-site body #letterMakerTrigger img { margin: auto; }
+html.mobile-site body #siteBackgroundSelector { order: 5; justify-self: start; max-width: 100%; }
+html.mobile-site body #siteBackgroundSelector button { min-height: 36px; font-size: 12px; padding: 4px 6px; }
+html.mobile-site body #homepageViewCounter { order: 5; justify-self: end; font-size: 13px; }
+html.mobile-site body :is(#tillyVideoTrigger,#letterMakerTrigger,#siteClock,#homepageViewCounter,#localPlaylistWindow)[hidden] { display: none !important; }
+html.mobile-site body .homepage-media-controls {
+  position: fixed !important;
+  z-index: 100009;
+  inset: auto max(12px, calc((100vw - 600px) / 2)) calc(var(--mobile-bar) + env(safe-area-inset-bottom) + 5px) !important;
+  min-height: 43px;
+  max-width: none;
+  margin: 0;
+  padding: 3px 10px;
+  justify-content: center;
+  transform: none !important;
+  scale: 1 !important;
+  font-size: 14px;
+}
+html.mobile-site body .homepage-media-controls button { min-width: 36px; min-height: 36px; }
+html.mobile-site body .homepage-media-controls .volume-wrap { min-height: 36px; }
+html.mobile-site body .homepage-media-controls .normal-progress-wrap:not(.hidden) { width: min(38vw, 200px); flex: 1; }
+html.mobile-site body .homepage-media-controls .volume-wrap:focus-within #volumeSlider,
+html.mobile-site body .homepage-media-controls .volume-wrap:active #volumeSlider { width: 55px; }
+html.mobile-site body #localPlaylistWindow { padding: 0 !important; }
+html.mobile-site body #localPlaylistWindow .local-playlist-header { touch-action: pan-y !important; cursor: default; min-height: 48px; padding: 8px 12px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-actions button { min-height: 40px; min-width: 36px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-content { padding: 14px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-now { gap: 10px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-artwork { width: 100px; flex-basis: 100px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-title { font-size: 16px !important; line-height: 1.35; }
+html.mobile-site body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-list-heading,.local-playlist-track-pick) { font-size: 14px !important; }
+html.mobile-site body #localPlaylistWindow .local-playlist-transport { flex-wrap: wrap; gap: 5px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-transport button { min-width: 36px; min-height: 40px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-track { height: 40px; min-height: 40px; }
+html.mobile-site body #localPlaylistWindow .local-playlist-tracks { max-height: none !important; overflow: visible; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #chatWindow#chatWindow:not(.h-10) {
+  order: 2;
+  display: flex !important;
+  height: max(230px, calc(var(--mobile-vh) - var(--mobile-bottom) - max(12px, env(safe-area-inset-top)) - 2px)) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  transform-origin: top left !important;
+}
+html.mobile-site:not([data-mobile-view="chat"]) body #chatWindow#chatWindow:not(.h-10) { display: none !important; }
+html.mobile-site body #chatWindow#chatWindow { touch-action: pan-y !important; }
+html.mobile-site body #chatWindow #chatTitleBar { touch-action: pan-y !important; cursor: default; flex-wrap: wrap; gap: 2px 8px; padding: 4px 10px !important; flex-shrink: 0; }
+html.mobile-site body #chatWindow #chatTitleBar > div { gap: 7px; flex-wrap: wrap; }
+html.mobile-site body #chatWindow #chatTitleBar :is(#chatTitle,#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatConnectionStatus) { line-height: 1.25 !important; }
+html.mobile-site body #chatWindow #chatTitleBar button { min-height: 34px; touch-action: manipulation; }
+html.mobile-site body #chatWindow #chatMain { min-height: 0; flex: 1 1 0; }
+html.mobile-site body #chatWindow #chatMessages { max-height: none !important; min-height: 0; overflow-y: auto !important; overscroll-behavior: contain; }
+html.mobile-site body #chatWindow #chatControls { flex-shrink: 0; padding: 8px !important; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #chatWindow[data-chat-theme="original"] #chatTitle { font-size: 15px !important; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatConnectionStatus) { font-size: 12px !important; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #chatWindow[data-chat-theme="original"] :is(#chatMotd,#chatMotd span,#chatTyping,.chatTime,.chatContinuationTime,#chatMembersPanel .theme-heading,#chatMembers > div > span:not(.jami-member-presence)) { font-size: 11px !important; line-height: 1.4 !important; }
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #chatWindow[data-chat-theme="original"] :is(.chatMessage,.chatText,.chatMessageName) { font-size: 14px !important; line-height: 1.45 !important; overflow-wrap: anywhere; }
+html.mobile-site body #chatWindow#chatWindow :is(#chatName,#chatMessage) { font-size: 16px !important; min-width: 0; }
+html.mobile-site body #chatWindow#chatWindow :is(#chatName,#chatMessage)::placeholder { font-size: 14px !important; }
+html.mobile-site body #chatWindow[data-chat-theme="original"] #chatSend { font-size: 14px !important; min-height: 40px; }
+html.mobile-site body #chatWindow :is(#chatAvatarPicker,#chatEmojiPicker) { max-width: calc(100vw - 42px) !important; max-height: max(130px, calc(var(--mobile-vh) - 155px)); overflow: auto; }
+html.mobile-site body #chatWindow #chatMembersPanel { max-width: 104px !important; }
+html.mobile-site body #chatWindow #chatMembersPanel.hidden { display: none !important; }
+html.mobile-site.site-watch-party-active { --mobile-bottom: calc(var(--mobile-bar) + env(safe-area-inset-bottom) + 12px); }
+html.mobile-site.site-watch-party-active .homepage-media-controls { display: none !important; }
+html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing {
+  position: relative !important;
+  inset: auto !important;
+  grid-column: 1 / -1;
+  order: 0;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16/9;
+  background: #000;
+  border: 1px solid var(--desktop-line);
+}
+html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing #background-video-iframe { position: absolute !important; inset: 0 !important; }
+html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing iframe {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: translate(-50%, -50%) !important;
+}
+html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #chatWatchPartyPanel#chatWatchPartyPanel:not(.invisible) {
+  position: relative !important;
+  inset: auto !important;
+  grid-column: 1 / -1;
+  order: 2;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  transform: none !important;
+  scale: 1 !important;
+  overflow: visible !important;
+}
+html.mobile-site body #chatWatchPartyPanel [data-watch-party-resize-grip] { display: none !important; }
+html.mobile-site body #chatWatchPartyPanel [data-watch-party-add-input] { font-size: 16px !important; }
+html.mobile-site body :is(.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,#chatWatchPartyVisualizerMenu,.jami-remix-editor) {
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(var(--mobile-vh) - 24px) !important;
+  overflow-y: auto;
+}
+html.mobile-site body #letterMakerOverlay {
+  z-index: 100020;
+  padding: 8px !important;
+  align-items: start;
+  overflow: auto;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-window {
+  width: 100% !important;
+  max-width: 600px;
+  max-height: calc(var(--mobile-vh) - 16px) !important;
+  padding: 10px !important;
+  overflow: auto;
+}
+html.mobile-site body #letterMakerOverlay :is(button,select) { min-height: 36px; }
+html.mobile-site.letter-maker-open #mobileSiteNav,
+html.mobile-site.site-tilly-open #mobileSiteNav,
+html.mobile-site:has(.lg-backdrop.in) #mobileSiteNav,
+html.mobile-site.letter-maker-open .homepage-media-controls,
+html.mobile-site.site-tilly-open .homepage-media-controls,
+html.mobile-site:has(.lg-backdrop.in) .homepage-media-controls,
+html.mobile-site.mobile-keyboard #mobileSiteNav,
+html.mobile-site.mobile-keyboard .homepage-media-controls { display: none !important; }
+html.mobile-site.mobile-keyboard { --mobile-bottom: 10px; }
+html.mobile-site.mobile-keyboard body #chatWindow#chatWindow:not(.h-10) { height: max(170px, calc(var(--mobile-vh) - 22px)) !important; }
+html.mobile-site body #canvas { pointer-events: none; }
+html.mobile-site[data-mobile-view="music"] .homepage-media-controls { visibility: hidden; }
+html.mobile-site[data-mobile-view="music"] { --mobile-bottom: calc(var(--mobile-bar) + env(safe-area-inset-bottom) + 12px); }
+@media (max-width: 365px) {
+  html.mobile-site { --mobile-gap: 9px; }
+  html.mobile-site body { padding-left: 8px !important; padding-right: 8px !important; }
+  html.mobile-site #mobileSiteNav button { font-size: 11px; }
+  html.mobile-site body #chatWindow #chatTitleBar > div { gap: 5px; }
+}
+html.mobile-site body .jami-art-comment-form :is(input:not(.jami-art-honey),textarea) { font-size: 16px !important; }
+html.mobile-site body .jami-art-fullscreen :is(.jami-art-fullscreen-top,.jami-art-fullscreen-bottom) { gap: 8px; flex-wrap: wrap; }
+html.mobile-site body .jami-art-fullscreen button { min-width: 44px; min-height: 44px; }
+html.mobile-site:not([data-mobile-view="music"]) body .watch-party-visualizer-window { display: none !important; }
+html.mobile-site[data-mobile-view="music"] body .watch-party-visualizer-window {
+  position: relative !important;
+  inset: auto !important;
+  order: 3;
+  grid-column: 1 / -1;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 190px !important;
+  transform: none !important;
+  scale: 1 !important;
+  touch-action: pan-y !important;
+}
+html.mobile-site body .watch-party-visualizer-window [data-visualizer-resize-handle] { display: none !important; }
+html.mobile-site body .watch-party-visualizer-window [data-visualizer-drag-handle] { touch-action: pan-y !important; cursor: default; }
