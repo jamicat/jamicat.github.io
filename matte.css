@@ -1150,3 +1150,19 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow
     top: calc(50% - 145px);
   }
 }
+
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] {
+  --watch-party-site-font: var(--site-heading-family, "Site Fredoka", sans-serif);
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"][data-site-heading="original"] {
+  --watch-party-site-font: "DynaPuff", sans-serif;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) {
+  --heading-font: var(--watch-party-site-font);
+  --body-font: var(--watch-party-site-font);
+  --site-body-family: var(--watch-party-site-font);
+  font-family: var(--watch-party-site-font) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) * {
+  font-family: var(--watch-party-site-font) !important;
+}
