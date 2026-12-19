@@ -504,7 +504,7 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
   }
 }
 
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] {
   --jami-chat-accent: var(--desktop-accent);
   background: var(--desktop-paper) !important;
   color: var(--desktop-ink) !important;
@@ -513,45 +513,45 @@ html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme=
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatTitleBar,#chatControls) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatTitleBar,#chatControls) {
   background: var(--desktop-header) !important;
   border-color: var(--desktop-divider) !important;
   box-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatMotd,#chatMembersPanel,#chatTyping) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatMotd,#chatMembersPanel,#chatTyping) {
   background: var(--desktop-inset) !important;
   border-color: var(--desktop-divider) !important;
   color: var(--desktop-muted) !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatTitle,#chatMotd > span:first-child,#chatMembersPanel .theme-heading,.chatMessageName) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatTitle,#chatMotd > span:first-child,#chatMembersPanel .theme-heading,.chatMessageName) {
   color: var(--desktop-accent) !important;
   text-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatMotdText,.chatText,#chatMembers > div > span:not(.jami-member-presence)) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatMotdText,.chatText,#chatMembers > div > span:not(.jami-member-presence)) {
   color: var(--desktop-ink) !important;
   text-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.chatTime,.chatContinuationTime,#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatMinimize) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.chatTime,.chatContinuationTime,#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatMinimize) {
   color: var(--desktop-muted) !important;
   text-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input,.jami-cute-message-shell,.jami-cute-avatar-button,.jami-cute-square-button,.jami-original-image-button,.jami-original-emoji-button,.jami-original-send-button,#chatWatchPartyButton,.jami-chat-inline-editor,.jami-chat-reply-reference,.jami-reaction-pill) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input,.jami-cute-message-shell,.jami-cute-avatar-button,.jami-cute-square-button,.jami-original-image-button,.jami-original-emoji-button,.jami-original-send-button,#chatWatchPartyButton,.jami-chat-inline-editor,.jami-chat-reply-reference,.jami-reaction-pill) {
   background: var(--desktop-inset) !important;
   border-color: var(--desktop-divider) !important;
   color: var(--desktop-ink) !important;
   box-shadow: none !important;
   border-radius: 3px !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
   color: var(--desktop-muted) !important;
   opacity: .8 !important;
 }
-html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-send-button,.jami-cute-avatar-button,.jami-original-image-button,.jami-original-emoji-button,#chatWatchPartyButton,.jami-reaction-pill):hover {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-send-button,.jami-cute-avatar-button,.jami-original-image-button,.jami-original-emoji-button,#chatWatchPartyButton,.jami-reaction-pill):hover {
   background: var(--desktop-hover) !important;
   color: var(--desktop-accent) !important;
   border-color: var(--desktop-line) !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
   background: var(--desktop-paper) !important;
   border: 1px solid var(--desktop-line) !important;
   border-radius: 4px !important;
@@ -561,7 +561,7 @@ html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatT
   -webkit-backdrop-filter: none !important;
   scrollbar-color: var(--desktop-line) var(--desktop-inset);
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) :is(button,input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),select,textarea) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) :is(button,input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),select,textarea) {
   background: var(--desktop-inset) !important;
   color: var(--desktop-ink) !important;
   border-color: var(--desktop-divider) !important;
@@ -569,22 +569,22 @@ html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatT
   box-shadow: none !important;
   text-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) button:is(:hover,:focus-visible,.is-active,.is-selected,[aria-pressed="true"]) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) button:is(:hover,:focus-visible,.is-active,.is-selected,[aria-pressed="true"]) {
   background: var(--desktop-hover) !important;
   color: var(--desktop-accent) !important;
   border-color: var(--desktop-line) !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-emoji-animation-picker,.jami-emoji-party-picker) :is(h2,h3,.theme-heading,.jami-cute-profile-title,.jami-saved-remix-title,.jami-name-history-title,.jami-emoji-animation-picker-heading,.jami-emoji-party-picker-heading) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(#chatAvatarPicker,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-emoji-animation-picker,.jami-emoji-party-picker) :is(h2,h3,.theme-heading,.jami-cute-profile-title,.jami-saved-remix-title,.jami-name-history-title,.jami-emoji-animation-picker-heading,.jami-emoji-party-picker-heading) {
   color: var(--desktop-accent) !important;
   text-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(.jami-saved-remix-card,.jami-name-history-row,.jami-reaction-picker-choice,.jami-emoji-combine-tile,.jami-emoji-combine-action,.jami-emoji-party-change) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami-saved-remix-card,.jami-name-history-row,.jami-reaction-picker-choice,.jami-emoji-combine-tile,.jami-emoji-combine-action,.jami-emoji-party-change) {
   background: var(--desktop-inset) !important;
   border-color: var(--desktop-divider) !important;
   color: var(--desktop-ink) !important;
   border-radius: 3px !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(.jami-saved-remix-card,.jami-name-history-row,.jami-reaction-picker-choice,.jami-emoji-combine-tile,.jami-emoji-combine-action,.jami-emoji-party-change):is(:hover,.is-selected) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami-saved-remix-card,.jami-name-history-row,.jami-reaction-picker-choice,.jami-emoji-combine-tile,.jami-emoji-combine-action,.jami-emoji-party-change):is(:hover,.is-selected) {
   background: var(--desktop-hover) !important;
 }
 html.theme-default[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
@@ -599,42 +599,42 @@ html.theme-default[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-r
   --font-family: Nunito, sans-serif;
   color-scheme: dark;
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatMessages,#chatMembers,.jami-remix-editor,.jami-remix-sidebar,.jami-remix-stage-wrapper,.jami-remix-emoji-picker) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(#chatMessages,#chatMembers,.jami-remix-editor,.jami-remix-sidebar,.jami-remix-stage-wrapper,.jami-remix-emoji-picker) {
   scrollbar-color: var(--desktop-line) var(--desktop-inset) !important;
 }
-html.theme-default[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-header,.jami-remix-footer,.jami-remix-sidebar) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-header,.jami-remix-footer,.jami-remix-sidebar) {
   background: var(--desktop-header) !important;
   border-color: var(--desktop-divider) !important;
   color: var(--desktop-ink) !important;
 }
-html.theme-default[data-chat-theme="original"] body .jami-remix-editor .jami-remix-stage-wrapper {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body .jami-remix-editor .jami-remix-stage-wrapper {
   background: var(--desktop-inset) !important;
   border-color: var(--desktop-divider) !important;
 }
-html.theme-default[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-filter,.jami-remix-tool,.jami-remix-close,.jami-remix-footer button,.jami-remix-emoji-choice,.jami-remix-program-message-ok) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-filter,.jami-remix-tool,.jami-remix-close,.jami-remix-footer button,.jami-remix-emoji-choice,.jami-remix-program-message-ok) {
   background: var(--desktop-inset) !important;
   color: var(--desktop-ink) !important;
   border-color: var(--desktop-divider) !important;
   border-radius: 3px !important;
   box-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-filter,.jami-remix-tool,.jami-remix-close,.jami-remix-footer button,.jami-remix-emoji-choice,.jami-remix-program-message-ok):is(:hover,:focus-visible,[aria-pressed="true"]) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-filter,.jami-remix-tool,.jami-remix-close,.jami-remix-footer button,.jami-remix-emoji-choice,.jami-remix-program-message-ok):is(:hover,:focus-visible,[aria-pressed="true"]) {
   background: var(--desktop-hover) !important;
   color: var(--desktop-accent) !important;
   border-color: var(--desktop-line) !important;
 }
-html.theme-default[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-title,.jami-remix-section-title,.jami-remix-program-message-title) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-title,.jami-remix-section-title,.jami-remix-program-message-title) {
   color: var(--desktop-accent) !important;
   text-shadow: none !important;
 }
 
 
-html.theme-default[data-chat-theme="original"] body :is(.jami-admin-glass-panel) :is(div,section,label)[class*="bg-black/"],
-html.theme-default[data-chat-theme="original"] body :is(.jami-admin-glass-panel) :is(div,section,label)[class*="bg-white/"] {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami-admin-glass-panel) :is(div,section,label)[class*="bg-black/"],
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami-admin-glass-panel) :is(div,section,label)[class*="bg-white/"] {
   background: var(--desktop-inset) !important;
   border-color: var(--desktop-divider) !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(.jami-saved-remix-header,.jami-name-history-header,.jami-name-history-footer,.jami-emoji-animation-picker-header,.jami-emoji-party-picker-header) {
+html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami-saved-remix-header,.jami-name-history-header,.jami-name-history-footer,.jami-emoji-animation-picker-header,.jami-emoji-party-picker-header) {
   background: var(--desktop-header) !important;
   border-color: var(--desktop-divider) !important;
 }
@@ -840,4 +840,49 @@ html.theme-pastel body #letterMakerOverlay .letter-maker-window :is(.letter-make
 html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestBookWindow .guestbook-submit:focus-visible {
   outline: 1px solid var(--desktop-accent);
   outline-offset: 2px;
+}
+
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(#chatMain,#chatMessages) {
+  background: var(--desktop-paper) !important;
+  color: var(--desktop-ink) !important;
+  box-shadow: none !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatMembers {
+  color: var(--desktop-ink) !important;
+}
+html.theme-pastel[data-chat-theme="original"] body :is(#chatWindow[data-chat-theme="original"],#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) :is([class~="text-white"],[class*="text-white/"]) {
+  color: var(--desktop-ink) !important;
+  text-shadow: none !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatConnectionStatus.text-emerald-300 {
+  color: #236147 !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatConnectionStatus.text-red-300 {
+  color: #922d49 !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input):focus {
+  border-color: var(--desktop-accent) !important;
+  box-shadow: none !important;
+}
+html.theme-pastel[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
+  --rgb-background: 232, 178, 204;
+  --rgb-color: 64, 39, 53;
+  --rgb-accent: 116, 53, 83;
+  --rgb-input: 240, 201, 219;
+  --rgb-input-border: 196, 137, 166;
+  --rgb-border: 173, 113, 142;
+  --border-radius: 4px;
+  --shadow: 2px 2px 0 rgba(0,0,0,.16);
+  color-scheme: light;
+}
+html.theme-pastel[data-chat-theme="original"] body .jami-reaction-tooltip::after {
+  background: var(--desktop-paper) !important;
+  border-color: var(--desktop-line) !important;
+}
+html.theme-pastel[data-chat-theme="original"] body .jami-remix-editor :is(.jami-remix-overlay-title,.jami-remix-overlay-hint,.jami-remix-section-title,.jami-remix-title,.jami-remix-footer,.jami-remix-sidebar) {
+  color: var(--desktop-ink) !important;
+}
+html.theme-pastel[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is([class~="text-white"],[class*="text-white/"]) {
+  color: var(--wp-text) !important;
+  text-shadow: none !important;
 }
