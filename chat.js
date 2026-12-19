@@ -442,7 +442,7 @@ transition-[height] duration-200
                 stars
             </button>
 			<button type="button" data-chat-theme-choice="original" role="menuitem">
-                original
+                default
             </button>
         </div>
     </div>
