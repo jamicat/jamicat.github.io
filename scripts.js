@@ -2293,6 +2293,7 @@ function applyWatchPartyState(state) {
     watchPartyState.enabled
         ? "watch-party"
         : "normal";
+  document.documentElement.classList.toggle('site-watch-party-active', watchPartyState.enabled);
   updateLocalPlaylistWindowVisibility();
 
   window.setHomepageSocialLinksVisible?.(
@@ -6141,6 +6142,12 @@ function initializeTillyVideoGallery() {
               );
             }
 
+            trigger.addEventListener('lgBeforeOpen', () => {
+              document.documentElement.classList.add('site-tilly-open');
+            });
+            trigger.addEventListener('lgAfterClose', () => {
+              document.documentElement.classList.remove('site-tilly-open');
+            });
             trigger.addEventListener(
               'lgAfterOpen',
               playActiveVideo
