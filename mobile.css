@@ -218,7 +218,18 @@ html.mobile-site body #tillyVideoTrigger {
   background: var(--desktop-paper);
   border-radius: 4px;
 }
-html.mobile-site body #tillyVideoTrigger img { width: 57px; max-height: 58px; object-fit: contain; }
+html.mobile-site body #tillyVideoTrigger img { display: none !important; }
+html.mobile-site body #tillyVideoTrigger::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  box-sizing: border-box;
+  border: 1px solid var(--desktop-line);
+  border-radius: 4px;
+  background: url("tilly1_thumb.jpg") 93% 49% / 155% auto no-repeat;
+}
 html.mobile-site body #tillyVideoTrigger .tilly-video-tooltip {
   position: static !important;
   transform: none !important;
