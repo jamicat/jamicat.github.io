@@ -1252,3 +1252,14 @@ html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-the
 html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow #localPlaylistCat {
   font-size: 14px;
 }
+
+html.theme-halloween[data-site-heading] body :is(#terminal #typed3,#terminal #typed3 span,#guestBookWindow #typed2,#guestBookWindow #typed2 span) {
+  text-shadow: 1px 2px 0 var(--desktop-title-shadow) !important;
+}
+html.theme-default[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) {
+  text-decoration-line: underline;
+  text-decoration-color: var(--desktop-title-second);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
