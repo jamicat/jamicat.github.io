@@ -94,7 +94,7 @@
       if (!byId("guestBookWindow")) window.showGuestBook?.();
     } else if (next === "music") {
       if (party) {
-        if (window.chat?.watchParty?.enabled && !window.chat.watchPartyOpen) window.chat.toggleWatchParty?.();
+        if (window.chat?.watchParty?.enabled && !window.chat.chatLocked && !window.chat.watchPartyOpen) window.chat.toggleWatchParty?.();
       } else {
         const panel = byId("localPlaylistWindow");
         if (panel?.hidden) window.showList?.();
@@ -139,7 +139,7 @@
     watch(watchPartyPanel, { attributes: true, attributeFilter: ["class"] });
     watch(byId("terminalContent"), { childList: true });
 
-    if (!touchedMembers && chat && window.chat) {
+    if (!touchedMembers && chat && window.chat && !window.chat.chatLocked) {
       touchedMembers = true;
       initialMembersVisible = window.chat.membersVisible;
       if (window.chat.membersVisible) byId("chatMembersToggle")?.click();
@@ -202,7 +202,7 @@
       root.style.removeProperty("--mobile-vh");
       nav.hidden = true;
       byId("chatWindow")?.classList.toggle("jami-chat-hidden-by-visitor", initialChatHidden);
-      if (initialMembersVisible !== null && window.chat?.membersVisible !== initialMembersVisible) byId("chatMembersToggle")?.click();
+      if (initialMembersVisible !== null && !window.chat?.chatLocked && window.chat?.membersVisible !== initialMembersVisible) byId("chatMembersToggle")?.click();
       initialMembersVisible = null;
       window.scrollTo(0, 0);
     }
