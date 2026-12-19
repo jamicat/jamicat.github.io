@@ -55,9 +55,13 @@
       if (button.dataset.mobileView === view) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     });
-    const label = nav.querySelector('[data-mobile-view="music"] span');
-    if (label) label.textContent = party ? "party" : "music";
-    nav.querySelector('[data-mobile-view="music"]')?.setAttribute("aria-label", party ? "watch party" : "music player");
+    const homeButton = nav.querySelector(':scope > button[data-mobile-view="home"]');
+    const musicButton = nav.querySelector(':scope > button[data-mobile-view="music"]');
+    const homeLabel = homeButton?.querySelector("span");
+    const musicLabel = musicButton?.querySelector("span");
+    if (homeLabel) homeLabel.textContent = "home";
+    if (musicLabel) musicLabel.textContent = party ? "party" : "music";
+    musicButton?.setAttribute("aria-label", party ? "watch party" : "music player");
   }
 
   function closePartyPanel() {
