@@ -443,7 +443,7 @@ transition-[height] duration-200
                 transparent
             </button>
             <button type="button" data-chat-theme-choice="halloween" role="menuitem">
-                halloween
+                dark
             </button>
             <button type="button" data-chat-theme-choice="paws" role="menuitem">
                 pastel
