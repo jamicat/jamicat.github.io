@@ -550,7 +550,7 @@ html.theme-default[data-chat-theme="original"] body #chatWindow[data-chat-theme=
   color: var(--desktop-accent) !important;
   border-color: var(--desktop-line) !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
+html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
   background: var(--desktop-paper) !important;
   border: 1px solid var(--desktop-line) !important;
   border-radius: 4px !important;
@@ -560,7 +560,7 @@ html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatT
   -webkit-backdrop-filter: none !important;
   scrollbar-color: var(--desktop-line) var(--desktop-inset);
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) :is(button,input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),select,textarea) {
+html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) :is(button,input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]),select,textarea) {
   background: var(--desktop-inset) !important;
   color: var(--desktop-ink) !important;
   border-color: var(--desktop-divider) !important;
@@ -568,12 +568,12 @@ html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatT
   box-shadow: none !important;
   text-shadow: none !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) button:is(:hover,:focus-visible,.is-active,.is-selected,[aria-pressed="true"]) {
+html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-chat-tree-reveal) button:is(:hover,:focus-visible,.is-active,.is-selected,[aria-pressed="true"]) {
   background: var(--desktop-hover) !important;
   color: var(--desktop-accent) !important;
   border-color: var(--desktop-line) !important;
 }
-html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,#chatWatchPartyPanel,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-emoji-animation-picker,.jami-emoji-party-picker) :is(h2,h3,.theme-heading,.jami-cute-profile-title,.jami-saved-remix-title,.jami-name-history-title,.jami-emoji-animation-picker-heading,.jami-emoji-party-picker-heading) {
+html.theme-default[data-chat-theme="original"] body :is(#chatAvatarPicker,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-emoji-animation-picker,.jami-emoji-party-picker) :is(h2,h3,.theme-heading,.jami-cute-profile-title,.jami-saved-remix-title,.jami-name-history-title,.jami-emoji-animation-picker-heading,.jami-emoji-party-picker-heading) {
   color: var(--desktop-accent) !important;
   text-shadow: none !important;
 }
@@ -628,8 +628,8 @@ html.theme-default[data-chat-theme="original"] body .jami-remix-editor :is(.jami
 }
 
 
-html.theme-default[data-chat-theme="original"] body :is(#chatWatchPartyPanel,.watch-party-visualizer-window,.jami-admin-glass-panel) :is(div,section,label)[class*="bg-black/"],
-html.theme-default[data-chat-theme="original"] body :is(#chatWatchPartyPanel,.watch-party-visualizer-window,.jami-admin-glass-panel) :is(div,section,label)[class*="bg-white/"] {
+html.theme-default[data-chat-theme="original"] body :is(.jami-admin-glass-panel) :is(div,section,label)[class*="bg-black/"],
+html.theme-default[data-chat-theme="original"] body :is(.jami-admin-glass-panel) :is(div,section,label)[class*="bg-white/"] {
   background: var(--desktop-inset) !important;
   border-color: var(--desktop-divider) !important;
 }
@@ -685,4 +685,124 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed
   html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed3,#terminal #typed3 span) {
     font-size: 1.05rem !important;
   }
+}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#artGallery,.jami-gallery,.jami-art-fullscreen,.jami-art-lightgallery,.jami-gallery-lightbox-caption),
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#artGallery,.jami-gallery,.jami-art-fullscreen,.jami-art-lightgallery,.jami-gallery-lightbox-caption) :is(div,span,p,h1,h2,h3,h4,strong,small,label,a,button:not(.lg-icon),input,textarea,select) {
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWindow[data-chat-theme="original"],#chatAvatarPicker,#chatEmojiPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message),
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWindow[data-chat-theme="original"],#chatAvatarPicker,#chatEmojiPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) :is(#chatTitle,#chatTitleBar,#chatMembers,#chatMessages,#chatMotd,#chatControls,#chatTyping,div,span,p,h1,h2,h3,h4,strong,small,label,a,button,input,textarea,select) {
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
+  --font-family: var(--site-body-family, "Site Fredoka", sans-serif);
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) {
+  --wp-bg: var(--desktop-paper);
+  --wp-header: var(--desktop-header);
+  --wp-inset: var(--desktop-inset);
+  --wp-hover: var(--desktop-hover);
+  --wp-line: var(--desktop-line);
+  --wp-divider: var(--desktop-divider);
+  --wp-text: var(--desktop-ink);
+  --wp-muted: var(--desktop-muted);
+  --wp-accent: var(--desktop-accent);
+  color: var(--wp-text) !important;
+  border-radius: 4px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.22) !important;
+  scrollbar-color: var(--wp-line) var(--wp-inset);
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu)[data-theme]:not([data-theme="default"]):not([data-theme="rainbow"]) {
+  --wp-bg: color-mix(in srgb, #202028 64%, var(--watch-party-accent) 36%);
+  --wp-header: color-mix(in srgb, #202028 56%, var(--watch-party-accent) 44%);
+  --wp-inset: color-mix(in srgb, #17171f 80%, var(--watch-party-accent) 20%);
+  --wp-hover: color-mix(in srgb, #202028 48%, var(--watch-party-accent) 52%);
+  --wp-line: color-mix(in srgb, #8e8997 38%, var(--watch-party-accent) 62%);
+  --wp-divider: color-mix(in srgb, #42414a 48%, var(--watch-party-accent) 52%);
+  --wp-text: #fff7fb;
+  --wp-muted: color-mix(in srgb, #f9f1f5 80%, var(--watch-party-accent) 20%);
+  --wp-accent: color-mix(in srgb, #fff 65%, var(--watch-party-accent) 35%);
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):not([data-theme="rainbow"]) {
+  background: var(--wp-bg) !important;
+  border: 1px solid var(--wp-line) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu)[data-theme="rainbow"] {
+  --wp-bg: #393143;
+  --wp-header: #4b3d54;
+  --wp-inset: #312d40;
+  --wp-hover: #60536f;
+  --wp-line: #9b89ad;
+  --wp-divider: #6d6081;
+  --wp-text: #fff7fb;
+  --wp-muted: #e7ddf3;
+  --wp-accent: #f1dfff;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(.watch-party-drag-area,[data-watch-party-queue-heading],[data-watch-party-now-playing-heading],.theme-heading) {
+  color: var(--wp-accent) !important;
+  border-color: var(--wp-divider) !important;
+  text-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is([data-watch-party-now-playing],[data-watch-party-queue-box],[data-watch-party-progress-current-tooltip],[data-watch-party-progress-hover-tooltip],#watchPartyColourPicker,div[class*="bg-black/"],div[class*="bg-white/"]) {
+  background: var(--wp-inset) !important;
+  border-color: var(--wp-divider) !important;
+  border-radius: 3px;
+  color: var(--wp-text) !important;
+  box-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(button,input:not([type="range"]):not([type="checkbox"]):not([type="color"]),select,textarea) {
+  background-color: var(--wp-inset) !important;
+  border-color: var(--wp-divider) !important;
+  color: var(--wp-text) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(button,[data-watch-party-video-link]):is(:hover,:focus-visible,.is-active,[aria-pressed="true"]) {
+  background-color: var(--wp-hover) !important;
+  border-color: var(--wp-line) !important;
+  color: var(--wp-accent) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(input,textarea)::placeholder {
+  color: var(--wp-muted) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is([data-watch-party-now-playing-title],[data-watch-party-requested-label],[data-watch-party-time],.watch-party-playlist-label) {
+  color: var(--wp-muted) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is([data-watch-party-progress-fill],[data-watch-party-resize-grip]) {
+  background: var(--wp-accent) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) input[type="range"] {
+  accent-color: var(--wp-accent);
+}
+
+
+#siteClock {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  padding: 4px 11px;
+  background: var(--desktop-paper, #292b32);
+  color: var(--desktop-accent, #e1e2e9);
+  border: 1px solid var(--desktop-line, #6a6d78);
+  border-radius: 4px;
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  pointer-events: none;
+  user-select: none;
+}
+#siteClock[hidden],
+html.site-watch-party-active #siteClock,
+html.site-tilly-open #siteClock,
+html.letter-maker-open #siteClock {
+  display: none !important;
 }
