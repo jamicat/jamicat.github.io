@@ -44,11 +44,12 @@ html.theme-halloween {
   --desktop-muted: #c9cbd2;
   --desktop-accent: #e1e2e9;
   --desktop-accent2: #b5bac8;
-  --desktop-pattern: #363942;
-  --desktop-tile-size: 58px 58px;
+  --desktop-pattern: #2c3039;
+  --desktop-tile-size: 56px 56px;
   --desktop-tile:
-    radial-gradient(ellipse 5px 1.15px at 14px 14px, var(--desktop-pattern) 90%, transparent 100%),
-    radial-gradient(ellipse 5px 1.15px at 43px 43px, var(--desktop-pattern) 90%, transparent 100%);
+    linear-gradient(45deg, transparent 49.2%, var(--desktop-pattern) 49.5% 50.5%, transparent 50.8%),
+    linear-gradient(-45deg, transparent 49.2%, var(--desktop-pattern) 49.5% 50.5%, transparent 50.8%),
+    conic-gradient(from 45deg at 50% 50%, #20232a 0 25%, #252831 25% 50%, #20232a 50% 75%, #252831 75%);
   --desktop-dog-bg: #d0d3dd;
   --desktop-dog-ink: #30323a;
 }
@@ -64,15 +65,16 @@ html.theme-default {
   --desktop-muted: #d4dec9;
   --desktop-accent: #cde1b6;
   --desktop-accent2: #efd3a2;
-  --desktop-pattern: #506a57;
+  --desktop-pattern: #58725d;
   --desktop-dog-bg: #dae5bf;
   --desktop-dog-ink: #384b37;
-  --desktop-tile-size: 40px 40px;
+  --desktop-tile-size: 40px 40px, 40px 40px, 40px 40px, 40px 40px, 80px 80px;
   --desktop-tile:
-    radial-gradient(ellipse 2.8px 4.6px at 17px 14px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(ellipse 2.8px 4.6px at 17px 14px, #68856b 95%, transparent 100%),
     radial-gradient(ellipse 4.2px 2.7px at 23px 19px, var(--desktop-pattern) 95%, transparent 100%),
     radial-gradient(ellipse 1.2px 5px at 20px 22px, var(--desktop-pattern) 95%, transparent 100%),
-    radial-gradient(circle 1px at 2px 2px, var(--desktop-pattern) 90%, transparent 100%);
+    radial-gradient(circle 1px at 2px 2px, #526958 90%, transparent 100%),
+    conic-gradient(from 90deg at 50% 50%, rgba(100,137,95,.15) 0 25%, rgba(0,0,0,.06) 25% 50%, rgba(100,137,95,.15) 50% 75%, rgba(0,0,0,.06) 75%);
 }
 html[data-site-background="theme"] #bgndVideo:not(.is-video-playing) {
   background-color: var(--desktop-bg, #0d1421);
