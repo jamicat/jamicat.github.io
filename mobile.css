@@ -213,30 +213,33 @@ html.mobile-site body #tillyVideoTrigger {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  box-sizing: border-box;
+  padding: 3px 4px 3px 53px;
+  overflow: hidden;
   border: 1px solid var(--desktop-line);
   background: var(--desktop-paper);
   border-radius: 4px;
 }
-html.mobile-site body #tillyVideoTrigger img { display: none !important; }
-html.mobile-site body #tillyVideoTrigger::before {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  box-sizing: border-box;
-  border: 1px solid var(--desktop-line);
-  border-radius: 4px;
-  background: url("tilly1_thumb.jpg") 93% 49% / 155% auto no-repeat;
+html.mobile-site body #tillyVideoTrigger img {
+  display: block !important;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
 }
 html.mobile-site body #tillyVideoTrigger .tilly-video-tooltip {
   position: static !important;
   transform: none !important;
   opacity: 1 !important;
   visibility: visible !important;
-  font-size: 12px !important;
+  font-size: clamp(13px, 3.5vw, 15px) !important;
+  padding: 5px 7px;
+  line-height: 1.1;
   white-space: normal;
+  text-align: center;
 }
 html.mobile-site body #letterMakerTrigger {
   order: 4;
