@@ -321,6 +321,9 @@ html[data-site-heading="fredoka"] { --site-heading-family: "Site Fredoka", sans-
 html[data-site-heading="retro"] { --site-heading-family: "nintendoh", sans-serif; --site-heading-weight: 400; }
 html[data-site-heading="serif"] { --site-heading-family: "spirits", serif; --site-heading-weight: 400; }
 html[data-site-heading="fink"] { --site-heading-family: "Fink", serif; --site-heading-weight: 400; }
+html[data-site-heading="dynapuff"] { --site-heading-family: "DynaPuff", sans-serif; --site-heading-weight: 400; }
+html[data-site-heading="nunito"] { --site-heading-family: "nunito", sans-serif; --site-heading-weight: 600; }
+html[data-site-heading="sans"] { --site-heading-family: Arial, Helvetica, sans-serif; --site-heading-weight: 600; }
 html:is(.theme-pastel,.theme-halloween,.theme-default):not([data-site-heading="original"]) body :is(#terminal #typed3,#terminal #typed3 span,#guestBookWindow #typed2,#guestBookWindow #typed2 span,#terminal #terminalMinimizedLabel) {
   font-family: var(--site-heading-family, "Site Fredoka", sans-serif) !important;
   font-weight: var(--site-heading-weight, 500) !important;
@@ -1169,4 +1172,19 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) * {
   font-family: var(--watch-party-site-font) !important;
+}
+
+.letter-maker-paper[data-letter-font="fredoka"] :is(.letter-maker-message,.letter-maker-signature) {
+  font-family: "Site Fredoka", sans-serif;
+  font-weight: 400;
+}
+
+.letter-maker-paper[data-letter-font="storybook"] :is(.letter-maker-message,.letter-maker-signature) {
+  font-family: "spirits", serif;
+  font-weight: 400;
+}
+
+.letter-maker-paper[data-letter-font="fink"] :is(.letter-maker-message,.letter-maker-signature) {
+  font-family: "Fink", serif;
+  font-weight: 400;
 }
