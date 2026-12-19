@@ -153,8 +153,8 @@ const themes = {
     typedOverride: 'text-zinc-300',
     typed2Text: 'guestbook!',
     typed3Text: 'Jamie',
-    avatar: 'halloween1.png',
-    gbAvatar: 'halloween2.png',
+    avatar: 'g2.gif',
+    gbAvatar: 'g2.gif',
     headingFont: '"DynaPuff"',
     bodyFont: '"nintendoh"',
     buttonColor: 'bg-transparent hover:bg-white/5',
@@ -4420,7 +4420,6 @@ const localPlaylistVolume = document.getElementById("localPlaylistVolume");
 const localPlaylistNoteThumb = document.getElementById("localPlaylistNoteThumb");
 const localPlaylistCat = document.getElementById("localPlaylistCat");
 const localPlaylistNotes = document.getElementById("localPlaylistNotes");
-const localPlaylistIdleMessage = document.getElementById("localPlaylistIdleMessage");
 const localPlaylistCatTrack = document.getElementById("localPlaylistCatTrack");
 const localPlaylistPixelCat = document.getElementById("localPlaylistPixelCat");
 let localPlaylistPixelFrame = 0;
@@ -4587,7 +4586,6 @@ function updateLocalPlaylistCat() {
     }
     localPlaylistCat.textContent = localPlaylistIdleFaces[localPlaylistIdleFaceIndex];
   }
-  if (localPlaylistIdleMessage) localPlaylistIdleMessage.hidden = singing;
   if (localPlaylistNotes) {
     const note = singing ? localPlaylistMusicNotes[Math.floor(Math.random() * localPlaylistMusicNotes.length)] : "";
     localPlaylistNotes.textContent = note;
@@ -4657,7 +4655,6 @@ function updateLocalPlaylistWindow() {
   document.getElementById("localPlaylistPlay").classList.toggle("is-playing", isPlaying);
   document.getElementById("localPlaylistPlay").setAttribute("aria-label", isPlaying ? "pause" : "play");
   document.getElementById("localPlaylistPlay").title = isPlaying ? "pause" : "play";
-  if (localPlaylistIdleMessage) localPlaylistIdleMessage.hidden = isPlaying && playbackMode === "normal";
   if (!isPlaying && localPlaylistCat && localPlaylistFaceIndex) {
     localPlaylistFaceIndex = 0;
     localPlaylistIdleFaceIndex = 0;
