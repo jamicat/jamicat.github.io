@@ -1,36 +1,36 @@
 html.theme-pastel {
-  --desktop-bg: #51434f;
-  --desktop-paper: #765f70;
-  --desktop-header: #856c7e;
-  --desktop-inset: #5e4b5c;
-  --desktop-hover: #96788c;
-  --desktop-line: #b49bad;
-  --desktop-divider: #917789;
-  --desktop-ink: #fff5fa;
-  --desktop-muted: #f1dbe8;
-  --desktop-accent: #ffd7e7;
-  --desktop-accent2: #f8ddb7;
-  --desktop-pattern: #c39ab0;
-  --desktop-heart-lilac: #b4a3cb;
-  --desktop-heart-mint: #a3bcb7;
-  --desktop-heart-peach: #d2b19f;
+  --desktop-bg: #50364f;
+  --desktop-paper: #97598f;
+  --desktop-header: #92528a;
+  --desktop-inset: #75456f;
+  --desktop-hover: #a06096;
+  --desktop-line: #c18fba;
+  --desktop-divider: #b277a7;
+  --desktop-ink: #fff7fc;
+  --desktop-muted: #f6e4f4;
+  --desktop-accent: #ffdbf2;
+  --desktop-accent2: #e3d4ff;
+  --desktop-pattern: #e8a6d3;
+  --desktop-heart-lilac: #bca9ec;
+  --desktop-heart-blue: #a9cde6;
+  --desktop-heart-mint: #b7dfca;
   --desktop-tile-size: 208px 52px;
   --desktop-tile:
     radial-gradient(circle 3.8px at 22.5px 22px, var(--desktop-pattern) 95%, transparent 100%),
     radial-gradient(circle 3.8px at 29.5px 22px, var(--desktop-pattern) 95%, transparent 100%),
     radial-gradient(circle 3.8px at 74.5px 22px, var(--desktop-heart-lilac) 95%, transparent 100%),
     radial-gradient(circle 3.8px at 81.5px 22px, var(--desktop-heart-lilac) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 126.5px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 133.5px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 178.5px 22px, var(--desktop-heart-peach) 95%, transparent 100%),
-    radial-gradient(circle 3.8px at 185.5px 22px, var(--desktop-heart-peach) 95%, transparent 100%),
+    radial-gradient(circle 3.8px at 126.5px 22px, var(--desktop-heart-blue) 95%, transparent 100%),
+    radial-gradient(circle 3.8px at 133.5px 22px, var(--desktop-heart-blue) 95%, transparent 100%),
+    radial-gradient(circle 3.8px at 178.5px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
+    radial-gradient(circle 3.8px at 185.5px 22px, var(--desktop-heart-mint) 95%, transparent 100%),
     linear-gradient(to bottom, var(--desktop-bg) 0 23px, transparent 23px 31px, var(--desktop-bg) 31px),
     conic-gradient(from 315deg at 26px 30px, var(--desktop-pattern) 0deg 90deg, transparent 90deg),
     conic-gradient(from 315deg at 78px 30px, var(--desktop-heart-lilac) 0deg 90deg, transparent 90deg),
-    conic-gradient(from 315deg at 130px 30px, var(--desktop-heart-mint) 0deg 90deg, transparent 90deg),
-    conic-gradient(from 315deg at 182px 30px, var(--desktop-heart-peach) 0deg 90deg, transparent 90deg);
-  --desktop-dog-bg: #f0c9dd;
-  --desktop-dog-ink: #52364b;
+    conic-gradient(from 315deg at 130px 30px, var(--desktop-heart-blue) 0deg 90deg, transparent 90deg),
+    conic-gradient(from 315deg at 182px 30px, var(--desktop-heart-mint) 0deg 90deg, transparent 90deg);
+  --desktop-dog-bg: #f1b9dc;
+  --desktop-dog-ink: #55324f;
 }
 html.theme-halloween {
   --desktop-bg: #1b1d23;
@@ -326,9 +326,9 @@ html:is(.theme-pastel,.theme-halloween,.theme-default):not([data-site-heading="o
   letter-spacing: .015em;
   text-shadow: none !important;
 }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-pink { color: #f1bfd2 !important; }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-yellow { color: #e7d0a5 !important; }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #b5ccd9 !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-pink { color: #ffdcf0 !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-yellow { color: #e5d6ff !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #d4eaff !important; }
 #siteHeadingOptions {
   display: grid;
   gap: 4px;
@@ -636,4 +636,53 @@ html.theme-default[data-chat-theme="original"] body :is(#chatWatchPartyPanel,.wa
 html.theme-default[data-chat-theme="original"] body :is(.jami-saved-remix-header,.jami-name-history-header,.jami-name-history-footer,.jami-emoji-animation-picker-header,.jami-emoji-party-picker-header) {
   background: var(--desktop-header) !important;
   border-color: var(--desktop-divider) !important;
+}
+
+@supports (mask-composite: intersect) {
+  html.theme-pastel[data-site-background="theme"] #bgndVideo:not(.is-video-playing) {
+    background-image: none;
+  }
+  html.theme-pastel[data-site-background="theme"] #bgndVideo:not(.is-video-playing)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(135deg,
+      var(--desktop-pattern) 16px 52.7696px,
+      var(--desktop-heart-lilac) 52.7696px 89.5392px,
+      var(--desktop-heart-blue) 89.5392px 126.3088px,
+      var(--desktop-heart-mint) 126.3088px 163.0784px);
+    background-size: 208px 208px;
+    mask-image:
+      radial-gradient(circle 3.8px at 22.5px 22px, #000 95%, transparent 100%),
+      radial-gradient(circle 3.8px at 29.5px 22px, #000 95%, transparent 100%),
+      conic-gradient(from 315deg at 26px 30px, #000 0deg 90deg, transparent 90deg),
+      linear-gradient(to bottom, transparent 0 23px, #000 23px 31px, transparent 31px);
+    mask-size: 52px 52px;
+    mask-repeat: repeat;
+    mask-composite: add, add, intersect;
+  }
+}
+html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name) .pastel-jamie-pink {
+  color: #ffdaee !important;
+}
+html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name) .pastel-jamie-yellow {
+  color: #e5d6ff !important;
+}
+html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name) .pastel-jamie-blue {
+  color: #d4eaff !important;
+}
+html.theme-pastel body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-count,.local-playlist-heart,.local-playlist-track.is-playing::before) {
+  color: var(--desktop-accent) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed3,#terminal #typed3 span) {
+  font-size: 1.45rem !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed,#terminal #typed .typed-paw-text) {
+  font-size: .76rem !important;
+}
+@media (max-width: 950px) and (pointer: coarse) {
+  html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed3,#terminal #typed3 span) {
+    font-size: 1.05rem !important;
+  }
 }
