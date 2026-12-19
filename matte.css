@@ -891,8 +891,13 @@ html.theme-pastel body .jami-gallery .jami-gallery-folder-photo {
   background: #fff0f5;
   box-shadow: 0 3px 8px rgba(114, 64, 89, .18);
 }
-html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2,#terminalMinimizedLabel) {
+html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2) {
   color: #f6a8c8 !important;
+}
+html.theme-pastel body #terminal.terminal-minimized #terminalMinimizedLabel {
+  color: #3b506e !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
 }
 html.theme-pastel body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-heart,.local-playlist-transport button,.local-playlist-volume svg,.local-playlist-jamie-heart) {
   color: var(--desktop-accent) !important;
