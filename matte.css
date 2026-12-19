@@ -6,10 +6,10 @@ html.theme-pastel {
   --desktop-hover: #f2c1d9;
   --desktop-line: #ad718e;
   --desktop-divider: #c489a6;
-  --desktop-ink: #fff7fc;
-  --desktop-muted: #f6e4f4;
-  --desktop-accent: #ffdbf2;
-  --desktop-accent2: #e3d4ff;
+  --desktop-ink: #704b60;
+  --desktop-muted: #785166;
+  --desktop-accent: #8c476c;
+  --desktop-accent2: #785b91;
   --desktop-pattern: #f4c8df;
   --desktop-heart-lilac: #d9c9f0;
   --desktop-heart-blue: #c6e0f2;
@@ -327,9 +327,9 @@ html:is(.theme-pastel,.theme-halloween,.theme-default):not([data-site-heading="o
   letter-spacing: .015em;
   text-shadow: none !important;
 }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-pink { color: #ffdcf0 !important; }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-yellow { color: #e5d6ff !important; }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #d4eaff !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-pink { color: #9d4f7b !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-yellow { color: #80639c !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #527392 !important; }
 #siteHeadingOptions {
   display: grid;
   gap: 4px;
@@ -665,13 +665,13 @@ html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami
   }
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-pink {
-  color: #ffdaee !important;
+  color: #87466a !important;
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-yellow {
-  color: #e5d6ff !important;
+  color: #75558d !important;
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-blue {
-  color: #d4eaff !important;
+  color: #496b87 !important;
 }
 html.theme-pastel body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-count,.local-playlist-heart,.local-playlist-track.is-playing::before) {
   color: var(--desktop-accent) !important;
@@ -892,7 +892,7 @@ html.theme-pastel body .jami-gallery .jami-gallery-folder-photo {
   box-shadow: 0 3px 8px rgba(114, 64, 89, .18);
 }
 html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2,#terminalMinimizedLabel) {
-  color: #ffdcf0 !important;
+  color: #9d4f7b !important;
 }
 html.theme-pastel body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-heart,.local-playlist-transport button,.local-playlist-volume svg,.local-playlist-jamie-heart) {
   color: var(--desktop-accent) !important;
@@ -908,7 +908,7 @@ html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="
 
 html.theme-pastel body :is(#terminal,#guestBookWindow,#guestbookComments,#localPlaylistWindow,#discordStatus,.jami-gallery,.jami-art-fullscreen,.jami-art-lightgallery,.homepage-media-controls,.homepage-view-counter,#siteClock,#siteBackgroundSelector,#tooltip,.letter-maker-window),
 html.theme-pastel body :is(#terminal,#guestBookWindow,#guestbookComments,#localPlaylistWindow,#discordStatus,.jami-gallery,.jami-art-fullscreen,.jami-art-lightgallery,.homepage-media-controls,.homepage-view-counter,#siteClock,#siteBackgroundSelector,#tooltip,.letter-maker-window) :is(span,p,a,button,svg,label,small,.gb-name,.gb-comment,.gb-timestamp,.gb-reply-head,#typed,#typed2,#typed3,#welcomeMessage) {
-  text-shadow: 0 1px 1px rgba(91,46,74,.85) !important;
+  text-shadow: none !important;
 }
 html.theme-pastel body #guestBookWindow :is(#name,#message) {
   color: #593d4e !important;
