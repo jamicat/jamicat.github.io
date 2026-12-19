@@ -6,10 +6,10 @@ html.theme-pastel {
   --desktop-hover: #f2c1d9;
   --desktop-line: #ad718e;
   --desktop-divider: #c489a6;
-  --desktop-ink: #704b60;
-  --desktop-muted: #785166;
-  --desktop-accent: #8c476c;
-  --desktop-accent2: #785b91;
+  --desktop-ink: #865571;
+  --desktop-muted: #8a5876;
+  --desktop-accent: #a34980;
+  --desktop-accent2: #9165af;
   --desktop-pattern: #f4c8df;
   --desktop-heart-lilac: #d9c9f0;
   --desktop-heart-blue: #c6e0f2;
@@ -327,9 +327,9 @@ html:is(.theme-pastel,.theme-halloween,.theme-default):not([data-site-heading="o
   letter-spacing: .015em;
   text-shadow: none !important;
 }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-pink { color: #9d4f7b !important; }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-yellow { color: #80639c !important; }
-html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #527392 !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-pink { color: #b34a8b !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-yellow { color: #9467b6 !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #5083b5 !important; }
 #siteHeadingOptions {
   display: grid;
   gap: 4px;
@@ -665,13 +665,13 @@ html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami
   }
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-pink {
-  color: #87466a !important;
+  color: #a34c83 !important;
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-yellow {
-  color: #75558d !important;
+  color: #8b62a9 !important;
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-blue {
-  color: #496b87 !important;
+  color: #507aa5 !important;
 }
 html.theme-pastel body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-count,.local-playlist-heart,.local-playlist-track.is-playing::before) {
   color: var(--desktop-accent) !important;
@@ -892,7 +892,7 @@ html.theme-pastel body .jami-gallery .jami-gallery-folder-photo {
   box-shadow: 0 3px 8px rgba(114, 64, 89, .18);
 }
 html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2,#terminalMinimizedLabel) {
-  color: #9d4f7b !important;
+  color: #b34a8b !important;
 }
 html.theme-pastel body #localPlaylistWindow :is(.local-playlist-heading,.local-playlist-heart,.local-playlist-transport button,.local-playlist-volume svg,.local-playlist-jamie-heart) {
   color: var(--desktop-accent) !important;
@@ -978,4 +978,15 @@ html.theme-pastel body #homepageViewCounter :is(#siteViewCount,.homepage-view-ic
 }
 html.theme-pastel body #homepageViewCounter .homepage-view-icon {
   filter: drop-shadow(0 1px 1px rgba(91,46,74,.5)) !important;
+}
+
+html body #letterMakerTrigger .letter-mail-green {
+  display: none;
+}
+html.theme-default body #letterMakerTrigger .letter-mail-pink {
+  display: none;
+}
+html.theme-default body #letterMakerTrigger .letter-mail-green {
+  display: block;
+  filter: saturate(.72);
 }
