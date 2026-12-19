@@ -6,10 +6,10 @@ html.theme-pastel {
   --desktop-hover: #f2c1d9;
   --desktop-line: #ad718e;
   --desktop-divider: #c489a6;
-  --desktop-ink: #746b75;
-  --desktop-muted: #7c727a;
-  --desktop-accent: #a45f79;
-  --desktop-accent2: #957b48;
+  --desktop-ink: #45618a;
+  --desktop-muted: #53698e;
+  --desktop-accent: #486b99;
+  --desktop-accent2: #4b719a;
   --desktop-pattern: #f4c8df;
   --desktop-heart-lilac: #d9c9f0;
   --desktop-heart-blue: #c6e0f2;
@@ -30,7 +30,7 @@ html.theme-pastel {
     conic-gradient(from 315deg at 130px 30.91px, var(--desktop-heart-blue) 0deg 90deg, transparent 90deg),
     conic-gradient(from 315deg at 182px 30.91px, var(--desktop-heart-mint) 0deg 90deg, transparent 90deg);
   --desktop-dog-bg: #f5cce1;
-  --desktop-dog-ink: #642c4a;
+  --desktop-dog-ink: #42618b;
 }
 html.theme-halloween {
   --desktop-bg: #1b1d23;
@@ -866,8 +866,8 @@ html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
   --rgb-background: 232, 178, 204;
-  --rgb-color: 88, 81, 91;
-  --rgb-accent: 116, 82, 103;
+  --rgb-color: 63, 88, 123;
+  --rgb-accent: 66, 97, 139;
   --rgb-input: 240, 201, 219;
   --rgb-input-border: 196, 137, 166;
   --rgb-border: 173, 113, 142;
@@ -911,17 +911,17 @@ html.theme-pastel body :is(#terminal,#guestBookWindow,#guestbookComments,#localP
   text-shadow: none !important;
 }
 html.theme-pastel body #guestBookWindow :is(#name,#message) {
-  color: #593d4e !important;
+  color: #3f587b !important;
   text-shadow: none !important;
 }
 html.theme-pastel body #guestBookWindow :is(#name,#message)::placeholder {
-  color: #644457 !important;
+  color: #405d83 !important;
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatWindow[data-chat-theme="original"],#chatAvatarPicker,#chatEmojiPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
-  --desktop-ink: #58515b;
-  --desktop-muted: #625963;
-  --desktop-accent: #745267;
-  --desktop-accent2: #686379;
+  --desktop-ink: #3f587b;
+  --desktop-muted: #405d83;
+  --desktop-accent: #42618b;
+  --desktop-accent2: #4b719a;
 }
 
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
@@ -974,10 +974,10 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigge
 html.theme-pastel body #homepageViewCounter,
 html.theme-pastel body #homepageViewCounter :is(#siteViewCount,.homepage-view-icon) {
   color: #fff7fc !important;
-  text-shadow: 0 1px 1px rgba(91,46,74,.85) !important;
+  text-shadow: 0 1px 1px rgba(44,69,103,.85) !important;
 }
 html.theme-pastel body #homepageViewCounter .homepage-view-icon {
-  filter: drop-shadow(0 1px 1px rgba(91,46,74,.5)) !important;
+  filter: drop-shadow(0 1px 1px rgba(44,69,103,.5)) !important;
 }
 
 html body #letterMakerTrigger :is(.letter-mail-green,.letter-mail-blue) {
@@ -996,7 +996,7 @@ html.theme-default body #letterMakerTrigger .letter-mail-green {
 }
 
 html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2,#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) :is(.pastel-jamie-pink,.pastel-jamie-yellow,.pastel-jamie-blue) {
-  -webkit-text-stroke: .8px rgba(91,57,73,.72);
+  -webkit-text-stroke: .8px rgba(62,85,124,.80);
   paint-order: stroke fill;
   text-shadow: none !important;
 }
@@ -1004,4 +1004,14 @@ html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2,#terminal 
 html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
   color: var(--desktop-muted) !important;
   opacity: 1 !important;
+}
+
+html.theme-pastel body :is(#siteClock,#discordStatus,#siteBackgroundSelector,.homepage-media-controls) {
+  --desktop-paper: #526c92;
+  --desktop-header: #46628a;
+  --desktop-inset: #526c92;
+  --desktop-line: #a5bedc;
+  --desktop-ink: #e2edf8;
+  --desktop-muted: #d1e1f3;
+  --desktop-accent: #d8e7f8;
 }
