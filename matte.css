@@ -1003,7 +1003,7 @@ html.theme-default body #letterMakerTrigger .letter-mail-green {
   filter: saturate(.72);
 }
 
-html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2) :is(.pastel-jamie-pink,.pastel-jamie-yellow,.pastel-jamie-blue) {
+html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-jamie-letter {
   -webkit-text-stroke: 0;
   text-shadow: 0 1px 1px rgba(62,85,124,.55) !important;
 }
