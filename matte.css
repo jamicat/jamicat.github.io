@@ -980,11 +980,15 @@ html.theme-pastel body #homepageViewCounter .homepage-view-icon {
   filter: drop-shadow(0 1px 1px rgba(91,46,74,.5)) !important;
 }
 
-html body #letterMakerTrigger .letter-mail-green {
+html body #letterMakerTrigger :is(.letter-mail-green,.letter-mail-blue) {
   display: none;
 }
-html.theme-default body #letterMakerTrigger .letter-mail-pink {
+html:is(.theme-default,.theme-pastel) body #letterMakerTrigger .letter-mail-pink {
   display: none;
+}
+html.theme-pastel body #letterMakerTrigger .letter-mail-blue {
+  display: block;
+  filter: saturate(.9) brightness(.82);
 }
 html.theme-default body #letterMakerTrigger .letter-mail-green {
   display: block;
