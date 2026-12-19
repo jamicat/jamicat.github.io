@@ -1,0 +1,412 @@
+/* Main-site matte desktop. These tokens are deliberately not used by chat. */
+html.theme-pastel {
+  --desktop-bg: #332a32;
+  --desktop-paper: rgba(77, 56, 64, .95);
+  --desktop-header: #614750;
+  --desktop-inset: #3a2d34;
+  --desktop-hover: #69515c;
+  --desktop-line: #9b7788;
+  --desktop-divider: #775a68;
+  --desktop-ink: #fff0e8;
+  --desktop-muted: #e1c4ce;
+  --desktop-accent: #f4bbd2;
+  --desktop-accent2: #f1d2a7;
+  --desktop-pattern: #674857;
+  --desktop-tile:
+    radial-gradient(circle 2.5px at 15px 14px, var(--desktop-pattern) 90%, transparent 100%),
+    radial-gradient(circle 2.5px at 19px 14px, var(--desktop-pattern) 90%, transparent 100%),
+    radial-gradient(ellipse 4.2px 1.8px at 17px 16px, var(--desktop-pattern) 90%, transparent 100%),
+    radial-gradient(ellipse 3px 1.8px at 17px 18px, var(--desktop-pattern) 90%, transparent 100%),
+    radial-gradient(circle 1.2px at 17px 20px, var(--desktop-pattern) 90%, transparent 100%),
+    radial-gradient(circle 1px at 1px 1px, var(--desktop-pattern) 90%, transparent 100%);
+}
+html.theme-halloween {
+  --desktop-bg: #17171a;
+  --desktop-paper: rgba(39, 39, 42, .95);
+  --desktop-header: #353538;
+  --desktop-inset: #1c1c1f;
+  --desktop-hover: #414145;
+  --desktop-line: #77777b;
+  --desktop-divider: #535357;
+  --desktop-ink: #f3f3f3;
+  --desktop-muted: #c9c9cc;
+  --desktop-accent: #e1e1e3;
+  --desktop-accent2: #aeafb4;
+  --desktop-pattern: #48484c;
+  --desktop-tile:
+    radial-gradient(ellipse 1.2px 5px at 17px 17px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(ellipse 5px 1.2px at 17px 17px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(circle 1px at 2px 2px, var(--desktop-pattern) 90%, transparent 100%);
+}
+html.theme-default {
+  --desktop-bg: #28362f;
+  --desktop-paper: rgba(58, 75, 65, .95);
+  --desktop-header: #4a5d4d;
+  --desktop-inset: #2d3b32;
+  --desktop-hover: #536957;
+  --desktop-line: #879d82;
+  --desktop-divider: #627762;
+  --desktop-ink: #f5f0e1;
+  --desktop-muted: #d4dec9;
+  --desktop-accent: #cde1b6;
+  --desktop-accent2: #efd3a2;
+  --desktop-pattern: #506a57;
+  --desktop-tile-size: 40px 40px;
+  /* Original two-leaf sprig, inspired by botanical stationery; no borrowed game art. */
+  --desktop-tile:
+    radial-gradient(ellipse 2.8px 4.6px at 17px 14px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(ellipse 4.2px 2.7px at 23px 19px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(ellipse 1.2px 5px at 20px 22px, var(--desktop-pattern) 95%, transparent 100%),
+    radial-gradient(circle 1px at 2px 2px, var(--desktop-pattern) 90%, transparent 100%);
+}
+/* Static pattern, or the existing animated starfield, or a quiet plain sky. 
+   No change to the video iframe or stacking while video is playing. */
+html[data-site-background="theme"] #bgndVideo:not(.is-video-playing) {
+  background-color: var(--desktop-bg, #0d1421);
+  background-image: var(--desktop-tile, none);
+  background-size: var(--desktop-tile-size, 34px 34px);
+}
+html[data-site-background="stars"] #bgndVideo:not(.is-video-playing) { background: #0d1421; }
+html[data-site-background="blank"] #bgndVideo:not(.is-video-playing) { background: #15171c; }
+html:not([data-site-background="stars"]) #jamiStarfield,
+body.video-backdrop-active #jamiStarfield { display: none !important; }
+
+#siteBackgroundSelector {
+  position: fixed;
+  bottom: max(13px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--desktop-line, #748094);
+  background: var(--desktop-inset, #27303d);
+  border-radius: 4px;
+  font: 11px/1.2 Nunito, sans-serif;
+  color: var(--desktop-muted, #d1d6df);
+}
+#siteBackgroundSelector button {
+  font: inherit;
+  padding: 5px 9px;
+  border-radius: 2px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+#siteBackgroundSelector button[aria-pressed="true"] {
+  background: var(--desktop-header, #485367);
+  color: var(--desktop-ink, #fff);
+}
+#siteBackgroundSelector button:hover { color: var(--desktop-accent, #fff); }
+#siteBackgroundSelector button:focus-visible { outline: 1px solid var(--desktop-accent, #fff); outline-offset: -1px; }
+body.video-backdrop-active #siteBackgroundSelector { display: none; }
+@media (max-width: 640px) {
+  #siteBackgroundSelector { bottom: auto; top: max(54px, calc(env(safe-area-inset-top) + 48px)); }
+}
+
+/* Only named website windows. Never use .terminal2 alone: chat also uses it. */
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal.terminal,#guestBookWindow.terminal2,#guestbookComments.gwterminal,#localPlaylistWindow.local-playlist-window,#discordStatus,.letter-maker-window,#tooltip) {
+  background: var(--desktop-paper) !important;
+  color: var(--desktop-ink);
+  border: 1px solid var(--desktop-line) !important;
+  border-radius: 4px !important;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.22) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminal.terminal-minimized { border-radius: 4px !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminal:not(.terminal-minimized)::before,
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal,#guestBookWindow) .drag-area > span::before {
+  content: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal,#guestBookWindow,#guestbookComments,#localPlaylistWindow,#discordStatus,#tooltip,.letter-maker-window,.homepage-media-controls,.homepage-view-counter) {
+  text-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal,#guestBookWindow,#guestbookComments,#localPlaylistWindow,#discordStatus,#tooltip,.homepage-media-controls) :is(span,p,a,button,svg,input,textarea,select) {
+  text-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal,#guestBookWindow) :is(#mainAvatar,#gbAvatar) {
+  filter: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminal:not(.terminal-minimized) #typed3::before,
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminal:not(.terminal-minimized) #typed3::after {
+  text-shadow: none !important;
+}
+/* Keep the original coloured lettering in Pastel and grayscale letters in Halloween. */
+html.theme-default body :is(#terminal #typed3,#guestBookWindow #typed2,#terminalMinimizedLabel) { color: var(--desktop-accent) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminalContent:has(> #buttonRow) > #typed {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 0 !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed,#terminal #typed span,#guestBookWindow #welcomeMessage,#guestBookWindow #welcomeMessage span) {
+  color: var(--desktop-ink) !important;
+  text-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #changeTheme,#terminal #terminalMinimize,#guestBookWindow button[onclick="closeGuestBook()"] svg) { color: var(--desktop-accent) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminalContent,#guestBookWindow) .terminal-button {
+  color: var(--desktop-accent) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminalContent,#guestBookWindow) .terminal-button::after { display: none !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminalContent:has(> #buttonRow) > #buttonRow .terminal-button:is(:hover,:focus-visible),
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestBookWindow .guestbook-submit:is(:hover,:focus-visible) { background: var(--desktop-hover) !important; box-shadow: none !important; transform: none !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #tooltip { background: var(--desktop-inset) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #tooltip button { color: var(--desktop-ink) !important; border-radius: 2px; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #tooltip button:is(:hover,:focus-visible),
+html.theme-pastel #tooltip #themePastel,
+html.theme-halloween #tooltip #themeHalloween,
+html.theme-default #tooltip #themeDefault { background: var(--desktop-header) !important; color: var(--desktop-accent) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestBookWindow :is(#name,#message) {
+  background: var(--desktop-inset) !important;
+  color: var(--desktop-ink) !important;
+  border: 1px solid var(--desktop-divider) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestBookWindow :is(#name,#message)::placeholder { color: var(--desktop-muted) !important; opacity: .85 !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestBookWindow :is(#name,#message):focus { outline: 1px solid var(--desktop-accent); outline-offset: -1px; }
+
+/* Guestbook cards: remove the ruled paper textures and all inset shine. */
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments > .gb-entry {
+  background: var(--desktop-inset) !important;
+  border: 1px solid var(--desktop-divider) !important;
+  border-radius: 3px !important;
+  margin: 0 0 8px !important;
+  padding: 10px !important;
+  box-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments > .gb-entry:last-child { margin-bottom: 0 !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-entry::after { display: none !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-entry :is(.gb-name,.gb-comment,.gb-timestamp,.gb-reply-head) {
+  min-height: 0 !important;
+  line-height: 1.55 !important;
+  text-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-name { color: var(--desktop-accent) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-comment { color: var(--desktop-ink) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-timestamp { color: var(--desktop-muted) !important; opacity: .9 !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-reply-note {
+  padding: 7px 9px !important;
+  margin: 7px 0 0 !important;
+  border: 1px solid var(--desktop-divider) !important;
+  background: var(--desktop-paper) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestbookComments .gb-reply-note :is(.gb-name,.gb-reply-head) { color: var(--desktop-accent2) !important; }
+
+/* Local music player, not watch-party controls. Preserve range gradients for progress. */
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow {
+  --lp-accent: var(--desktop-accent);
+  --lp-text: var(--desktop-ink);
+  --lp-line: var(--desktop-divider);
+  --lp-scroll: var(--desktop-line);
+  --lp-scroll-hover: var(--desktop-accent);
+  --lp-scroll-track: var(--desktop-inset);
+  --lp-soft-track: var(--desktop-header);
+  --lp-note-glow: transparent;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow .local-playlist-header { background: var(--desktop-header); }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow :is(.local-playlist-count,.local-playlist-artwork,.local-playlist-tracks,.local-playlist-track,.local-playlist-actions button,.local-playlist-heart,.local-playlist-transport button,.local-playlist-time-tip) {
+  border-radius: 3px !important; box-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow .local-playlist-tracks { background: var(--desktop-inset); }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow .local-playlist-track:is(.is-current,:hover) { background: var(--desktop-header) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow :is(.local-playlist-transport button,.local-playlist-volume svg,.local-playlist-jamie-heart) { color: var(--desktop-accent) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow .local-playlist-main-play { background: transparent !important; transform: none !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow .local-playlist-time-tip { background: var(--desktop-inset); }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .homepage-media-controls {
+  --homepage-media-accent: var(--desktop-accent);
+  border-radius: 4px; border-color: var(--desktop-line); background: var(--desktop-paper);
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .normal-progress-tooltip {
+  background: var(--desktop-inset); color: var(--desktop-ink); border-color: var(--desktop-line); border-radius: 3px;
+  box-shadow: none; text-shadow: none;
+}
+
+/* Gallery — preserve art, folder shapes, lightbox and interactions. */
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(.jami-gallery,.jami-art-fullscreen,.jami-art-lightgallery) {
+  --jg-text: var(--desktop-ink);
+  --jg-muted: var(--desktop-muted);
+  --jg-accent: var(--desktop-accent);
+  --jg-photo: var(--desktop-header);
+  --jg-border: var(--desktop-divider);
+  --jg-frame: var(--desktop-inset);
+  --jg-glow: transparent;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .jami-art-fullscreen { background: var(--desktop-bg); color: var(--desktop-ink); }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(.jami-gallery,.jami-art-fullscreen,.jami-art-lightgallery) :is(.jami-gallery-folder,.jami-gallery-photo,.jami-gallery-filter,.jami-gallery-count,.jami-art-comment,.jami-art-comment-form input,.jami-art-comment-form textarea,.jami-art-comment-form button) {
+  border-radius: 3px; box-shadow: none; text-shadow: none; transform: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .jami-gallery .jami-gallery-folder-base { background: var(--desktop-header); box-shadow: none; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(.jami-art-fullscreen button,.jami-gallery-back,.jami-gallery-lightbox-caption a) { color: var(--desktop-accent); }
+
+/* The letter editor frame and controls only: leave the actual paper/ink design alone. */
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window {
+  --letter-maker-accent: var(--desktop-accent);
+  scrollbar-color: var(--desktop-line) transparent;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-overlay {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window :is(.letter-maker-title,.letter-maker-count,.letter-maker-status,.letter-maker-control label) { color: var(--desktop-ink); text-shadow: none; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window :is(.letter-maker-controls,.letter-maker-close,.letter-maker-nav,.letter-maker-template,.letter-maker-font-control select,.letter-maker-size,.letter-maker-style,.letter-maker-emoji,.letter-maker-emoji-popover,.letter-maker-send) {
+  background: var(--desktop-inset); color: var(--desktop-ink); border-color: var(--desktop-divider); border-radius: 3px; box-shadow: none; text-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window :is(.letter-maker-template,.letter-maker-size,.letter-maker-style).is-selected,
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window :is(.letter-maker-send,.letter-maker-nav,.letter-maker-close):is(:hover,:focus-visible) {
+  background: var(--desktop-header); color: var(--desktop-accent); border-color: var(--desktop-accent); box-shadow: none;
+}
+
+/* Small desktop decorations. Keep status dots, the mailbox, artwork and social icons. */
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #discordStatus:hover { background: var(--desktop-header) !important; border-color: var(--desktop-accent) !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #discordName { color: var(--desktop-accent) !important; text-shadow: none !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #discordActivity { color: var(--desktop-muted) !important; text-shadow: none !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #discordAvatar { box-shadow: none !important; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .tilly-video-tooltip {
+  background: var(--desktop-inset) !important; color: var(--desktop-accent) !important; border-color: var(--desktop-line) !important; border-radius: 3px; box-shadow: none; text-shadow: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .homepage-view-counter { color: var(--desktop-muted); text-shadow: none; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .homepage-view-icon { filter: none; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .homepage-social-link .homepage-social-icon,
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .homepage-social-link:is(:hover,:focus-visible) .homepage-social-icon {
+  filter: brightness(0) invert(1); 
+}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#guestbookComments,#aboutScroll) {
+  scrollbar-color: var(--desktop-line) var(--desktop-inset);
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#guestbookComments,#aboutScroll)::-webkit-scrollbar-thumb {
+  background-color: var(--desktop-line) !important; border-radius: 2px;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#guestbookComments,#aboutScroll)::-webkit-scrollbar-track {
+  background: var(--desktop-inset) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminal:not(.terminal-minimized) #buttonRow {
+  border-top: 1px solid var(--desktop-divider); padding-top: 9px;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #guestBookWindow .guestbook-submit {
+  border: 1px solid var(--desktop-divider); background: var(--desktop-inset) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window :is(.letter-maker-send,.letter-maker-nav,.letter-maker-close):focus-visible,
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #terminalContent .terminal-button:focus-visible {
+  outline: 1px solid var(--desktop-accent); outline-offset: 2px;
+}
+
+/* More restrained heading choices using fonts already hosted by this site. */
+@font-face {
+  font-family: "Site Fredoka";
+  src: url("fredoka.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+html[data-site-heading="fredoka"] { --site-heading-family: "Site Fredoka", sans-serif; --site-heading-weight: 500; }
+html[data-site-heading="retro"] { --site-heading-family: "nintendoh", sans-serif; --site-heading-weight: 400; }
+html[data-site-heading="serif"] { --site-heading-family: "spirits", serif; --site-heading-weight: 400; }
+html[data-site-heading="fink"] { --site-heading-family: "Fink", serif; --site-heading-weight: 400; }
+html:is(.theme-pastel,.theme-halloween,.theme-default):not([data-site-heading="original"]) body :is(#terminal #typed3,#terminal #typed3 span,#guestBookWindow #typed2,#guestBookWindow #typed2 span,#terminal #terminalMinimizedLabel) {
+  font-family: var(--site-heading-family, "Site Fredoka", sans-serif) !important;
+  font-weight: var(--site-heading-weight, 500) !important;
+  letter-spacing: .015em;
+  text-shadow: none !important;
+}
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-pink { color: #f1bfd2 !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-yellow { color: #e7d0a5 !important; }
+html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #b5ccd9 !important; }
+#siteHeadingOptions {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--desktop-divider);
+  padding-top: 7px;
+  margin-top: 3px;
+  color: var(--desktop-muted);
+  font: 10px/1.2 "nintendoh", sans-serif;
+}
+#siteHeadingFont {
+  font: inherit;
+  background: var(--desktop-inset);
+  color: var(--desktop-ink);
+  border: 1px solid var(--desktop-divider);
+  padding: 4px;
+  border-radius: 3px;
+  width: 100%;
+  cursor: pointer;
+}
+#siteHeadingFont:focus-visible { outline: 1px solid var(--desktop-accent); }
+
+/* Quaint stationery frame; actual sent letters still use the existing 18 paper images. */
+html.theme-default body #letterMakerOverlay .letter-maker-window {
+  background-color: #3a4b41 !important;
+  background-image: var(--desktop-tile) !important;
+  background-size: var(--desktop-tile-size) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #letterMakerOverlay {
+  background: rgba(10,12,11,.76);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #letterMakerOverlay .letter-maker-window {
+  transform: none !important;
+  transition: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-header {
+  background: var(--desktop-header);
+  border: 1px solid var(--desktop-divider);
+  border-radius: 3px;
+  padding: 8px 12px;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-title {
+  font-family: var(--site-heading-family, "Site Fredoka", sans-serif);
+  font-weight: var(--site-heading-weight, 500);
+  color: var(--desktop-accent);
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-paper {
+  filter: none !important;
+  outline: 1px solid var(--desktop-line);
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-text-block :is(.letter-maker-message,.letter-maker-signature) {
+  transition: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-text-block.is-dragging :is(.letter-maker-message,.letter-maker-signature) {
+  box-shadow: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window .letter-maker-drag-handle {
+  background: var(--desktop-header);
+  color: var(--desktop-ink);
+  border-color: var(--desktop-line);
+  border-radius: 3px;
+  box-shadow: none !important;
+  transition: none;
+  transform: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window .letter-maker-template {
+  opacity: .9;
+  transition: none;
+  transform: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window .letter-maker-template img { border-radius: 1px; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window .letter-maker-template.is-selected {
+  border-color: var(--desktop-accent);
+  outline: 1px solid var(--desktop-accent);
+  outline-offset: -1px;
+  opacity: 1;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window .letter-maker-status[data-state="success"] { color: #cde9b9; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-window .letter-maker-status[data-state="error"] { color: #ffc7cb; }
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger:is(:hover,:focus-visible) {
+  animation: none;
+  filter: none;
+  will-change: auto;
+}
