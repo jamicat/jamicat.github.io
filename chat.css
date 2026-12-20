@@ -12595,3 +12595,9 @@ html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original
 html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMembersPanel > .theme-heading {
     font-family: "Nunito", sans-serif !important;
 }
+/* The lounge Original MOTD uses the same UI font for its label and message.
+   Keep the existing semibold label and regular message weights. */
+html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMotd,
+html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMotd > span {
+    font-family: "Nunito", sans-serif !important;
+}
