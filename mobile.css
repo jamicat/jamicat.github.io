@@ -129,13 +129,27 @@ html.mobile-site body #guestBookWindow button[onclick="closeGuestBook()"] {
   margin: 0 !important;
 }
 html.mobile-site body #terminal .drag-area > div > div { width: 44px; height: 44px; }
-html.mobile-site body #terminal #tooltip {
-  left: auto !important;
-  right: 0 !important;
-  transform: none !important;
-  min-width: 155px;
+/* Keep the open theme/font selector above other cards, inside the viewport. */
+html.mobile-site body #terminal#terminal:has(#tooltip.opacity-100) {
+  z-index: 100009 !important;
 }
+html.mobile-site body #terminal #tooltip {
+  position: fixed !important;
+  inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  width: min(240px, calc(100vw - 24px)) !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: max(80px, calc(var(--mobile-vh) - var(--mobile-bottom) - 12px - max(12px, env(safe-area-inset-top)))) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  z-index: 100009 !important;
+}
+html.mobile-site body #terminal #tooltip > * { flex-shrink: 0; }
 html.mobile-site body #terminal #tooltip :is(button,select) { min-height: 40px; font-size: 14px !important; }
+html.mobile-site body #terminal #tooltip #siteHeadingFont { width: 100%; min-width: 0; font-size: 16px !important; }
 html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#terminal #typed3,#terminal #typed3 span,#guestBookWindow #typed2,#guestBookWindow #typed2 span) {
   font-size: 24px !important;
   line-height: 1.2 !important;
@@ -407,4 +421,18 @@ html.mobile-site body #chatWatchPartyPanel#chatWatchPartyPanel [data-watch-party
 html.mobile-site body #chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,
 html.mobile-site body .watch-party-visualizer-window {
   display: none !important;
+}
+
+/* Desktop anchors these managers above chat; mobile chat begins near the top. */
+html.mobile-site body .jami-admin-glass-panel:has(:is([data-close-ban-manager],[data-close-party-manager])) {
+  position: fixed !important;
+  inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto auto !important;
+  width: min(288px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: max(80px, calc(var(--mobile-vh) - var(--mobile-bottom) - 12px - max(12px, env(safe-area-inset-top)))) !important;
+  margin: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  z-index: 100009 !important;
 }
