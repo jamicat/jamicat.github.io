@@ -1,5 +1,36 @@
 #loungeConsoleToggle{position:fixed;right:16px;bottom:8px;z-index:350;padding:2px 6px;border:1px solid rgba(1,205,254,.38);border-radius:8px;background:linear-gradient(135deg,rgba(26,11,46,.82),rgba(68,25,92,.62))!important;color:#f7efff;font:10px/1.2 "Nunito",sans-serif;cursor:pointer;box-shadow:0 0 0 1px rgba(255,113,206,.16),0 4px 14px rgba(0,0,0,.28),0 0 16px rgba(185,103,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #loungeConsoleToggle:hover{background:linear-gradient(135deg,rgba(47,17,78,.88),rgba(26,64,101,.66))!important;border-color:rgba(255,113,206,.46);color:#fff}
+/* The console toggle lives outside #chatWindow, so use the lounge theme on html.
+   Keep the original Vaporwave styling as the default, including before theme initialization. */
+html[data-lounge-chat-theme="original"] body.lounge-only #loungeConsoleToggle {
+    --console-toggle-bg:#17212e; --console-toggle-hover:#293646;
+    --console-toggle-ink:#e4e7ed; --console-toggle-line:#586373;
+}
+html[data-lounge-chat-theme="stars"] body.lounge-only #loungeConsoleToggle {
+    --console-toggle-bg:#6264a5; --console-toggle-hover:#55578f;
+    --console-toggle-ink:#fff; --console-toggle-line:#ddd1ff;
+}
+html[data-lounge-chat-theme="paws"] body.lounge-only #loungeConsoleToggle {
+    --console-toggle-bg:#fce0e8; --console-toggle-hover:#f6cbd9;
+    --console-toggle-ink:#93435e; --console-toggle-line:#d8a1b4;
+}
+html[data-lounge-chat-theme="halloween"] body.lounge-only #loungeConsoleToggle {
+    --console-toggle-bg:#29292e; --console-toggle-hover:#42424a;
+    --console-toggle-ink:#eee; --console-toggle-line:#777;
+}
+html[data-lounge-chat-theme]:not([data-lounge-chat-theme="vaporwave"]) body.lounge-only #loungeConsoleToggle {
+    background:var(--console-toggle-bg,#17212e)!important;
+    color:var(--console-toggle-ink,#e4e7ed);
+    border-color:var(--console-toggle-line,#586373);
+    box-shadow:0 4px 14px rgba(0,0,0,.24);
+}
+html[data-lounge-chat-theme]:not([data-lounge-chat-theme="vaporwave"]) body.lounge-only #loungeConsoleToggle:is(:hover,:focus-visible) {
+    background:var(--console-toggle-hover,#293646)!important;
+}
+#loungeConsoleToggle:focus-visible {
+    outline:2px solid var(--console-toggle-ink,#f7efff);
+    outline-offset:2px;
+}
 #loungeConsoleToggle[hidden],body.video-backdrop-active #loungeConsoleToggle{display:none!important}
 #loungeConsoleTitle,#loungeConsoleInput,#loungeConsoleStatus,.lounge-console-local{display:none}
 html body.lounge-only #chatWindow.lounge-console-mode[data-chat-theme]{position:fixed!important;width:min(460px,calc(100vw - 24px))!important;max-width:none!important;height:min(320px,calc(100dvh - 48px))!important;max-height:none!important;min-width:0!important;min-height:0!important;background:rgba(14,10,24,.58)!important;background-image:linear-gradient(145deg,rgba(255,113,206,.10),rgba(255,113,206,.02) 28%,rgba(1,205,254,.02) 60%,rgba(185,103,255,.10)),radial-gradient(circle at 50% 110%,rgba(255,251,150,.10) 0,rgba(255,113,206,.08) 12%,rgba(255,113,206,0) 26%),linear-gradient(180deg,rgba(255,255,255,.035),transparent 22%)!important;color:#efe9f7!important;border:1px solid rgba(190,176,216,.34)!important;border-radius:14px!important;box-shadow:0 5px 20px rgba(2,3,10,.34),0 0 0 1px rgba(1,205,254,.08),0 0 22px rgba(185,103,255,.10)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;overflow:hidden!important;font:12px/1.4 "Nunito",sans-serif!important;--chat-glass-bg:#1b1b1e}
