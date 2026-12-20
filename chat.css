@@ -12530,3 +12530,59 @@ html.theme-default[data-chat-theme="original"] #chatWindow[data-chat-theme="orig
 html.theme-default[data-chat-theme="original"] #chatWindow[data-chat-theme="original"] #chatMembers {
   scrollbar-color: rgba(191, 219, 254, 0.58) transparent;
 }
+
+/* Remix-image action has its own readable palette, even over bright photos. */
+html[data-chat-theme="original"]:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #chatWindow {
+    --remix-trigger-bg: var(--desktop-inset);
+    --remix-trigger-hover: var(--desktop-hover);
+    --remix-trigger-ink: var(--desktop-ink);
+    --remix-trigger-line: var(--desktop-line);
+    --remix-trigger-radius: 4px;
+}
+html[data-chat-theme="stars"] #chatWindow {
+    --remix-trigger-bg: #7374b5;
+    --remix-trigger-hover: #6264a5;
+    --remix-trigger-ink: #fff;
+    --remix-trigger-line: #ddd1ff;
+    --remix-trigger-radius: 9px;
+}
+html[data-chat-theme="paws"] #chatWindow {
+    --remix-trigger-bg: #fce0e8;
+    --remix-trigger-hover: #f6cbd9;
+    --remix-trigger-ink: #9d4a65;
+    --remix-trigger-line: #d8a1b4;
+    --remix-trigger-radius: 9px;
+}
+html[data-lounge-chat-theme="original"] body.lounge-only #chatWindow {
+    --remix-trigger-bg: #17212e;
+    --remix-trigger-hover: #293646;
+    --remix-trigger-ink: #e4e7ed;
+    --remix-trigger-line: #586373;
+}
+html[data-lounge-chat-theme="vaporwave"] body.lounge-only #chatWindow {
+    --remix-trigger-bg: linear-gradient(135deg,#58315e,#293d64);
+    --remix-trigger-hover: linear-gradient(135deg,#713d73,#315477);
+    --remix-trigger-ink: #ffe7f6;
+    --remix-trigger-line: #b9a0d8;
+}
+html[data-lounge-chat-theme="halloween"] body.lounge-only #chatWindow {
+    --remix-trigger-bg: #29292e;
+    --remix-trigger-hover: #42424a;
+    --remix-trigger-ink: #eee;
+    --remix-trigger-line: #777;
+}
+html[data-chat-theme] body #chatWindow#chatWindow .jami-image-remix-trigger:not(.jami-image-save-remix-trigger) {
+    background: var(--remix-trigger-bg,#17212e) !important;
+    border: 1px solid var(--remix-trigger-line,#586373) !important;
+    color: var(--remix-trigger-ink,#e4e7ed) !important;
+    border-radius: var(--remix-trigger-radius,8px) !important;
+    text-shadow: none !important;
+    box-shadow: 1px 2px 4px rgba(0,0,0,.22) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+html[data-chat-theme] body #chatWindow#chatWindow .jami-image-remix-trigger:not(.jami-image-save-remix-trigger):is(:hover,:focus-visible) {
+    background: var(--remix-trigger-hover,#293646) !important;
+    outline: 1px solid var(--remix-trigger-line,#586373);
+    outline-offset: 1px;
+}
