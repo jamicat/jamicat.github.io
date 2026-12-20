@@ -703,7 +703,7 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
   --font-family: var(--site-body-family, "Site Fredoka", sans-serif);
   font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) {
   --wp-bg: var(--desktop-paper);
   --wp-header: var(--desktop-header);
   --wp-inset: var(--desktop-inset);
@@ -720,45 +720,23 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
   box-shadow: 2px 2px 0 rgba(0,0,0,.22) !important;
   scrollbar-color: var(--wp-line) var(--wp-inset);
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu)[data-theme]:not([data-theme="default"]):not([data-theme="rainbow"]) {
-  --wp-bg: color-mix(in srgb, #202028 64%, var(--watch-party-accent) 36%);
-  --wp-header: color-mix(in srgb, #202028 56%, var(--watch-party-accent) 44%);
-  --wp-inset: color-mix(in srgb, #17171f 80%, var(--watch-party-accent) 20%);
-  --wp-hover: color-mix(in srgb, #202028 48%, var(--watch-party-accent) 52%);
-  --wp-line: color-mix(in srgb, #8e8997 38%, var(--watch-party-accent) 62%);
-  --wp-divider: color-mix(in srgb, #42414a 48%, var(--watch-party-accent) 52%);
-  --wp-text: #fff7fb;
-  --wp-muted: color-mix(in srgb, #f9f1f5 80%, var(--watch-party-accent) 20%);
-  --wp-accent: color-mix(in srgb, #fff 65%, var(--watch-party-accent) 35%);
-}
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):not([data-theme="rainbow"]) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) {
   background: var(--wp-bg) !important;
   border: 1px solid var(--wp-line) !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu)[data-theme="rainbow"] {
-  --wp-bg: #393143;
-  --wp-header: #4b3d54;
-  --wp-inset: #312d40;
-  --wp-hover: #60536f;
-  --wp-line: #9b89ad;
-  --wp-divider: #6d6081;
-  --wp-text: #fff7fb;
-  --wp-muted: #e7ddf3;
-  --wp-accent: #f1dfff;
-}
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(.watch-party-drag-area,[data-watch-party-queue-heading],[data-watch-party-now-playing-heading],.theme-heading) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-drag-area,[data-watch-party-queue-heading],[data-watch-party-now-playing-heading],.theme-heading) {
   color: var(--wp-accent) !important;
   border-color: var(--wp-divider) !important;
   text-shadow: none !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is([data-watch-party-now-playing],[data-watch-party-queue-box],[data-watch-party-progress-current-tooltip],[data-watch-party-progress-hover-tooltip],#watchPartyColourPicker,div[class*="bg-black/"],div[class*="bg-white/"]) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is([data-watch-party-now-playing],[data-watch-party-queue-box],[data-watch-party-progress-current-tooltip],[data-watch-party-progress-hover-tooltip],#watchPartyColourPicker,div[class*="bg-black/"],div[class*="bg-white/"]) {
   background: var(--wp-inset) !important;
   border-color: var(--wp-divider) !important;
   border-radius: 3px;
   color: var(--wp-text) !important;
   box-shadow: none !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(button,input:not([type="range"]):not([type="checkbox"]):not([type="color"]),select,textarea) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is(button,input:not([type="range"]):not([type="checkbox"]):not([type="color"]),select,textarea) {
   background-color: var(--wp-inset) !important;
   border-color: var(--wp-divider) !important;
   color: var(--wp-text) !important;
@@ -766,21 +744,21 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
   box-shadow: none !important;
   text-shadow: none !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(button,[data-watch-party-video-link]):is(:hover,:focus-visible,.is-active,[aria-pressed="true"]) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is(button,[data-watch-party-video-link]):is(:hover,:focus-visible,.is-active,[aria-pressed="true"]) {
   background-color: var(--wp-hover) !important;
   border-color: var(--wp-line) !important;
   color: var(--wp-accent) !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(input,textarea)::placeholder {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is(input,textarea)::placeholder {
   color: var(--wp-muted) !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is([data-watch-party-now-playing-title],[data-watch-party-requested-label],[data-watch-party-time],.watch-party-playlist-label) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is([data-watch-party-now-playing-title],[data-watch-party-requested-label],[data-watch-party-time],.watch-party-playlist-label) {
   color: var(--wp-muted) !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is([data-watch-party-progress-fill],[data-watch-party-resize-grip]) {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) :is([data-watch-party-progress-fill],[data-watch-party-resize-grip]) {
   background: var(--wp-accent) !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) input[type="range"] {
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu):is(:not([data-theme]),[data-theme="default"]) input[type="range"] {
   accent-color: var(--wp-accent);
 }
 
@@ -1370,4 +1348,24 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
 }
 html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar #chatConnectionStatus.text-emerald-300 {
   text-shadow: 0 1px 0 #53698e !important;
+}
+
+html:is(.theme-pastel,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatBanManagerButton,#chatPartyManagerButton,#chatMembersToggle,#chatThemeButton) {
+  color: var(--desktop-muted) !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+  transform: none !important;
+  top: auto !important;
+  line-height: 1.25 !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatBanManagerButton,#chatPartyManagerButton,#chatMembersToggle,#chatThemeButton) {
+  color: var(--desktop-ink) !important;
+}
+html:is(.theme-pastel,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatBanManagerButton,#chatPartyManagerButton,#chatMembersToggle,#chatThemeButton):is(:hover,:focus-visible) {
+  color: var(--desktop-accent) !important;
+}
+
+html:not(.mobile-site):is(.theme-pastel,.theme-halloween,.theme-default) body #tillyVideoTrigger .tilly-video-tooltip {
+  font-size: 12px !important;
 }
