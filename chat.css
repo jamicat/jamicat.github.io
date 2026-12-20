@@ -12586,3 +12586,12 @@ html[data-chat-theme] body #chatWindow#chatWindow .jami-image-remix-trigger:not(
     outline: 1px solid var(--remix-trigger-line,#586373);
     outline-offset: 1px;
 }
+
+/* Keep the member-list heading in sync with Original's selected site font.
+   Lounge has no main-terminal font picker and retains its Nunito UI. */
+html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatMembersPanel > .theme-heading {
+    font-family: var(--site-heading-family, var(--site-body-family, "Site Fredoka", sans-serif)) !important;
+}
+html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMembersPanel > .theme-heading {
+    font-family: "Nunito", sans-serif !important;
+}
