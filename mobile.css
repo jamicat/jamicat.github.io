@@ -331,13 +331,18 @@ html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVid
   background: #000;
   border: 1px solid var(--desktop-line);
 }
-html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing #background-video-iframe { position: absolute !important; inset: 0 !important; }
-html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing iframe {
+/* The embedded player fills this mobile box, not the desktop cinematic viewport. */
+html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing :is(#background-video-iframe,iframe) {
+  position: absolute !important;
+  inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
   max-height: none !important;
-  transform: translate(-50%, -50%) !important;
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  transition: none !important;
 }
 html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #chatWatchPartyPanel#chatWatchPartyPanel:not(.invisible) {
   position: relative !important;

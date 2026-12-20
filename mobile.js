@@ -90,7 +90,7 @@
 
     if (next === "home") {
       if (galleryOpen()) window.resetTerminal?.();
-      if (!party) window.setTerminalMinimized?.(false);
+      window.setTerminalMinimized?.(false);
     } else if (next === "gallery") {
       window.setTerminalMinimized?.(false);
       if (!galleryOpen()) window.showArt?.();
@@ -188,7 +188,7 @@
       nav.hidden = false;
       updateNav();
       setViewport();
-      if (!party) window.setTerminalMinimized?.(false);
+      window.setTerminalMinimized?.(false);
       if (galleryOpen()) window.resetTerminal?.();
       if (party) select("music");
       structure.observe(document.body, { childList: true });
@@ -202,6 +202,7 @@
       observed = new WeakSet();
       restoreDrags();
       root.classList.remove("mobile-site", "mobile-keyboard");
+      if (partyActive()) window.setTerminalMinimized?.(true);
       delete root.dataset.mobileView;
       root.style.removeProperty("--mobile-vh");
       nav.hidden = true;
