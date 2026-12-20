@@ -1218,8 +1218,10 @@ function setTerminalMinimized(minimized) {
     return;
   }
 
+  // The mobile navigation owns panel visibility; never collapse its Home card.
   terminalMinimized =
-    minimized === true;
+    minimized === true &&
+    !document.documentElement.classList.contains("mobile-site");
 
   terminal.classList.toggle(
     "terminal-minimized",
