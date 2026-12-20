@@ -985,17 +985,27 @@ const syncChatThemeButtonAlignment = () => {
             : connectionStyle ||
                 membersStyle;
 
-    this.chatThemeButton.style.setProperty(
-        "font-size",
-        referenceStyle.fontSize,
-        "important"
-    );
+    const activeChatTheme =
+        this.window?.dataset.chatTheme ||
+        document.documentElement.dataset.chatTheme ||
+        "original";
 
-    this.chatThemeButton.style.setProperty(
-        "line-height",
-        referenceStyle.lineHeight,
-        "important"
-    );
+    if (activeChatTheme === "original") {
+        this.chatThemeButton.style.removeProperty("font-size");
+        this.chatThemeButton.style.removeProperty("line-height");
+    } else {
+        this.chatThemeButton.style.setProperty(
+            "font-size",
+            referenceStyle.fontSize,
+            "important"
+        );
+
+        this.chatThemeButton.style.setProperty(
+            "line-height",
+            referenceStyle.lineHeight,
+            "important"
+        );
+    }
 
     this.chatThemeButton.style.setProperty(
         "display",
