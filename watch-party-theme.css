@@ -1,0 +1,206 @@
+html[data-chat-theme="original"] {
+  --party-font: var(--site-heading-family, "Nunito", sans-serif);
+}
+html[data-chat-theme="original"] body.lounge-only {
+  --party-font: "Nunito", sans-serif;
+}
+html[data-chat-theme="stars"] {
+  --party-font: "JamiFredoka", "Fredoka", "Nunito", sans-serif;
+}
+html[data-chat-theme="paws"] {
+  --party-font: "nintendoh", "Nunito", sans-serif;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window),
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) * {
+  font-family: var(--party-font, "Nunito", sans-serif) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) {
+  --heading-font: var(--party-font, "Nunito", sans-serif);
+  --body-font: var(--party-font, "Nunito", sans-serif);
+}
+html[data-chat-theme="original"] body.lounge-only :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) :is(.theme-heading,[data-watch-party-heading],[data-watch-party-add-heading],[data-watch-party-now-playing-heading],[data-watch-party-queue-heading],.watch-party-visualizer-title) {
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) :is([data-watch-party-time],.watch-party-time,[data-watch-party-progress-current-tooltip],[data-watch-party-progress-hover-tooltip]) {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal !important;
+}
+
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) {
+  --wp-colour: var(--watch-party-accent, var(--visualizer-accent, #06b6d4));
+  --wp-bg: color-mix(in srgb, #202028 64%, var(--wp-colour) 36%);
+  --wp-header: color-mix(in srgb, #202028 56%, var(--wp-colour) 44%);
+  --wp-inset: color-mix(in srgb, #17171f 80%, var(--wp-colour) 20%);
+  --wp-hover: color-mix(in srgb, #202028 48%, var(--wp-colour) 52%);
+  --wp-line: color-mix(in srgb, #8e8997 38%, var(--wp-colour) 62%);
+  --wp-divider: color-mix(in srgb, #42414a 48%, var(--wp-colour) 52%);
+  --wp-text: #fff7fb;
+  --wp-muted: color-mix(in srgb, #f9f1f5 80%, var(--wp-colour) 20%);
+  --wp-accent: color-mix(in srgb, #fff 65%, var(--wp-colour) 35%);
+  background: var(--wp-bg) !important;
+  border: 2px solid var(--wp-line) !important;
+  color: var(--wp-text) !important;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.22) !important;
+  scrollbar-color: var(--wp-line) var(--wp-inset);
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]).watch-party-visualizer-window {
+  --wp-colour: var(--visualizer-accent, #06b6d4);
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is(.watch-party-drag-area,.watch-party-visualizer-menu-titlebar,.watch-party-visualizer-titlebar) {
+  border-color: var(--wp-divider) !important;
+  color: var(--wp-accent) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is([class~="text-white"],[class*="text-white/"],.theme-body,[data-watch-party-empty-text],[data-watch-party-added-label]) {
+  color: var(--wp-text) !important;
+  text-shadow: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is(.theme-heading,[data-watch-party-heading],[data-watch-party-add-heading],[data-watch-party-queue-heading],[data-watch-party-now-playing-heading],.watch-party-visualizer-title) {
+  color: var(--wp-accent) !important;
+  text-shadow: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is([data-watch-party-now-playing],[data-watch-party-queue-box],[data-watch-party-empty],[data-watch-party-progress-current-tooltip],[data-watch-party-progress-hover-tooltip],#watchPartyColourPicker,.watch-party-visualizer-mode-picker,div[class*="bg-black/"],div[class*="bg-white/"]) {
+  background: var(--wp-inset) !important;
+  border-color: var(--wp-divider) !important;
+  color: var(--wp-text) !important;
+  box-shadow: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is(button,input:not([type="range"]):not([type="checkbox"]):not([type="color"]),select,textarea) {
+  background: var(--wp-inset) !important;
+  border-color: var(--wp-divider) !important;
+  color: var(--wp-text) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is(button,[data-watch-party-video-link]):is(:hover,:focus-visible,.is-active,[aria-pressed="true"]) {
+  background-color: var(--wp-hover) !important;
+  border-color: var(--wp-line) !important;
+  color: var(--wp-accent) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is(input,textarea)::placeholder,
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is([data-watch-party-requested-label],[data-watch-party-time],.watch-party-playlist-label,.watch-party-visualizer-mode-label,.lounge-party-volume) {
+  color: var(--wp-muted) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is([data-watch-party-progress-fill],[data-watch-party-resize-grip]) {
+  background: var(--wp-accent) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is(input[type="range"],input[type="checkbox"]) {
+  accent-color: var(--wp-accent) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) .watch-party-playlist-checkbox:checked {
+  background-color: var(--wp-accent) !important;
+  border-color: var(--wp-line) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) [data-watch-party-theme].ring-1 {
+  background: var(--wp-hover) !important;
+  --tw-ring-color: var(--wp-accent);
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is([data-watch-party-add-form],[data-watch-party-queue-box]) {
+  border-color: var(--wp-divider) !important;
+}
+
+@property --wp-rainbow-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes watch-party-full-rainbow {
+  0%, 100% { --wp-rainbow-x: 0%; }
+  50% { --wp-rainbow-x: 100%; }
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] {
+  --wp-rainbow-stops: #ff3b30,#ff9500,#ffcc00,#34c759,#00c7be,#0a84ff,#5e5ce6,#af52de,#ff2d55,#ff3b30;
+  --wp-rainbow-text: #ff8f91,#ffb667,#ffe071,#81ebac,#7eeeed,#8dbbff,#b6a7ff,#e1a2f8,#ffa3c1,#ff8f91;
+  --wp-rainbow-tint: rgba(255,59,48,.21),rgba(255,149,0,.19),rgba(255,204,0,.15),rgba(52,199,89,.18),rgba(0,199,190,.19),rgba(10,132,255,.22),rgba(94,92,230,.20),rgba(175,82,222,.22),rgba(255,45,85,.20),rgba(255,59,48,.21);
+  border: 2px solid transparent !important;
+  background-color: #17151e !important;
+  background-image: linear-gradient(120deg,var(--wp-rainbow-tint)), linear-gradient(#17151e,#17151e), linear-gradient(110deg,var(--wp-rainbow-stops)) !important;
+  background-origin: padding-box,padding-box,border-box !important;
+  background-clip: padding-box,padding-box,border-box !important;
+  background-size: 300% 300%,100% 100%,300% 300% !important;
+  background-position: var(--wp-rainbow-x) 50%,0 0,var(--wp-rainbow-x) 50% !important;
+  color: #fff7fb !important;
+  box-shadow: 0 0 18px rgba(255,45,85,.18),0 0 32px rgba(10,132,255,.14) !important;
+  animation-name: watch-party-full-rainbow !important;
+  animation-duration: 10s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  scrollbar-color: #8472ab #17151e;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is([class~="text-white"],[class*="text-white/"],.theme-body,.theme-heading) {
+  color: #fff7fb !important;
+  text-shadow: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is(.watch-party-drag-area,.watch-party-visualizer-menu-titlebar,.watch-party-visualizer-titlebar,[data-watch-party-add-form],[data-watch-party-queue-box]) {
+  border-color: rgba(202,184,244,.30) !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is(button,input:not([type="range"]):not([type="checkbox"]):not([type="color"]),select,textarea) {
+  background-color: #211d2f !important;
+  border-color: rgba(202,184,244,.35) !important;
+  color: #fff7fb !important;
+  text-shadow: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is([data-watch-party-now-playing],[data-watch-party-empty],#watchPartyColourPicker,.watch-party-visualizer-mode-picker,[data-watch-party-progress-current-tooltip],[data-watch-party-progress-hover-tooltip],input[data-watch-party-url],[data-watch-party-previous],[data-watch-party-play],[data-watch-party-next],[data-watch-party-subtitles],[data-watch-party-resync]) {
+  border: 1px solid transparent !important;
+  background-color: #211d2f !important;
+  background-image: linear-gradient(120deg,var(--wp-rainbow-tint)),linear-gradient(#211d2f,#211d2f),linear-gradient(110deg,var(--wp-rainbow-stops)) !important;
+  background-origin: padding-box,padding-box,border-box !important;
+  background-clip: padding-box,padding-box,border-box !important;
+  background-size: 250% 250%,100% 100%,250% 250% !important;
+  background-position: var(--wp-rainbow-x) 50%,0 0,var(--wp-rainbow-x) 50% !important;
+  animation-name: watch-party-full-rainbow !important;
+  animation-duration: 7s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is([data-watch-party-heading],[data-watch-party-add-heading],[data-watch-party-now-playing-heading],[data-watch-party-now-playing-title],[data-watch-party-time],[data-watch-party-queue-heading],[data-watch-party-empty-text],[data-watch-party-playlist-text],[data-watch-party-added-label],[data-watch-party-requested-label],[data-watch-party-video-link],.watch-party-visualizer-title,.theme-heading:not(:has(*))) {
+  color: transparent !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg,var(--wp-rainbow-text)) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  background-size: 300% 100% !important;
+  background-position: var(--wp-rainbow-x) 50% !important;
+  text-shadow: none !important;
+  animation-name: watch-party-full-rainbow !important;
+  animation-duration: 6s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is(input,textarea)::placeholder {
+  color: #d7c9e9 !important;
+  background: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is([data-watch-party-progress-fill],[data-watch-party-resize-grip]) {
+  background-image: linear-gradient(90deg,var(--wp-rainbow-stops)) !important;
+  background-size: 250% 100% !important;
+  background-position: var(--wp-rainbow-x) 50% !important;
+  animation-name: watch-party-full-rainbow !important;
+  animation-duration: 5s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] .watch-party-playlist-checkbox {
+  border-color: #b6a7ff !important;
+  background-color: #211d2f !important;
+  background-image: none !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] .watch-party-playlist-checkbox:checked {
+  background-color: #b6a7ff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.3 6.2 4.8 8.6 9.8 3.5' fill='none' stroke='%2317151e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-size: 11px 11px !important;
+  background-position: center !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is(input[type="range"],input[type="checkbox"]) {
+  accent-color: #b6a7ff !important;
+}
+html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] :is(button,[data-watch-party-video-link]):is(:hover,:focus-visible) {
+  filter: brightness(1.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"],
+  html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window)[data-theme="rainbow"] * {
+    animation: none !important;
+  }
+}
