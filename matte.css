@@ -1443,3 +1443,29 @@ html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-onl
   background: var(--viz-inset) !important;
   color: var(--viz-ink) !important;
 }
+
+/* Main site watch-party volume, independent of chat theme when a colour is picked. */
+#chatWatchPartyPanel .watch-party-volume {
+  display:flex; align-items:center; flex-shrink:0; gap:4px; margin-left:auto;
+  min-width:0; letter-spacing:normal; color:inherit; cursor:pointer;
+}
+#chatWatchPartyPanel .watch-party-volume svg { flex-shrink:0; }
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel .watch-party-volume input[data-watch-party-volume] {
+  appearance:auto !important;
+  -webkit-appearance:auto !important;
+  width:56px; min-width:0; height:16px; margin:0; padding:0;
+  cursor:pointer; background:transparent !important; border:0 !important; box-shadow:none !important;
+  accent-color:var(--wp-accent,var(--watch-party-accent,#a9c5e8));
+}
+html[data-chat-theme="original"] body #chatWatchPartyPanel#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-volume {
+  color:var(--desktop-accent) !important;
+}
+html[data-chat-theme="original"] body #chatWatchPartyPanel#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-volume input {
+  accent-color:var(--desktop-accent) !important;
+}
+html[data-chat-theme="stars"] body #chatWatchPartyPanel#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-volume input {
+  accent-color:#e5ddff !important;
+}
+html[data-chat-theme="paws"] body #chatWatchPartyPanel#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-volume input {
+  accent-color:#d76e82 !important;
+}

@@ -340,7 +340,16 @@ html.mobile-site body #chatWindow :is(#chatAvatarPicker,#chatEmojiPicker) { max-
 html.mobile-site body #chatWindow #chatMembersPanel { max-width: 104px !important; }
 html.mobile-site body #chatWindow #chatMembersPanel.hidden { display: none !important; }
 html.mobile-site.site-watch-party-active { --mobile-bottom: calc(var(--mobile-bar) + env(safe-area-inset-bottom) + 12px); }
-html.mobile-site.site-watch-party-active .homepage-media-controls { display: none !important; }
+html.mobile-site.site-watch-party-active:not([data-mobile-view="home"]) .homepage-media-controls { display: none !important; }
+html.mobile-site.site-watch-party-active[data-mobile-view="home"] {
+  --mobile-bottom: calc(var(--mobile-bar) + var(--mobile-player) + env(safe-area-inset-bottom) + 12px);
+}
+html.mobile-site.site-watch-party-active[data-mobile-view="home"] body .homepage-media-controls #volumeSlider {
+  width:110px !important; opacity:1 !important; margin-left:8px !important; min-height:28px;
+}
+html.mobile-site body:not(.lounge-only) #chatWatchPartyPanel#chatWatchPartyPanel .watch-party-volume input[data-watch-party-volume] {
+  width:84px !important; height:28px !important; touch-action:pan-x;
+}
 html.mobile-site[data-mobile-view="music"] body #bgndVideo.is-video-playing {
   position: relative !important;
   inset: auto !important;
