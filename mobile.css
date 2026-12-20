@@ -334,7 +334,7 @@ html.mobile-site body #chatWindow #chatMembersPanel { max-width: 104px !importan
 html.mobile-site body #chatWindow #chatMembersPanel.hidden { display: none !important; }
 html.mobile-site.site-watch-party-active { --mobile-bottom: calc(var(--mobile-bar) + env(safe-area-inset-bottom) + 12px); }
 html.mobile-site.site-watch-party-active .homepage-media-controls { display: none !important; }
-html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing {
+html.mobile-site[data-mobile-view="music"] body #bgndVideo.is-video-playing {
   position: relative !important;
   inset: auto !important;
   grid-column: 1 / -1;
@@ -346,7 +346,7 @@ html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVid
   border: 1px solid var(--desktop-line);
 }
 /* The embedded player fills this mobile box, not the desktop cinematic viewport. */
-html.mobile-site.site-watch-party-active[data-mobile-view="music"] body #bgndVideo.is-video-playing :is(#background-video-iframe,iframe) {
+html.mobile-site[data-mobile-view="music"] body #bgndVideo.is-video-playing :is(#background-video-iframe,iframe) {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
