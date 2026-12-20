@@ -1263,3 +1263,111 @@ html.theme-default[data-site-heading] body :is(#terminal #typed3,#guestBookWindo
   text-underline-offset: 4px;
   text-decoration-skip-ink: none;
 }
+
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-site-heading] body #localPlaylistWindow,
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-site-heading] body #localPlaylistWindow :is(div,span,p,a,button,label,input,small,strong):not(#localPlaylistCat,#localPlaylistCat *,#localPlaylistNotes,#localPlaylistNotes *) {
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-site-heading] body .homepage-media-controls .normal-progress-tooltip {
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"][data-site-heading] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window) :is([data-watch-party-time],.watch-party-time,#watchPartyTime) {
+  font-family: var(--watch-party-site-font) !important;
+}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-site-heading] body :is(#discordStatus,#discordStatus #discordName,#discordStatus #discordActivity,#discordStatus #discordText,#siteBackgroundSelector,#siteBackgroundSelector button,#homepageViewCounter,#siteViewCount,#tillyVideoTrigger .tilly-video-tooltip,#siteClock,#mobileSiteNav,#mobileSiteNav button) {
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+
+html:is(.site-tilly-open,:has(.tilly-video-gallery.lg-visible)) body :is(#terminal,#guestBookWindow,#guestbookComments,#chatWindow#chatWindow,#localPlaylistWindow,#homepageViewCounter,#discordStatus,#letterMakerTrigger,#tillyVideoTrigger,#siteBackgroundSelector,#siteClock,#mobileSiteNav,.homepage-media-controls,.homepage-social-links,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) {
+  display: none !important;
+}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] {
+  --chat-hover-paper: var(--desktop-inset);
+  --chat-hover-line: var(--desktop-line);
+  --chat-hover-ink: var(--desktop-ink);
+  --chat-hover-active: var(--desktop-hover);
+}
+html[data-chat-theme="paws"] {
+  --chat-hover-paper: #fff4f2;
+  --chat-hover-line: #eeb0bf;
+  --chat-hover-ink: #b45c74;
+  --chat-hover-active: #f9d5df;
+}
+html[data-chat-theme="stars"] {
+  --chat-hover-paper: #6960b7;
+  --chat-hover-line: #d7cdfb;
+  --chat-hover-ink: #fff7ff;
+  --chat-hover-active: #887ec9;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] .jami-message-hover-actions,
+html[data-chat-theme="paws"] body #chatWindow[data-chat-theme="paws"] .jami-message-hover-actions,
+html[data-chat-theme="stars"] body #chatWindow[data-chat-theme="stars"] .jami-message-hover-actions,
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body .jami-reaction-tooltip,
+html:is([data-chat-theme="paws"],[data-chat-theme="stars"]) body .jami-reaction-tooltip {
+  background: var(--chat-hover-paper) !important;
+  border: 1px solid var(--chat-hover-line) !important;
+  color: var(--chat-hover-ink) !important;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.18) !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] .jami-message-hover-action,
+html[data-chat-theme="paws"] body #chatWindow[data-chat-theme="paws"] .jami-message-hover-action,
+html[data-chat-theme="stars"] body #chatWindow[data-chat-theme="stars"] .jami-message-hover-action {
+  background: transparent !important;
+  color: var(--chat-hover-ink) !important;
+  border-color: var(--chat-hover-line) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] .jami-message-hover-action:is(:hover,:focus-visible),
+html[data-chat-theme="paws"] body #chatWindow[data-chat-theme="paws"] .jami-message-hover-action:is(:hover,:focus-visible),
+html[data-chat-theme="stars"] body #chatWindow[data-chat-theme="stars"] .jami-message-hover-action:is(:hover,:focus-visible) {
+  background: var(--chat-hover-active) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body .jami-reaction-tooltip::after,
+html:is([data-chat-theme="paws"],[data-chat-theme="stars"]) body .jami-reaction-tooltip::after {
+  background: var(--chat-hover-paper) !important;
+  border-color: var(--chat-hover-line) !important;
+}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.chatMessage,.chatText) {
+  font-size: 12.5px !important;
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] .chatMessageName {
+  font-size: 11.5px !important;
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
+}
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] :is(.chatMessage,.chatText) {
+  font-size: 13.5px !important;
+}
+html.mobile-site:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] .chatMessageName {
+  font-size: 12.5px !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatConnectionStatus,#chatMinimize) {
+  align-self: center !important;
+  line-height: 1.25 !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar #chatMinimize {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar #chatConnectionStatus.text-emerald-300 {
+  color: #a6dbb8 !important;
+  text-shadow: none !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="original"] #chatTitleBar #chatConnectionStatus.text-emerald-300 {
+  text-shadow: 0 1px 0 #53698e !important;
+}
