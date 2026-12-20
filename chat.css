@@ -12589,11 +12589,19 @@ html[data-chat-theme] body #chatWindow#chatWindow .jami-image-remix-trigger:not(
 
 /* Keep the member-list heading in sync with Original's selected site font.
    Lounge has no main-terminal font picker and retains its Nunito UI. */
-html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatMembersPanel > .theme-heading {
-    font-family: var(--site-heading-family, var(--site-body-family, "Site Fredoka", sans-serif)) !important;
+html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatMembersPanel#chatMembersPanel > .theme-heading {
+    font-family: var(--site-body-family, var(--site-heading-family, "Site Fredoka", sans-serif)) !important;
+    font-weight: var(--site-heading-weight, 500) !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    text-shadow: none !important;
 }
-html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMembersPanel > .theme-heading {
+html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMembersPanel#chatMembersPanel > .theme-heading {
     font-family: "Nunito", sans-serif !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    text-shadow: none !important;
 }
 /* The lounge Original MOTD uses the same UI font for its label and message.
    Keep the existing semibold label and regular message weights. */
