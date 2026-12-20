@@ -588,3 +588,108 @@ html.mobile-site body :is(.jami-saved-remix-manager,.jami-name-history-manager,.
 }
 html.mobile-site body :is(.jami-saved-remix-grid,.jami-name-history-body) { min-height:0 !important; overflow-y:auto !important; }
 
+/* The image remixer is a modal, not another mobile navigation panel. */
+html.mobile-site body .jami-remix-overlay:not([hidden]) {
+  inset: 0 !important;
+  z-index: 100030 !important;
+  height: var(--mobile-vh) !important;
+  max-height: var(--mobile-vh) !important;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
+  align-items: center;
+  overflow: hidden !important;
+}
+html.mobile-site:has(.jami-remix-overlay:not([hidden])) :is(#mobileSiteNav,.homepage-media-controls) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.mobile-site body .jami-remix-overlay:not([hidden]) .jami-remix-editor {
+  width: min(100%,760px) !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-header,
+html.mobile-site body .jami-remix-editor .jami-remix-footer {
+  flex: 0 0 auto;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-header {
+  min-height: 42px;
+  padding: 4px 10px;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-close {
+  width: 36px;
+  height: 36px;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-content {
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,45%) minmax(0,1fr);
+  overflow: hidden;
+}
+/* Container units fit both canvas dimensions without changing its pixel
+   resolution; the overlay layer stays attached to the canvas-sized stage. */
+html.mobile-site body .jami-remix-editor .jami-remix-stage-wrapper {
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+  container-type: size;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-stage {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-canvas {
+  width: auto;
+  height: auto;
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-sidebar {
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-left-width: 0;
+  border-top: 1px solid rgba(255,255,255,.14);
+  padding: 10px;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-filter-list {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+html.mobile-site body .jami-remix-editor :is(.jami-remix-tool,.jami-remix-filter) {
+  min-height: 36px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-footer {
+  padding: 8px 10px;
+}
+html.mobile-site body .jami-remix-editor .jami-remix-footer button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 38px;
+  font-size: 12px;
+}
+html.mobile-site body #chatWindow .jami-image-remix-trigger:not(.jami-image-save-remix-trigger) {
+  opacity: 1;
+  pointer-events: auto;
+  min-height: 28px;
+  font-size: 11px;
+  touch-action: manipulation;
+}
+@media (orientation: landscape) and (min-width: 560px) {
+  html.mobile-site body .jami-remix-editor .jami-remix-content {
+    grid-template-columns: minmax(0,55%) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+  }
+  html.mobile-site body .jami-remix-editor .jami-remix-sidebar {
+    border-top-width: 0;
+    border-left: 1px solid rgba(255,255,255,.14);
+  }
+}
