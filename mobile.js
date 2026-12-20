@@ -321,9 +321,11 @@
     if (!active) return;
     const button = event.target.closest("button");
     if (!button) return;
-    // A deliberate Play tap on Home opens normal music's mobile video/player.
+    // A deliberate Play or Skip tap on Home opens normal music's mobile video/player.
     // Pausing or an automatic track change must not navigate away from Home.
-    if (!lounge && view === "home" && !partyActive() && button.id === "videoToggle" && byId("pauseIcon")?.classList.contains("hidden")) {
+    const opensMusic = button.id === "nextTrack" ||
+      (button.id === "videoToggle" && byId("pauseIcon")?.classList.contains("hidden"));
+    if (!lounge && view === "home" && !partyActive() && opensMusic) {
       requestAnimationFrame(() => {
         if (active && view === "home" && !partyActive()) select("music");
       });
