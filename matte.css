@@ -1279,7 +1279,7 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-site-heading] body :
   font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
 }
 
-html:is(.site-tilly-open,:has(.tilly-video-gallery.lg-visible)) body :is(#terminal,#guestBookWindow,#guestbookComments,#chatWindow#chatWindow,#localPlaylistWindow,#homepageViewCounter,#discordStatus,#letterMakerTrigger,#tillyVideoTrigger,#siteBackgroundSelector,#siteClock,#mobileSiteNav,.homepage-media-controls,.homepage-social-links,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) {
+html:is(.site-tilly-open,:has(.tilly-video-gallery.lg-visible)) body :is(#terminal,#guestBookWindow,#guestbookComments,#chatWindow#chatWindow#chatWindow,#localPlaylistWindow,#homepageViewCounter,#discordStatus,#letterMakerTrigger,#tillyVideoTrigger,#siteBackgroundSelector,#siteClock,#mobileSiteNav,.homepage-media-controls,#homepageSocialLinks,.homepage-social-links,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) {
   display: none !important;
 }
 
