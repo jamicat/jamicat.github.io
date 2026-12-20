@@ -204,3 +204,83 @@ html[data-chat-theme] body :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWat
     animation: none !important;
   }
 }
+
+
+/* Explicit party colours are independent of the chat palette. Keep semantic
+   feedback and queue highlights, and let only the selected chat font change. */
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is([data-watch-party-playlist-text],[data-watch-party-video-link],.lounge-party-volume svg) {
+  color: var(--wp-accent) !important;
+  text-decoration-color: var(--wp-accent) !important;
+  text-shadow: none !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) [data-watch-party-video-link] *,
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) :is([data-watch-party-subtitles-text],[data-watch-party-subtitles-status]) {
+  color: inherit !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) [data-watch-party-subtitles-badge] {
+  color: var(--wp-accent) !important;
+  border-color: var(--wp-line) !important;
+  background: var(--wp-inset) !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) [data-watch-party-subtitles][aria-pressed="true"] [data-watch-party-subtitles-badge] {
+  color: #17171f !important;
+  background: var(--wp-accent) !important;
+  border-color: var(--wp-accent) !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) .watch-party-playlist-checkbox:not(:checked) {
+  background: var(--wp-inset) !important;
+  border-color: var(--wp-line) !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) input[data-watch-party-url]::placeholder {
+  opacity: 1 !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"],[data-theme="rainbow"]) :is([data-watch-party-add-message].text-emerald-300,[data-watch-party-play] .text-emerald-300) {
+  color: #a7f3d0 !important;
+  text-shadow: none !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"],[data-theme="rainbow"]) [data-watch-party-add-message].text-red-300 {
+  color: #fca5a5 !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] :is([data-watch-party-subtitles-text],[data-watch-party-subtitles-status]) {
+  color: transparent !important;
+  background: linear-gradient(90deg,var(--wp-rainbow-text)) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  background-size: 300% 100% !important;
+  background-position: var(--wp-rainbow-x) 50% !important;
+  animation: watch-party-full-rainbow 6s linear infinite !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] [data-watch-party-video-link] * {
+  color: inherit !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] [data-watch-party-subtitles-badge],
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] .lounge-party-volume svg {
+  color: #d7c9e9 !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] [data-watch-party-subtitles][aria-pressed="true"] [data-watch-party-subtitles-badge] {
+  color: #17151e !important;
+}
+/* The transparent input is a hit target; only the narrow track below it
+   should be painted. Do not tint the whole input with Paws/Stars glass. */
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"],[data-theme="rainbow"]) input[data-watch-party-progress],
+html:is([data-chat-theme="paws"],[data-chat-theme="stars"]) body #chatWatchPartyPanel#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) input[data-watch-party-progress] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) [data-watch-party-progress-container] > div:has(> [data-watch-party-progress-fill]) {
+  background: var(--wp-inset) !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] [data-watch-party-progress-container] > div:has(> [data-watch-party-progress-fill]) {
+  background: #211d2f !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"],[data-theme="rainbow"]) .lounge-party-volume input[type="range"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] :is([data-watch-party-subtitles-text],[data-watch-party-subtitles-status]) {
+    animation: none !important;
+  }
+}
