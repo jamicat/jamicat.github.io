@@ -382,6 +382,7 @@ html.mobile-site.site-tilly-open .homepage-media-controls,
 html.mobile-site:has(.lg-backdrop.in) .homepage-media-controls,
 html.mobile-site.mobile-keyboard #mobileSiteNav,
 html.mobile-site.mobile-keyboard .homepage-media-controls { display: none !important; }
+html.mobile-site.site-tilly-open body :is(#letterMakerTrigger,#homepageViewCounter,#discordStatus) { display: none !important; }
 html.mobile-site.mobile-keyboard { --mobile-bottom: 10px; }
 html.mobile-site.mobile-keyboard body #chatWindow#chatWindow:not(.h-10) { height: max(170px, calc(var(--mobile-vh) - 22px)) !important; }
 html.mobile-site body #canvas { pointer-events: none; }
