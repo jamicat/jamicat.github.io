@@ -1378,3 +1378,68 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
 html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu) :is(button,input:not([type="range"]):not([type="checkbox"]):not([type="color"]),select,textarea,[data-watch-party-now-playing],[data-watch-party-empty],#watchPartyColourPicker) {
   border-radius: 3px !important;
 }
+
+
+/* Main site: the default visualizer colour follows the active Paws/Stars chat theme. */
+html[data-chat-theme="stars"] body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+  --viz-bg: linear-gradient(145deg, rgba(194,181,244,.97), rgba(160,151,226,.95), rgba(121,139,199,.92));
+  --viz-ink: #342b59;
+  --viz-header: rgba(255,255,255,.10);
+  --viz-inset: rgba(255,255,255,.20);
+  --viz-selected: rgba(255,255,255,.38);
+  --viz-line: rgba(75,61,127,.33);
+  --viz-plot: rgba(69,55,120,.48);
+  --viz-accent: #65548e;
+  --viz-accent-rgb: 101,84,142;
+}
+html[data-chat-theme="paws"] body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+  --viz-bg: linear-gradient(145deg,rgba(255,224,234,.98),rgba(255,233,226,.97),rgba(224,242,225,.95));
+  --viz-ink: #9d4a65;
+  --viz-header: rgba(255,255,255,.14);
+  --viz-inset: rgba(255,255,255,.38);
+  --viz-selected: rgba(240,168,185,.28);
+  --viz-line: rgba(157,74,101,.27);
+  --viz-plot: rgba(155,85,121,.26);
+  --viz-accent: #b3617b;
+  --viz-accent-rgb: 179,97,123;
+}
+
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+  --watch-party-accent: var(--viz-accent) !important;
+  --watch-party-accent-rgb: var(--viz-accent-rgb) !important;
+  --visualizer-accent: var(--viz-accent) !important;
+  --visualizer-accent-rgb: var(--viz-accent-rgb) !important;
+  background: var(--viz-bg) !important;
+  color: var(--viz-ink) !important;
+  border: 0 !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.15) !important;
+}
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is([class~="text-white"],[class*="text-white/"],.theme-body,.theme-heading,.watch-party-visualizer-title,.watch-party-visualizer-mode-label,.watch-party-visualizer-choice-label,.watch-party-visualizer-title-actions button) {
+  color: var(--viz-ink) !important;
+  text-shadow: none !important;
+}
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-menu-titlebar,.watch-party-visualizer-titlebar) {
+  background: var(--viz-header) !important;
+  border-color: var(--viz-line) !important;
+}
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-action,.watch-party-visualizer-choice,.watch-party-visualizer-mode-picker,.watch-party-visualizer-mode-picker button) {
+  background: var(--viz-inset) !important;
+  border-color: var(--viz-line) !important;
+  color: var(--viz-ink) !important;
+}
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) .watch-party-visualizer-mode-picker {
+  background: var(--viz-bg) !important;
+}
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-action:not(:disabled),.watch-party-visualizer-choice,.watch-party-visualizer-mode-picker button,.watch-party-visualizer-title-actions button):is(:hover,:focus-visible,.is-selected) {
+  background: var(--viz-selected) !important;
+  border-color: var(--viz-accent) !important;
+  box-shadow: none !important;
+}
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-preview,.watch-party-visualizer-canvas-wrap canvas) {
+  background: var(--viz-plot) !important;
+  border-color: var(--viz-line) !important;
+}
+html:is([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) .watch-party-visualizer-inactive {
+  background: var(--viz-inset) !important;
+  color: var(--viz-ink) !important;
+}
