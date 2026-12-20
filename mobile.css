@@ -436,3 +436,170 @@ html.mobile-site body .jami-admin-glass-panel:has(:is([data-close-ban-manager],[
   touch-action: pan-y;
   z-index: 100009 !important;
 }
+
+/* Mobile portal: the theme popover is a direct child of body, never behind Discord. */
+html.mobile-site body > #tooltip[data-mobile-theme-menu] {
+  position: fixed !important;
+  inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  width: min(240px, calc(100vw - 24px)) !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: max(80px, calc(var(--mobile-vh) - var(--mobile-bottom) - 24px)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  z-index: 100019 !important;
+}
+html.mobile-site:not([data-mobile-view="home"]):not([data-mobile-view="gallery"]) body > #tooltip[data-mobile-theme-menu] { display: none !important; }
+html.mobile-site body > #tooltip[data-mobile-theme-menu] > * { flex-shrink: 0; }
+html.mobile-site body > #tooltip[data-mobile-theme-menu] :is(button,select) { min-height: 40px; font: 400 14px/1.2 var(--site-body-family,"Site Fredoka",sans-serif) !important; }
+html.mobile-site body > #tooltip[data-mobile-theme-menu] #siteHeadingFont { width: 100%; min-width: 0; font-size: 16px !important; }
+
+/* Lounge shares the responsive shell, with only its own Chat and Party views. */
+html.mobile-site:has(body.lounge-only) {
+  --mobile-bottom: calc(var(--mobile-bar) + env(safe-area-inset-bottom) + 12px);
+}
+html.mobile-site[data-lounge-chat-theme="original"] body.lounge-only {
+  --desktop-paper:#0c121c; --desktop-ink:#e4e7ed; --desktop-inset:#192331; --desktop-line:#435266; --desktop-accent:#d0dce9;
+}
+html.mobile-site[data-lounge-chat-theme="vaporwave"] body.lounge-only {
+  --desktop-paper:#22162f; --desktop-ink:#efe9f7; --desktop-inset:#39264a; --desktop-line:#8c769d; --desktop-accent:#e3c9ef;
+}
+html.mobile-site[data-lounge-chat-theme="halloween"] body.lounge-only {
+  --desktop-paper:#26262b; --desktop-ink:#e4e4e8; --desktop-inset:#36363f; --desktop-line:#63636b; --desktop-accent:#eee;
+}
+html.mobile-site[data-lounge-chat-theme="stars"] body.lounge-only {
+  --desktop-paper:#9691d6; --desktop-ink:#fff7ff; --desktop-inset:#b2a7e5; --desktop-line:#d1c5f4; --desktop-accent:#342b59;
+}
+html.mobile-site[data-lounge-chat-theme="paws"] body.lounge-only {
+  --desktop-paper:#ffe0ea; --desktop-ink:#9d4a65; --desktop-inset:#f2c5d5; --desktop-line:#d99ab0; --desktop-accent:#94425f;
+}
+html.mobile-site body.lounge-only #mobileSiteNav {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  font-family: var(--party-font,"Nunito",sans-serif);
+}
+html.mobile-site body.lounge-only #mobileSiteNav button:disabled { opacity:.45; cursor: default; }
+html.mobile-site body.lounge-only {
+  --lounge-top-row: 52px;
+}
+html.mobile-site body.lounge-only.video-backdrop-active,
+html.mobile-site.mobile-keyboard body.lounge-only { --lounge-top-row: 0px; }
+html.mobile-site:not([data-mobile-view="chat"]) body.lounge-only :is(#loungeBackgroundPicker,#loungeConsoleToggle),
+html.mobile-site.mobile-keyboard body.lounge-only :is(#loungeBackgroundPicker,#loungeConsoleToggle) { display:none !important; }
+html.mobile-site body.lounge-only :is(#loungeBackgroundPicker,#loungeConsoleToggle) {
+  position:relative !important;
+  inset:auto !important;
+  margin:0 !important;
+  transform:none !important;
+  order:0;
+  align-self:center;
+}
+html.mobile-site body.lounge-only #loungeBackgroundPicker { justify-self:start; }
+html.mobile-site body.lounge-only #loungeConsoleToggle { justify-self:end; min-height:40px; padding:6px 12px; font-size:12px; }
+html.mobile-site[data-mobile-view="chat"] body.lounge-only #chatWindow#chatWindow[data-chat-theme] {
+  position: relative !important;
+  inset:auto !important;
+  grid-column:1/-1;
+  order:2;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:max(220px,calc(var(--mobile-vh) - var(--mobile-bottom) - max(12px,env(safe-area-inset-top)) - var(--lounge-top-row))) !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  transform:none !important;
+  translate:none !important;
+  scale:1 !important;
+  overflow:hidden !important;
+  box-sizing:border-box;
+  display:flex !important;
+}
+html.mobile-site:not([data-mobile-view="chat"]) body.lounge-only #chatWindow#chatWindow[data-chat-theme] { display:none !important; }
+html.mobile-site body.lounge-only #chatWindow #chatMinimize { display:none !important; }
+html.mobile-site body.lounge-only #chatWindow#chatWindow #chatTitleBar :is(#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatConnectionStatus,.jami-lounge-emoji-button) {
+  font-size:11px !important;
+  line-height:1.25 !important;
+}
+html.mobile-site body.lounge-only #chatWindow#chatWindow #chatTitle { font-size:15px !important; }
+html.mobile-site body.lounge-only #chatWindow:not(.lounge-console-mode) :is(.chatText,.chatMessageName) { font-size:14px !important; line-height:1.45 !important; }
+html.mobile-site body.lounge-only #chatWindow .jami-lounge-emoji-panel { max-height:calc(100% - 64px) !important; overflow-y:auto !important; }
+html.mobile-site body.lounge-only #chatWindow #chatMembersPanel.hidden { display:none !important; }
+html.mobile-site body.lounge-only #chatWindow :is(input:not([type="range"]):not([type="file"]):not([type="checkbox"]),textarea) { font-size:16px !important; }
+html.mobile-site.site-watch-party-active[data-mobile-view="music"] body.lounge-only #bgndVideo.is-video-playing { border-color:var(--desktop-line,#435266); }
+html.mobile-site body.lounge-only #chatWatchPartyPanel#chatWatchPartyPanel { min-width:0 !important; }
+html.mobile-site body.lounge-only #chatWatchPartyPanel [data-watch-party-url] { font-size:16px !important; }
+html.mobile-site body.lounge-only #chatWatchPartyPanel .watch-party-drag-area { touch-action:pan-y !important; cursor:default; }
+
+/* Chat popovers and full overlays use the same safe viewport on both pages. */
+html.mobile-site body > :is(#chatThemeMenu,#chatAvatarPicker,#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-chat-context-menu,.jami-emoji-combine-menu,.jami-emoji-party-menu,.jami-emoji-animation-picker) {
+  max-width:calc(100vw - 16px) !important;
+  max-height:max(80px,calc(var(--mobile-vh) - var(--mobile-bottom) - 16px)) !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+}
+html.mobile-site body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host) > em-emoji-picker {
+  max-height:max(80px,calc(var(--mobile-vh) - var(--mobile-bottom) - 24px)) !important;
+  max-width:100% !important;
+}
+html.mobile-site body .jami-chat-context-menu-with-submenu .jami-chat-context-submenu {
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  display:none;
+}
+html.mobile-site body .jami-chat-context-submenu-wrap:is(:hover,:focus-within) .jami-chat-context-submenu { display:block; }
+html.mobile-site body :is(.jami-saved-remix-overlay,.jami-name-history-overlay,.jami-remix-overlay):not([hidden]) {
+  inset:0 0 var(--mobile-bottom) 0 !important;
+  max-height:var(--mobile-vh) !important;
+  padding:12px !important;
+  box-sizing:border-box;
+  overflow-y:auto !important;
+  align-items:safe center;
+  overscroll-behavior:contain;
+}
+html.mobile-site body :is(.jami-saved-remix-manager,.jami-name-history-manager,.jami-remix-editor) {
+  scale:1 !important;
+  width:min(100%,760px) !important;
+  max-width:100% !important;
+  max-height:max(80px,calc(var(--mobile-vh) - var(--mobile-bottom) - 24px)) !important;
+  min-height:0 !important;
+  box-sizing:border-box;
+  overflow-y:auto !important;
+}
+html.mobile-site body :is(.jami-saved-remix-grid,.jami-name-history-body) { min-height:0 !important; overflow-y:auto !important; }
+
+/* Main-site mail button mirrors the doggy vids label on mobile only. */
+#letterMakerTrigger .mobile-mail-tooltip { display:none; }
+html.mobile-site[data-mobile-view="home"]:not(.site-tilly-open):not(.site-watch-party-active) body #letterMakerTrigger:not([hidden]) {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:4px;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+html.mobile-site body #letterMakerTrigger img {
+  margin:0 !important;
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+html.mobile-site body #letterMakerTrigger .mobile-mail-tooltip {
+  display:block;
+  position:static !important;
+  transform:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  font-family:var(--site-body-family,"Site Fredoka",sans-serif) !important;
+  font-size:clamp(13px,3.5vw,15px) !important;
+  padding:5px 7px;
+  line-height:1.1;
+  white-space:normal;
+  text-align:center;
+}
