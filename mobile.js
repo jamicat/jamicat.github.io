@@ -1,6 +1,10 @@
 (() => {
   const root = document.documentElement;
-  const query = window.matchMedia("(max-width: 760px), (max-width: 950px) and (pointer: coarse)");
+  // Landscape phones can be wider than the original mobile width cutoff.
+  const landscapeMedia = "(orientation: landscape) and (min-width: 500px) and (max-width: 1200px) and (max-height: 550px) and (pointer: coarse)";
+  const landscapeQuery = window.matchMedia(landscapeMedia);
+  const query = window.matchMedia("(max-width: 760px), (max-width: 950px) and (pointer: coarse), " + landscapeMedia);
+  const isPhoneLandscape = () => landscapeQuery.matches && Math.min(window.screen.width, window.screen.height) <= 550;
   const byId = id => document.getElementById(id);
   const nav = byId("mobileSiteNav");
   if (!nav) return;
@@ -45,9 +49,11 @@
     const width = viewport?.width || window.innerWidth, height = viewport?.height || window.innerHeight;
     const rect = button.getBoundingClientRect();
     const menuWidth = menu.offsetWidth || Math.min(240,width-24);
-    const left = Math.max(x+12,Math.min(rect.right-menuWidth,x+width-menuWidth-12));
+    const rail = root.classList.contains("mobile-landscape") ? nav.getBoundingClientRect() : null;
+    const leftLimit = Math.max(x+12, rail?.width ? rail.right+8 : 0);
+    const left = Math.max(leftLimit,Math.min(rect.right-menuWidth,x+width-menuWidth-12));
     let bottom = y+height-12;
-    for (const element of [nav,document.querySelector(".homepage-media-controls")]) {
+    for (const element of (rail?.width ? [] : [nav,document.querySelector(".homepage-media-controls")])) {
       if (!element || element.hidden) continue;
       const style = getComputedStyle(element);
       if (style.display === "none" || style.visibility === "hidden") continue;
@@ -82,9 +88,13 @@
     }
     // Other chat popovers keep their normal anchor, clamped to the usable screen.
     const viewport = window.visualViewport;
-    const leftEdge = Math.round(viewport?.offsetLeft || 0) + 8;
-    const rightEdge = leftEdge + (viewport?.width || window.innerWidth) - 16;
-    const bottomEdge = top + (viewport?.height || window.innerHeight) - (root.classList.contains("mobile-keyboard") ? 24 : 82);
+    const x = Math.round(viewport?.offsetLeft || 0);
+    const y = Math.round(viewport?.offsetTop || 0);
+    const landscape = root.classList.contains("mobile-landscape");
+    const rail = landscape ? nav.getBoundingClientRect() : null;
+    const leftEdge = Math.max(x + 8, rail?.width ? rail.right + 8 : 0);
+    const rightEdge = x + (viewport?.width || window.innerWidth) - 8;
+    const bottomEdge = y + (viewport?.height || window.innerHeight) - (landscape ? 8 : root.classList.contains("mobile-keyboard") ? 12 : 70);
     const selector = ":scope > :is(#chatThemeMenu,#chatAvatarPicker,#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-chat-context-menu,.jami-emoji-combine-menu,.jami-emoji-party-menu,.jami-emoji-animation-picker)";
     for (const popup of document.body.querySelectorAll(selector)) {
       watch(popup, {attributes:true,attributeFilter:["class","style"]});
@@ -128,7 +138,11 @@
     const height = Math.round(viewport?.height || window.innerHeight);
     const focus = document.activeElement;
     const editing = focus?.matches("input:not([type=range]):not([type=checkbox]):not([type=file]), textarea, [contenteditable=true]");
-    const keyboard = Boolean(editing && height < lastHeight - 110);
+    const landscape = isPhoneLandscape();
+    const rotated = root.classList.contains("mobile-landscape") !== landscape;
+    if (rotated) lastHeight = Math.max(height, window.innerHeight);
+    root.classList.toggle("mobile-landscape", landscape);
+    const keyboard = Boolean(!rotated && editing && height < lastHeight - (landscape ? 70 : 110));
     if (!editing || height >= lastHeight) lastHeight = Math.max(height, window.innerHeight);
     root.style.setProperty("--mobile-vh", height + "px");
     root.classList.toggle("mobile-keyboard", keyboard);
@@ -267,8 +281,12 @@
   }
 
   function setMode() {
-    if (active === query.matches) return;
-    active = query.matches;
+    const nextActive = query.matches && (!landscapeQuery.matches || isPhoneLandscape() || window.innerWidth <= 950);
+    if (active === nextActive) {
+      if (active) setViewport();
+      return;
+    }
+    active = nextActive;
     if (active) {
       view = defaultView;
       party = partyActive();
@@ -299,7 +317,7 @@
       restoreDrags();
       restoreThemeMenu();
       restoreManagers();
-      root.classList.remove("mobile-site", "mobile-keyboard");
+      root.classList.remove("mobile-site", "mobile-keyboard", "mobile-landscape");
       if (lounge) root.classList.remove("site-watch-party-active");
       else if (partyActive()) window.setTerminalMinimized?.(true);
       delete root.dataset.mobileView;
@@ -355,6 +373,7 @@
   document.addEventListener("focusin", setViewport);
   document.addEventListener("focusout", () => requestAnimationFrame(setViewport));
   query.addEventListener("change", setMode);
+  landscapeQuery.addEventListener("change", setMode);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setMode, { once: true });
   else setMode();
 })();
