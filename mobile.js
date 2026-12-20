@@ -321,6 +321,13 @@
     if (!active) return;
     const button = event.target.closest("button");
     if (!button) return;
+    // A deliberate Play tap on Home opens normal music's mobile video/player.
+    // Pausing or an automatic track change must not navigate away from Home.
+    if (!lounge && view === "home" && !partyActive() && button.id === "videoToggle" && byId("pauseIcon")?.classList.contains("hidden")) {
+      requestAnimationFrame(() => {
+        if (active && view === "home" && !partyActive()) select("music");
+      });
+    }
     const action = button.getAttribute("onclick") || "";
     const next = { "showArt()": "gallery", "showList()": "music", "showGuestBook()": "guestbook", "toggleHomepageChat()": "chat" }[action];
     if (next && button.closest("#buttonRow")) {
