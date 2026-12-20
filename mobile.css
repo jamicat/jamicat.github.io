@@ -402,19 +402,9 @@ html.mobile-site[data-mobile-view="music"] { --mobile-bottom: calc(var(--mobile-
 html.mobile-site body .jami-art-comment-form :is(input:not(.jami-art-honey),textarea) { font-size: 16px !important; }
 html.mobile-site body .jami-art-fullscreen :is(.jami-art-fullscreen-top,.jami-art-fullscreen-bottom) { gap: 8px; flex-wrap: wrap; }
 html.mobile-site body .jami-art-fullscreen button { min-width: 44px; min-height: 44px; }
-html.mobile-site:not([data-mobile-view="music"]) body .watch-party-visualizer-window { display: none !important; }
-html.mobile-site[data-mobile-view="music"] body .watch-party-visualizer-window {
-  position: relative !important;
-  inset: auto !important;
-  order: 3;
-  grid-column: 1 / -1;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  height: 190px !important;
-  transform: none !important;
-  scale: 1 !important;
-  touch-action: pan-y !important;
+/* Mobile browsers cannot reliably share tab audio for the watch-party visualizer. */
+html.mobile-site body #chatWatchPartyPanel#chatWatchPartyPanel [data-watch-party-visualizer-menu-toggle],
+html.mobile-site body #chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,
+html.mobile-site body .watch-party-visualizer-window {
+  display: none !important;
 }
-html.mobile-site body .watch-party-visualizer-window [data-visualizer-resize-handle] { display: none !important; }
-html.mobile-site body .watch-party-visualizer-window [data-visualizer-drag-handle] { touch-action: pan-y !important; cursor: default; }
