@@ -284,3 +284,73 @@ html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-the
     animation: none !important;
   }
 }
+
+/* Volume uses the selected party palette, not Paws/Stars chat ink.
+   The default/black panel continues to inherit its chat/site styling. */
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) .watch-party-volume :is(svg,path) {
+  color: var(--wp-accent) !important;
+  stroke: currentColor !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel:is([data-theme="red"],[data-theme="orange"],[data-theme="yellow"],[data-theme="green"],[data-theme="cyan"],[data-theme="blue"],[data-theme="purple"],[data-theme="pink"]) input[data-watch-party-volume] {
+  accent-color: var(--wp-accent) !important;
+}
+
+/* Native accent-color accepts only a solid colour. Give Rainbow a real
+   gradient thumb while keeping the same keyboard/touch range input. */
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] .watch-party-volume :is(svg,path) {
+  color: #d7c9e9 !important;
+  stroke: currentColor !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] .watch-party-volume svg path:first-child {
+  color: #7eeeed !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] .watch-party-volume svg path:last-child {
+  color: #ffa3c1 !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] input[data-watch-party-volume] {
+  --wp-volume-thumb: linear-gradient(135deg,var(--wp-rainbow-text));
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  min-height: 16px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] input[data-watch-party-volume]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(215,201,233,.34);
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] input[data-watch-party-volume]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(215,201,233,.34);
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] input[data-watch-party-volume]::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(215,201,233,.68);
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] input[data-watch-party-volume]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  background: var(--wp-volume-thumb);
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] input[data-watch-party-volume]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+  background: var(--wp-volume-thumb);
+}
+html[data-chat-theme] body #chatWatchPartyPanel#chatWatchPartyPanel[data-theme="rainbow"] input[data-watch-party-volume]:focus-visible {
+  outline: 2px solid #d7c9e9;
+  outline-offset: 2px;
+}
