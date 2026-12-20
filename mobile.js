@@ -4,9 +4,11 @@
   const byId = id => document.getElementById(id);
   const nav = byId("mobileSiteNav");
   if (!nav) return;
+  const lounge = document.body.classList.contains("lounge-only");
+  const defaultView = lounge ? "chat" : "home";
 
   let active = false;
-  let view = "home";
+  let view = defaultView;
   let party = false;
   let pendingFrame = 0;
   let observed = new WeakSet();
@@ -17,7 +19,63 @@
   let lastHeight = 0;
   let partyPanelWasOpen = false;
 
-  const partyActive = () => root.classList.contains("site-watch-party-active");
+  const partyActive = () => lounge ? document.body.classList.contains("lounge-watch-party-enabled") : root.classList.contains("site-watch-party-active");
+  function syncPartyClass() {
+    if (lounge && root.classList.contains("site-watch-party-active") !== partyActive()) root.classList.toggle("site-watch-party-active", partyActive());
+  }
+  const menuStyles = new Map();
+  let tooltipMarker = null;
+
+  // Move the Home popover out of the terminal stacking context on mobile only.
+  function mountThemeMenu() {
+    const menu = byId("tooltip");
+    if (lounge || !menu || tooltipMarker) return;
+    tooltipMarker = document.createComment("mobile theme menu position");
+    menu.before(tooltipMarker);
+    menu.dataset.mobileThemeMenu = "true";
+    document.body.appendChild(menu);
+  }
+  function restoreThemeMenu() {
+    const menu = byId("tooltip");
+    if (!tooltipMarker) return;
+    if (menu) {
+      delete menu.dataset.mobileThemeMenu;
+      tooltipMarker.replaceWith(menu);
+    } else tooltipMarker.remove();
+    tooltipMarker = null;
+  }
+  // Desktop computes bottom from chat position. Set explicit mobile coordinates
+  // on the actual manager elements, independent of the desktop CSS cascade.
+  function positionManagers() {
+    const top = Math.round(window.visualViewport?.offsetTop || 0) + 12;
+    for (const panel of document.body.querySelectorAll(":scope > .jami-admin-glass-panel")) {
+      if (!panel.querySelector("[data-close-ban-manager],[data-close-party-manager]")) continue;
+      const values = {position:"fixed",top:top+"px",right:"max(12px, env(safe-area-inset-right))",bottom:"auto",left:"auto","z-index":"100019","overflow-y":"auto","max-height":"max(80px, calc(var(--mobile-vh) - var(--mobile-bottom) - 24px))"};
+      if (!menuStyles.has(panel)) menuStyles.set(panel, Object.keys(values).map(key => [key,panel.style.getPropertyValue(key),panel.style.getPropertyPriority(key)]));
+      for (const [key,value] of Object.entries(values)) panel.style.setProperty(key,value,"important");
+    }
+    // Other chat popovers keep their normal anchor, clamped to the usable screen.
+    const viewport = window.visualViewport;
+    const leftEdge = Math.round(viewport?.offsetLeft || 0) + 8;
+    const rightEdge = leftEdge + (viewport?.width || window.innerWidth) - 16;
+    const bottomEdge = top + (viewport?.height || window.innerHeight) - (root.classList.contains("mobile-keyboard") ? 24 : 82);
+    const selector = ":scope > :is(#chatThemeMenu,#chatAvatarPicker,#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-chat-context-menu,.jami-emoji-combine-menu,.jami-emoji-party-menu,.jami-emoji-animation-picker)";
+    for (const popup of document.body.querySelectorAll(selector)) {
+      watch(popup, {attributes:true,attributeFilter:["class","style"]});
+      if (popup.hidden || popup.classList.contains("invisible") || getComputedStyle(popup).display === "none") continue;
+      const rect = popup.getBoundingClientRect();
+      const values = {position:"fixed",right:"auto",bottom:"auto",left:Math.round(Math.max(leftEdge,Math.min(rect.left,rightEdge-rect.width)))+"px",top:Math.round(Math.max(top,Math.min(rect.top,bottomEdge-rect.height)))+"px","z-index":"100019"};
+      if (!menuStyles.has(popup)) menuStyles.set(popup,Object.keys(values).map(key=>[key,popup.style.getPropertyValue(key),popup.style.getPropertyPriority(key)]));
+      for (const [key,value] of Object.entries(values)) if (popup.style.getPropertyValue(key)!==value || popup.style.getPropertyPriority(key)!=="important") popup.style.setProperty(key,value,"important");
+    }
+    for (const panel of menuStyles.keys()) if (!panel.isConnected) menuStyles.delete(panel);
+  }
+  function restoreManagers() {
+    for (const [panel,styles] of menuStyles) for (const [key,value,priority] of styles) {
+      if (value) panel.style.setProperty(key,value,priority); else panel.style.removeProperty(key);
+    }
+    menuStyles.clear();
+  }
   const galleryOpen = () => Boolean(byId("artGallery"));
 
   function disableDrag(target) {
@@ -48,6 +106,7 @@
     if (!editing || height >= lastHeight) lastHeight = Math.max(height, window.innerHeight);
     root.style.setProperty("--mobile-vh", height + "px");
     root.classList.toggle("mobile-keyboard", keyboard);
+    positionManagers();
   }
 
   function updateNav() {
@@ -60,8 +119,9 @@
     const homeLabel = homeButton?.querySelector("span");
     const musicLabel = musicButton?.querySelector("span");
     if (homeLabel) homeLabel.textContent = "home";
-    if (musicLabel) musicLabel.textContent = party ? "party" : "music";
-    musicButton?.setAttribute("aria-label", party ? "watch party" : "music player");
+    if (musicLabel) musicLabel.textContent = (lounge || party) ? "party" : "music";
+    musicButton?.setAttribute("aria-label", (lounge || party) ? "watch party" : "music player");
+    if (lounge && musicButton) musicButton.disabled = !party;
   }
 
   function closePartyPanel() {
@@ -74,11 +134,13 @@
   function select(next) {
     if (!active) return;
     party = partyActive();
+    syncPartyClass();
+    if (lounge && (next !== "chat" && (next !== "music" || !party))) return;
     const previous = view;
     if (next === previous && next === "home" && !galleryOpen()) return;
     if (previous === "music" && next !== "music") {
       closePartyPanel();
-      if (!party && byId("localPlaylistWindow") && !byId("localPlaylistWindow").hidden) window.showList?.();
+      if (!lounge && !party && byId("localPlaylistWindow") && !byId("localPlaylistWindow").hidden) window.showList?.();
     }
     if (previous === "chat" && next !== "chat") {
       window.chat?.closeAdminManagers?.();
@@ -129,6 +191,7 @@
   function sync() {
     pendingFrame = 0;
     if (!active) return;
+    positionManagers();
     const chat = byId("chatWindow");
     const guest = byId("guestBookWindow");
     const playlist = byId("localPlaylistWindow");
@@ -154,16 +217,20 @@
     partyPanelWasOpen = panelOpen;
     const wasParty = party;
     party = partyActive();
+    syncPartyClass();
     if (wasParty !== party) {
       updateNav();
       if (party) select("music");
-      else if (view === "music") select("home");
+      else if (view === "music") select(defaultView);
     }
 
     if (view === "gallery" && !galleryOpen()) select("home");
     if (view === "guestbook" && !guest) select("home");
     if (view === "music" && !party && playlist?.hidden) select("home");
-    if (view === "chat" && chat?.classList.contains("h-10")) select("home");
+    if (view === "chat" && chat?.classList.contains("h-10")) {
+      if (lounge) window.chat?.setMinimized?.(false, false);
+      else select("home");
+    }
     if (party && view === "chat" && window.chat?.watchPartyOpen) select("music");
     if (party && view === "music" && panelClosed) select("chat");
   }
@@ -177,8 +244,9 @@
     if (active === query.matches) return;
     active = query.matches;
     if (active) {
-      view = "home";
+      view = defaultView;
       party = partyActive();
+      syncPartyClass();
       touchedMembers = false;
       partyPanelWasOpen = false;
       lastHeight = window.innerHeight;
@@ -186,6 +254,7 @@
       root.classList.add("mobile-site");
       root.dataset.mobileView = view;
       nav.hidden = false;
+      mountThemeMenu();
       updateNav();
       setViewport();
       window.setTerminalMinimized?.(false);
@@ -193,6 +262,7 @@
       if (party) select("music");
       structure.observe(document.body, { childList: true });
       watch(root, { attributes: true, attributeFilter: ["class"] });
+      if (lounge) watch(document.body, {attributes:true, attributeFilter:["class"]});
       scheduleSync();
     } else {
       if (pendingFrame) cancelAnimationFrame(pendingFrame);
@@ -201,8 +271,11 @@
       attributes.disconnect();
       observed = new WeakSet();
       restoreDrags();
+      restoreThemeMenu();
+      restoreManagers();
       root.classList.remove("mobile-site", "mobile-keyboard");
-      if (partyActive()) window.setTerminalMinimized?.(true);
+      if (lounge) root.classList.remove("site-watch-party-active");
+      else if (partyActive()) window.setTerminalMinimized?.(true);
       delete root.dataset.mobileView;
       root.style.removeProperty("--mobile-vh");
       nav.hidden = true;
