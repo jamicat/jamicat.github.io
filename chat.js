@@ -3886,6 +3886,18 @@ const hasWatchPartyVideo =
         this.watchParty.currentVideoId
     );
 
+    // Per-viewer volume; reuse the normal player's slider and saved preference.
+    if (this.watchPartyVolumePanel !== this.watchPartyPanel) {
+        this.watchPartyVolumePanel = this.watchPartyPanel;
+        this.watchPartyPanel.addEventListener("input", event => {
+            if (!event.target.matches("[data-watch-party-volume]")) return;
+            const slider = document.getElementById("volumeSlider");
+            if (slider) {
+                slider.value = event.target.value;
+                slider.dispatchEvent(new Event("input", {bubbles: true}));
+            }
+        });
+    }
     this.watchPartyPanel.innerHTML = `
         <div
     class="
@@ -4226,6 +4238,10 @@ const hasWatchPartyVideo =
         >
             0:00 / 0:00
         </span>
+        <label class="watch-party-volume lounge-party-volume no-drag" title="video volume">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6"/></svg>
+            <input type="range" min="0" max="100" step="1" data-watch-party-volume aria-label="watch party video volume" value="${Math.max(0, Math.min(100, Number(localStorage.getItem("volume") ?? 50) || 0))}" />
+        </label>
     </div>
 
             <div
