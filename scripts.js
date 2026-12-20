@@ -2531,6 +2531,7 @@ player =
     if (volumeSlider) {
         volumeSlider.value =
             savedVolume;
+        volumeSlider.dispatchEvent(new Event("input"));
     }
 
     pendingPlayerRebuildState = null;
@@ -4271,25 +4272,17 @@ if (volumeSlider) {
   volumeSlider.addEventListener(
     "input",
     event => {
-      if (
-        !player ||
-        !playerReady
-      ) {
-        return;
-      }
+      const volume = Math.max(0, Math.min(100, Number(event.target.value) || 0));
 
-      const volume =
-        parseInt(
-          event.target.value,
-          10
-        );
-
-      player.setVolume(volume);
+      if (player && playerReady) player.setVolume(volume);
 
       localStorage.setItem(
         "volume",
         volume
       );
+
+      const partyVolume = document.querySelector("#chatWatchPartyPanel [data-watch-party-volume]");
+      if (partyVolume && partyVolume.value !== String(volume)) partyVolume.value = String(volume);
 
       muted =
         volume === 0;
