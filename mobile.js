@@ -34,12 +34,37 @@
     menu.before(tooltipMarker);
     menu.dataset.mobileThemeMenu = "true";
     document.body.appendChild(menu);
+    watch(menu, {attributes:true,attributeFilter:["class"]});
+  }
+  function positionThemeMenu() {
+    if (!active || lounge) return;
+    const menu = byId("tooltip"), button = byId("changeTheme");
+    if (!menu?.dataset.mobileThemeMenu || !button || !menu.classList.contains("opacity-100")) return;
+    const viewport = window.visualViewport;
+    const x = viewport?.offsetLeft || 0, y = viewport?.offsetTop || 0;
+    const width = viewport?.width || window.innerWidth, height = viewport?.height || window.innerHeight;
+    const rect = button.getBoundingClientRect();
+    const menuWidth = menu.offsetWidth || Math.min(240,width-24);
+    const left = Math.max(x+12,Math.min(rect.right-menuWidth,x+width-menuWidth-12));
+    let bottom = y+height-12;
+    for (const element of [nav,document.querySelector(".homepage-media-controls")]) {
+      if (!element || element.hidden) continue;
+      const style = getComputedStyle(element);
+      if (style.display === "none" || style.visibility === "hidden") continue;
+      const bounds = element.getBoundingClientRect();
+      if (bounds.height && bounds.top > y) bottom = Math.min(bottom,bounds.top-8);
+    }
+    const top = Math.max(y+12,Math.min(rect.bottom+8,bottom-80));
+    menu.style.setProperty("--mobile-theme-top",Math.round(top)+"px");
+    menu.style.setProperty("--mobile-theme-right",Math.max(0,Math.round(window.innerWidth-left-menuWidth))+"px");
+    menu.style.setProperty("--mobile-theme-height",Math.max(80,Math.floor(bottom-top))+"px");
   }
   function restoreThemeMenu() {
     const menu = byId("tooltip");
     if (!tooltipMarker) return;
     if (menu) {
       delete menu.dataset.mobileThemeMenu;
+      for (const key of ["--mobile-theme-top","--mobile-theme-right","--mobile-theme-height"]) menu.style.removeProperty(key);
       tooltipMarker.replaceWith(menu);
     } else tooltipMarker.remove();
     tooltipMarker = null;
@@ -47,6 +72,7 @@
   // Desktop computes bottom from chat position. Set explicit mobile coordinates
   // on the actual manager elements, independent of the desktop CSS cascade.
   function positionManagers() {
+    positionThemeMenu();
     const top = Math.round(window.visualViewport?.offsetTop || 0) + 12;
     for (const panel of document.body.querySelectorAll(":scope > .jami-admin-glass-panel")) {
       if (!panel.querySelector("[data-close-ban-manager],[data-close-party-manager]")) continue;
@@ -313,6 +339,8 @@
     scheduleSync();
   });
 
+  window.addEventListener("scroll", positionThemeMenu, { passive: true });
+  window.visualViewport?.addEventListener("scroll", positionThemeMenu, { passive: true });
   window.addEventListener("resize", setViewport, { passive: true });
   window.visualViewport?.addEventListener("resize", setViewport, { passive: true });
   document.addEventListener("focusin", setViewport);

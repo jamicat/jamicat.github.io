@@ -440,14 +440,14 @@ html.mobile-site body .jami-admin-glass-panel:has(:is([data-close-ban-manager],[
 /* Mobile portal: the theme popover is a direct child of body, never behind Discord. */
 html.mobile-site body > #tooltip[data-mobile-theme-menu] {
   position: fixed !important;
-  inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto auto !important;
+  inset: var(--mobile-theme-top,max(12px, env(safe-area-inset-top))) var(--mobile-theme-right,max(12px, env(safe-area-inset-right))) auto auto !important;
   margin: 0 !important;
   transform: none !important;
   translate: none !important;
   width: min(240px, calc(100vw - 24px)) !important;
   min-width: 0 !important;
   max-width: calc(100vw - 24px) !important;
-  max-height: max(80px, calc(var(--mobile-vh) - var(--mobile-bottom) - 24px)) !important;
+  max-height: var(--mobile-theme-height,max(80px, calc(var(--mobile-vh) - var(--mobile-bottom) - 24px))) !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
   z-index: 100019 !important;
