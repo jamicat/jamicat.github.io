@@ -56,7 +56,7 @@
       render(slot);
       status.textContent = data.cleanupFailed ? 'saved; old image cleanup failed' : verb === 'delete' ? 'deleted' : 'saved';
     } catch (error) {
-      if (current === generation && password === credential) status.textContent = error.message || 'request failed';
+      if (current === generation && password === credential) status.textContent = String(error.message||"").toLowerCase() || 'request failed';
     } finally { if (current === generation && password === credential) setBusy(false); }
   }
   function render(onlySlot) {
@@ -119,7 +119,7 @@
           if(id!==fileGeneration || !fieldset.isConnected)return;
           if(!image.naturalWidth||!image.naturalHeight||image.naturalWidth*image.naturalHeight>40000000)throw new Error('image dimensions too large');
           selected=image;selectedSize=chosen.size;resize.disabled=false;resize.checked=true;upload.disabled=false;updatePreview();
-        }catch(error){if(id===fileGeneration&&fieldset.isConnected){info.textContent=error.message||'could not read image';displayStored();}}
+        }catch(error){if(id===fileGeneration&&fieldset.isConnected){info.textContent=String(error.message||"").toLowerCase()||'could not read image';displayStored();}}
       });
       rendering.addEventListener('change',updatePreview);resize.addEventListener('change',updatePreview);useDefault.addEventListener('change',()=>{if(!selected)displayStored();});
       upload.addEventListener('click',async()=>{
@@ -130,7 +130,7 @@
           if(!blob||blob.size>5*1024*1024)throw new Error('image exceeds 5 mb; enable resizing');
           if(!fieldset.isConnected)return;
           await action(theme,slot,'upload',blob,getRendering());
-        }catch(error){status.textContent=error.message||'could not prepare image';}
+        }catch(error){status.textContent=String(error.message||"").toLowerCase()||'could not prepare image';}
         finally{if(fieldset.isConnected)upload.disabled=false;}
       });
       save.addEventListener('click',()=>action(theme,slot,'save',JSON.stringify({useDefault:useDefault.checked,rendering:getRendering()})));
@@ -151,7 +151,7 @@
       if(!res.ok)throw new Error('could not load theme images');
       const data=await res.json();if(id!==generation||credential!==password)return;
       settings=data;render();status.textContent='';
-    }catch(error){if(id===generation&&credential===password)status.textContent=error.message||'could not load theme images';}
+    }catch(error){if(id===generation&&credential===password)status.textContent=String(error.message||"").toLowerCase()||'could not load theme images';}
     finally{if(id===generation&&credential===password)setBusy(false);}
   };
   logout.addEventListener('click',()=>{generation++;settings=null;release();cards.replaceChildren();setBusy(false);status.textContent='';});
