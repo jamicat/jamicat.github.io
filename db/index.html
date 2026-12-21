@@ -52,7 +52,7 @@
 
 </section>
 <section class="panel" id="panelLetters" hidden><div class="panel-top"><h2><span>lett</span><span class="heading-second">ers</span></h2></div>
-    <section id="mailboxLogin" class="mailbox-login"><div class="mailbox-login-card"><p id="mailboxLoginStatus" role="status">Opening mailbox…</p><button id="mailboxLoginButton" type="button">retry mailbox</button></div></section>
+    <section id="mailboxLogin" class="mailbox-login"><div class="mailbox-login-card"><p id="mailboxLoginStatus" role="status">opening mailbox…</p><button id="mailboxLoginButton" type="button">retry mailbox</button></div></section>
 
     <section id="mailboxInbox" class="mailbox-inbox" hidden>
         <header class="mailbox-header">
@@ -70,7 +70,7 @@
             <aside id="mailboxList" class="mailbox-list" aria-label="received letters"></aside>
 
             <section class="mailbox-reader">
-                <div id="mailboxEmpty" class="mailbox-empty">No letters to display.</div>
+                <div id="mailboxEmpty" class="mailbox-empty">no letters to display.</div>
 
                 <div id="mailboxLetter" class="mailbox-letter" hidden>
                     <div class="mailbox-paper-shell">
@@ -124,19 +124,19 @@
 <p id="chatPartyCurrent" class="muted"></p>
 <div class="actions" id="chatPartyTransport"><button id="chatPartyPrev" type="button">previous</button><button id="chatPartyPlay" type="button">resume</button><button id="chatPartyNext" type="button">next</button></div>
 <form id="chatPartySeek"><label for="chatSeekSeconds">seek (seconds)</label><div class="chat-inline"><input id="chatSeekSeconds" type="number" min="0" step="1" placeholder="0" required><button type="submit">seek</button></div></form>
-<form id="chatPartyAdd"><label for="chatPartyUrl">YouTube video / playlist</label><input id="chatPartyUrl" type="url" placeholder="https://www.youtube.com/…" required><label class="chat-checkbox"><input id="chatPartyPlaylist" type="checkbox"> import playlist</label><button type="submit">add to queue</button></form>
+<form id="chatPartyAdd"><label for="chatPartyUrl">youtube video / playlist</label><input id="chatPartyUrl" type="url" placeholder="https://www.youtube.com/…" required><label class="chat-checkbox"><input id="chatPartyPlaylist" type="checkbox"> import playlist</label><button type="submit">add to queue</button></form>
 <h3><span>qu</span><span class="heading-second">eue</span> <span id="chatPartyCount"></span></h3>
 <div id="chatAdminQueue" class="chat-admin-list"></div>
 </section>
 <section class="chat-admin-card chat-admin-wide">
-<h3><span>recent </span><span class="heading-second">messages</span></h3><p class="muted">Latest 50 messages. Delete individual messages, or ban a sender.</p>
+<h3><span>recent </span><span class="heading-second">messages</span></h3>
 <div id="chatAdminMessages" class="chat-admin-list chat-message-list"></div>
 </section>
 <section class="chat-admin-card chat-admin-wide">
 <h3><span>chat </span><span class="heading-second">maintenance</span></h3>
 <p id="chatTreeState" class="muted"></p>
 <div class="actions"><button id="chatTreeToggle" type="button">start tree</button></div>
-<details class="chat-danger"><summary>clear all chat data</summary><p>This permanently deletes chat messages, associated uploads, reactions and chat archives. This cannot be undone.</p><button id="chatAdminClear" type="button" class="danger-button">clear all chat data</button></details>
+<details class="chat-danger"><summary>clear all chat data</summary><p>this permanently deletes chat messages, associated uploads, reactions and chat archives. this cannot be undone.</p><button id="chatAdminClear" type="button" class="danger-button">clear all chat data</button></details>
 </section>
 </div></section>
 <section class="panel" id="panelArt" hidden><div class="panel-top"><h2><span>art </span><span class="heading-second">comments</span></h2><button id="artRefresh" type="button">refresh</button></div><select id="artFilter" class="art-filter" aria-label="filter artworks"><option value="">all artworks</option><option value="sona-teph">jamie & teph</option><option value="sona-feara">jamie & feara</option><option value="kemono-jamie">jamie kemonomimi!!</option><option value="kemono-jp">pen sketch & colouring pencils</option></select><div id="artList" class="art-list" aria-live="polite"></div><p class="status" id="artStatus" role="status"></p></section>
@@ -219,7 +219,7 @@ document.getElementById('loginForm').addEventListener('submit',async event=>{
     const value=document.getElementById('password').value;
     if(!await verify(value)) throw new Error('wrong password or admin secrets are not configured');
     password=value;sessionStorage.setItem(AUTH_KEY,value);document.getElementById('password').value='';status.textContent='';showDashboard();
-  } catch(e){status.textContent=e.message||'could not log in';}
+  } catch(e){status.textContent=String(e.message||"").toLowerCase()||'could not log in';}
   finally{button.disabled=false;}
 });
 logout.addEventListener('click',()=>{sessionStorage.removeItem(AUTH_KEY);password='';dashboard.hidden=true;login.hidden=false;logout.hidden=true;window.dashboardGuestbook.reset();window.dashboardPlaylist.reset();window.dashboardMailbox.reset();window.dashboardChat.reset();appearanceRequest++;artGeneration++;uploadGeneration++;appearanceSettings=null;for(const id of ['artList','uploadList','galleryFolderList','terminalOrder','chatOrder'])document.getElementById(id).replaceChildren();appearanceForm.reset();appearanceSave.disabled=true;});
@@ -272,7 +272,7 @@ async function refreshAppearance(){
 appearanceForm.addEventListener('submit',async event=>{
   event.preventDefault();if(!password||!appearanceSettings||appearanceSave.disabled)return;
   appearanceSave.disabled=true;appearanceStatus.textContent='saving...';
-  const data={...appearanceSettings,terminalDefault:document.getElementById('terminalDefault').value,chatDefault:document.getElementById('chatDefault').value,homeMessage:document.getElementById('homeMessage').value.toLowerCase()};
+  const data={...appearanceSettings,terminalDefault:document.getElementById('terminalDefault').value,chatDefault:document.getElementById('chatDefault').value,homeMessage:document.getElementById('homeMessage').value};
   const requestId=++appearanceRequest;
   try{
     const res=await fetch(`${API}/api/admin/site/appearance`,{method:'POST',headers:{Authorization:`Bearer ${password}`,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store'});
@@ -313,7 +313,7 @@ async function refreshArt(){
       meta.append(make('strong',artNames[c.art_id]||c.art_id,'name'),make('small',c.status,'muted'));
       card.append(meta,make('div',c.name,'name'),make('div',c.comment,'content'));
       if(c.reply)card.append(make('div',`jamie replied: ${c.reply}`,'reply'));
-      card.append(make('small',new Date(c.created_at).toLocaleString(),'muted'));
+      card.append(make('small',new Date(c.created_at).toLocaleString().toLowerCase(),'muted'));
       const textarea=make('textarea');textarea.value=c.reply||'';textarea.maxLength=500;textarea.placeholder='write a reply...';card.append(textarea);
       const actions=make('div',undefined,'actions');
       if(c.status==='pending')actions.append(actionButton('approve',c,'approve'));
@@ -321,7 +321,7 @@ async function refreshArt(){
       card.append(actions);artList.append(card);
     }
     artStatus.textContent=`${visible.length} ${visible.length===1?'note':'notes'}`;
-  }catch(e){if(id===artGeneration&&credential===password)artStatus.textContent=e.message||'could not load notes';}
+  }catch(e){if(id===artGeneration&&credential===password)artStatus.textContent=String(e.message||"").toLowerCase()||'could not load notes';}
 }
 function actionButton(label,comment,action,getReply){
   const button=make('button',label);button.type='button';
@@ -331,7 +331,7 @@ function actionButton(label,comment,action,getReply){
     try{
       const response=await fetch(`${API}/api/admin/art/comments`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${password}`},body:JSON.stringify({id:comment.id,action,reply:getReply?getReply():undefined})});
       if(!response.ok)throw new Error('could not update note');await refreshArt();
-    }catch(e){artStatus.textContent=e.message||'could not save';button.disabled=false;}
+    }catch(e){artStatus.textContent=String(e.message||"").toLowerCase()||'could not save';button.disabled=false;}
   });return button;
 }
 const uploadForm = document.getElementById('galleryUploadForm');
@@ -360,7 +360,7 @@ async function refreshFolders() {
     button.addEventListener('click',async()=>{
       if (!confirm(`delete the empty folder ${folder.name}?`)) return;
       try {await galleryAdminRequest('/api/admin/gallery/folders/delete',{id:folder.id});await refreshFolders();folderStatus.textContent='folder deleted';}
-      catch(error){folderStatus.textContent=error.message;}
+      catch(error){folderStatus.textContent=String(error.message||"").toLowerCase();}
     });
     folderList.append(button);
   }
@@ -369,7 +369,7 @@ folderForm.addEventListener('submit',async event=>{
   event.preventDefault();const field=document.getElementById('newFolderName');
   folderStatus.textContent='creating...';
   try {const folder=await galleryAdminRequest('/api/admin/gallery/folders/create',{name:field.value.trim()});field.value='';await refreshFolders();groupSelect.value=folder.id;folderStatus.textContent='folder created';}
-  catch(error){folderStatus.textContent=error.message;}
+  catch(error){folderStatus.textContent=String(error.message||"").toLowerCase();}
 });
 
 function uploadField(label, value, kind = 'input') {
@@ -451,13 +451,13 @@ async function makeArtworkThumbnail(file) {
   return new File([blob],'thumbnail.jpg',{type:'image/jpeg'});
 }
 for(const input of [uploadForm.elements.original,manualThumb,cropX,cropY,cropZoom,...uploadForm.querySelectorAll('[name=thumbMode]')]) {
-  input.addEventListener('input',()=>drawThumbnail().catch(error=>{uploadStatus.textContent=error.message;}));
-  input.addEventListener('change',()=>drawThumbnail().catch(error=>{uploadStatus.textContent=error.message;}));
+  input.addEventListener('input',()=>drawThumbnail().catch(error=>{uploadStatus.textContent=String(error.message||"").toLowerCase();}));
+  input.addEventListener('change',()=>drawThumbnail().catch(error=>{uploadStatus.textContent=String(error.message||"").toLowerCase();}));
 }
 
 async function refreshUploads() {
   if (!password) return;const credential=password,id=++uploadGeneration;
-  try{await refreshFolders();}catch(error){folderStatus.textContent=error.message;}
+  try{await refreshFolders();}catch(error){folderStatus.textContent=String(error.message||"").toLowerCase();}
   if(id!==uploadGeneration||credential!==password)return;
   uploadListStatus.textContent = 'loading...';
   uploadList.replaceChildren();
@@ -485,19 +485,19 @@ async function refreshUploads() {
       save.addEventListener('click',async()=>{
         save.disabled=true;uploadListStatus.textContent='saving...';
         try{await galleryAdminRequest('/api/admin/gallery/update',{id:art.id,title:name.control.value,artist:artist.control.value,caption:caption.control.value,group:select.value});uploadListStatus.textContent='saved';}
-        catch(e){uploadListStatus.textContent=e.message;}
+        catch(e){uploadListStatus.textContent=String(e.message||"").toLowerCase();}
         finally{save.disabled=false;}
       });
       remove.addEventListener('click',async()=>{
         if (!confirm(`delete ${art.title} and its notes?`)) return;
         remove.disabled=true;uploadListStatus.textContent='deleting...';
         try{await galleryAdminRequest('/api/admin/gallery/delete',{id:art.id});await refreshUploads();}
-        catch(e){uploadListStatus.textContent=e.message;remove.disabled=false;}
+        catch(e){uploadListStatus.textContent=String(e.message||"").toLowerCase();remove.disabled=false;}
       });
       actions.append(save,remove);card.append(actions);uploadList.append(card);
     }
     uploadListStatus.textContent=`${entries.length} uploaded`;
-  }catch(e){uploadListStatus.textContent=e.message||'could not load uploads';}
+  }catch(e){uploadListStatus.textContent=String(e.message||"").toLowerCase()||'could not load uploads';}
 }
 
 uploadForm.addEventListener('submit',async event=>{
@@ -517,7 +517,7 @@ uploadForm.addEventListener('submit',async event=>{
     await drawThumbnail();
     uploadStatus.textContent='artwork uploaded';
     await refreshUploads();
-  }catch(e){uploadStatus.textContent=e.message||'could not upload';}
+  }catch(e){uploadStatus.textContent=String(e.message||"").toLowerCase()||'could not upload';}
   finally{button.disabled=false;}
 });
 document.getElementById('uploadRefresh').addEventListener('click',refreshUploads);
@@ -525,11 +525,11 @@ document.getElementById('uploadRefresh').addEventListener('click',refreshUploads
 document.getElementById('artRefresh').addEventListener('click',refreshArt);
 document.getElementById('artFilter').addEventListener('change',refreshArt);
 </script>
-<script src="dashboard-tools.js?v=2"></script>
-<script src="chat-admin.js?v=1"></script>
+<script src="dashboard-tools.js?v=3"></script>
+<script src="chat-admin.js?v=2"></script>
 <script>
 if(password){const credential=password;verify(credential).then(ok=>{if(password!==credential)return;if(ok)showDashboard();else{sessionStorage.removeItem(AUTH_KEY);password='';}}).catch(()=>{if(password===credential){sessionStorage.removeItem(AUTH_KEY);password='';}});}
 </script>
-<script src="theme-images.js?v=5"></script>
+<script src="theme-images.js?v=6"></script>
 </body>
 </html>
