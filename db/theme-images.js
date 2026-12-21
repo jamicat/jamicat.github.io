@@ -2,10 +2,7 @@
   const definitions = {
     Pastel: ['pastel','chibi1.png','chibi2.png'],
     Halloween: ['dark','g2.gif','g2.gif'],
-    Default: ['animal crossing','acl.png','aclolly.png'],
-    Stars: ['pixel cat','g1.gif','pbcat.gif'],
-    Cat: ['starcat','haato1.png','haatowing.png'],
-    Aero: ['sky','acl.png','aclolly.png']
+    Default: ['animal crossing','acl.png','aclolly.png']
   };
   const slots = ['terminal','guestbook'];
   const container = document.getElementById('themeImageSettings');
