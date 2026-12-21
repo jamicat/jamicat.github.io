@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>dashboard</title>
-<link rel="stylesheet" href="dashboard.css?v=1">
+<link rel="stylesheet" href="dashboard.css?v=2">
 </head>
 <body>
 <div class="shell">
-<header class="top"><h1 aria-label="dashboard"><span>d</span><span>a</span><span>s</span><span>h</span><span>b</span><span>o</span><span>a</span><span>r</span><span>d</span></h1><div class="top-actions"><label for="dashboardTheme">theme</label><select id="dashboardTheme" aria-label="dashboard theme"><option value="pastel">pastel</option><option value="animal-crossing">animal crossing</option><option value="dark">dark</option></select><button class="logout" id="logout" type="button" hidden>log out</button></div></header>
-<section class="login" id="login"><h2>log in</h2><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="admin password" required><button type="submit">unlock</button></form><p id="loginStatus" role="status"></p></section>
+<header class="top"><h1 aria-label="dashboard"><span>d</span><span>a</span><span>s</span><span>h</span><span>b</span><span>o</span><span>a</span><span>r</span><span>d</span></h1><div class="top-actions"><div class="top-choice"><label for="dashboardTheme">theme</label><select id="dashboardTheme" aria-label="dashboard theme"><option value="pastel">pastel</option><option value="animal-crossing">animal crossing</option><option value="dark">dark</option></select></div><div class="top-choice"><label for="dashboardFont">font</label><select id="dashboardFont" aria-label="dashboard font"><option value="fredoka">fredoka</option><option value="retro">nintendoh (retro)</option><option value="serif">storybook</option><option value="fink">fink</option><option value="dynapuff">dynapuff</option><option value="nunito">nunito</option><option value="sans">sans</option></select></div><button class="logout" id="logout" type="button" hidden>log out</button></div></header>
+<section class="login" id="login"><h2><span>log </span><span class="heading-second">in</span></h2><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="admin password" required><button type="submit">unlock</button></form><p id="loginStatus" role="status"></p></section>
 <section class="dashboard" id="dashboard" hidden>
 <nav class="tabs" aria-label="admin sections"><button class="tab active" type="button" data-panel="guestbook"><strong>guestbook</strong></button><button class="tab" type="button" data-panel="playlist"><strong>playlist</strong></button><button class="tab" type="button" data-panel="letters"><strong>letters</strong></button><button class="tab" type="button" data-panel="art"><strong>art comments</strong></button><button class="tab" type="button" data-panel="uploads"><strong>art uploads</strong></button><button class="tab" type="button" data-panel="appearance"><strong>site appearance</strong></button></nav>
-<section class="panel" id="panelGuestbook"><div class="panel-top"><h2>guestbook</h2><button type="button" data-reload="guestbook">refresh</button></div><p id="guestbookStatus" role="status" class="status"></p><div class="guestbook-grid"><section><h3>pending <span id="pendingCount"></span></h3><div id="guestPending" class="guest-list"></div></section><section><h3>approved <span id="approvedCount"></span></h3><div id="guestApproved" class="guest-list"></div></section></div></section>
-<section class="panel" id="panelPlaylist" hidden><div class="panel-top"><h2>playlist</h2><button type="button" data-reload="playlist">refresh</button></div><p id="playlistStatus" role="status" class="status"></p>
+<section class="panel" id="panelGuestbook"><div class="panel-top"><h2><span>guest</span><span class="heading-second">book</span></h2><button type="button" data-reload="guestbook">refresh</button></div><p id="guestbookStatus" role="status" class="status"></p><div class="guestbook-grid"><section><h3><span>pend</span><span class="heading-second">ing</span> <span id="pendingCount"></span></h3><div id="guestPending" class="guest-list"></div></section><section><h3><span>appr</span><span class="heading-second">oved</span> <span id="approvedCount"></span></h3><div id="guestApproved" class="guest-list"></div></section></div></section>
+<section class="panel" id="panelPlaylist" hidden><div class="panel-top"><h2><span>play</span><span class="heading-second">list</span></h2><button type="button" data-reload="playlist">refresh</button></div><p id="playlistStatus" role="status" class="status"></p>
 
 
 
@@ -43,7 +43,7 @@
 <div id="list"></div>
 </div>
 <aside class="order-pane" aria-label="quick song order">
-  <h3>quick order</h3>
+  <h3><span>quick </span><span class="heading-second">order</span></h3>
   <div id="quickOrderList" aria-label="drag to reorder songs"></div>
   <button id="quickOrderSave" class="order-save" type="button" onclick="dashboardPlaylist.saveQuickOrder()">save order</button>
   <p id="quickOrderStatus" role="status" aria-live="polite"></p>
@@ -51,7 +51,7 @@
 </div>
 
 </section>
-<section class="panel" id="panelLetters" hidden><div class="panel-top"><h2>letters</h2></div>
+<section class="panel" id="panelLetters" hidden><div class="panel-top"><h2><span>lett</span><span class="heading-second">ers</span></h2></div>
     <section id="mailboxLogin" class="mailbox-login"><div class="mailbox-login-card"><p id="mailboxLoginStatus" role="status">Opening mailbox…</p><button id="mailboxLoginButton" type="button">retry mailbox</button></div></section>
 
     <section id="mailboxInbox" class="mailbox-inbox" hidden>
@@ -100,8 +100,8 @@
         </div>
     </section>
 </section>
-<section class="panel" id="panelArt" hidden><div class="panel-top"><h2>art comments</h2><button id="artRefresh" type="button">refresh</button></div><select id="artFilter" class="art-filter" aria-label="filter artworks"><option value="">all artworks</option><option value="sona-teph">jamie & teph</option><option value="sona-feara">jamie & feara</option><option value="kemono-jamie">jamie kemonomimi!!</option><option value="kemono-jp">pen sketch & colouring pencils</option></select><div id="artList" class="art-list" aria-live="polite"></div><p class="status" id="artStatus" role="status"></p></section>
-<section class="panel" id="panelUploads" hidden><div class="panel-top"><h2>art uploads</h2><button type="button" id="uploadRefresh">refresh</button></div>
+<section class="panel" id="panelArt" hidden><div class="panel-top"><h2><span>art </span><span class="heading-second">comments</span></h2><button id="artRefresh" type="button">refresh</button></div><select id="artFilter" class="art-filter" aria-label="filter artworks"><option value="">all artworks</option><option value="sona-teph">jamie & teph</option><option value="sona-feara">jamie & feara</option><option value="kemono-jamie">jamie kemonomimi!!</option><option value="kemono-jp">pen sketch & colouring pencils</option></select><div id="artList" class="art-list" aria-live="polite"></div><p class="status" id="artStatus" role="status"></p></section>
+<section class="panel" id="panelUploads" hidden><div class="panel-top"><h2><span>art </span><span class="heading-second">uploads</span></h2><button type="button" id="uploadRefresh">refresh</button></div>
 <form id="galleryFolderForm" class="folder-create"><label>new folder<input id="newFolderName" type="text" maxlength="48" placeholder="folder name" required></label><button type="submit">create folder</button><span id="folderStatus" class="upload-status" role="status"></span></form>
 <div id="galleryFolderList" class="folder-list"></div>
 <form id="galleryUploadForm" class="upload-form">
@@ -115,18 +115,18 @@
 <div class="upload-list" id="uploadList"></div><p class="upload-status" id="uploadListStatus" role="status"></p>
 </section>
 <section class="panel" id="panelAppearance" hidden>
-<div class="panel-top"><h2>site appearance</h2></div>
+<div class="panel-top"><h2><span>site </span><span class="heading-second">appearance</span></h2></div>
 <form id="appearanceForm">
 <div class="appearance-grid">
-<div class="appearance-group"><h3>main site themes</h3><label>default theme<select id="terminalDefault"></select></label><span>theme order</span><div id="terminalOrder" class="appearance-order"></div></div>
-<div class="appearance-group"><h3>chat themes</h3><label>default theme<select id="chatDefault"></select></label><span>theme order</span><div id="chatOrder" class="appearance-order"></div></div>
+<div class="appearance-group"><h3><span>main </span><span class="heading-second">site themes</span></h3><label>default theme<select id="terminalDefault"></select></label><span>theme order</span><div id="terminalOrder" class="appearance-order"></div></div>
+<div class="appearance-group"><h3><span>chat </span><span class="heading-second">themes</span></h3><label>default theme<select id="chatDefault"></select></label><span>theme order</span><div id="chatOrder" class="appearance-order"></div></div>
 </div>
 <label>homepage message<input id="homeMessage" type="text" maxlength="200"></label>
 <div class="actions"><button id="appearanceSave" type="submit" disabled>save</button></div>
 <p id="appearanceStatus" role="status"></p>
 </form>
 <div id="themeImageSettings">
-<h2>theme images</h2>
+<h2><span>theme </span><span class="heading-second">images</span></h2>
 <select id="themeImageTheme" aria-label="theme" disabled></select>
 <div id="themeImageCards" class="appearance-grid"></div>
 <p id="themeImageStatus" role="status"></p>
@@ -139,6 +139,10 @@ const themeSelect=document.getElementById('dashboardTheme');
 const themeChoices=['pastel','animal-crossing','dark'];
 function applyDashboardTheme(value){if(!themeChoices.includes(value))value='pastel';document.documentElement.dataset.dashboardTheme=value;themeSelect.value=value;try{localStorage.setItem('jmeow_dashboard_theme',value);}catch{}}
 let savedDashboardTheme='pastel';try{savedDashboardTheme=localStorage.getItem('jmeow_dashboard_theme')||'pastel';}catch{}applyDashboardTheme(savedDashboardTheme);themeSelect.addEventListener('change',()=>applyDashboardTheme(themeSelect.value));
+const fontSelect=document.getElementById('dashboardFont');
+const fontChoices=['fredoka','retro','serif','fink','dynapuff','nunito','sans'];
+function applyDashboardFont(value){if(!fontChoices.includes(value))value='fredoka';document.documentElement.dataset.dashboardFont=value;fontSelect.value=value;try{localStorage.setItem('jmeow_dashboard_font',value);}catch{}}
+let savedDashboardFont='fredoka';try{savedDashboardFont=localStorage.getItem('jmeow_dashboard_font')||'fredoka';}catch{}applyDashboardFont(savedDashboardFont);fontSelect.addEventListener('change',()=>applyDashboardFont(fontSelect.value));
 const API = 'https://api.jmeow.co.uk';
 const AUTH_KEY = 'jmeow_admin_key';
 const login = document.getElementById('login');
