@@ -4,7 +4,7 @@
   let generation = 0, busy = false, snapshot = null, party = null, tree = null, motdEdited = false;
   const clientId = 'dashboard-' + (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,'0')).join(''));
   const current = () => party?.state || {};
-  const fmt = value => { if(!value) return ''; const date = new Date(value);return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString(); };
+  const fmt = value => { if(!value) return ''; const date = new Date(value);return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString().toLowerCase(); };
   const time = value => {const n=Math.max(0,Math.trunc(Number(value)||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
   const element = (tag, text, cls) => {const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);return e;};
   const btn = (label, fn, danger=false) => { const b=element('button',label,danger?'danger-button':'');b.type='button';b.addEventListener('click',fn);b.dataset.action='1';return b; };
@@ -16,9 +16,9 @@
     });
     const data=await r.json().catch(()=>null);
     if(!r.ok||!data||data.success===false) {
-      if(r.status===404 && path==='/api/admin/chat/dashboard')throw Error('The new Worker is not deployed yet. Deploy the updated Worker and refresh.');
-      if(r.status===423)throw Error('Chat is locked. Unlock it using the existing chat lock control first.');
-      throw Error(data?.error || 'Request failed ('+r.status+')');
+      if(r.status===404 && path==='/api/admin/chat/dashboard')throw Error('the new worker is not deployed yet. deploy the updated worker and refresh.');
+      if(r.status===423)throw Error('chat is locked. unlock it using the existing chat lock control first.');
+      throw Error(data?.error || 'request failed ('+r.status+')');
     }
     return data;
   }
@@ -33,10 +33,10 @@
   }
   function ban(clientId, name) {
     if(!clientId)return;
-    const reason=prompt('Ban '+String(name||'this member')+'? Enter a reason (optional).','');
+    const reason=prompt('ban '+String(name||'this member')+'? enter a reason (optional).','');
     if(reason===null)return;
-    if(!confirm('Permanently ban '+String(name||'this member')+' from chat?'))return;
-    mutate('/api/admin/chat/ban',{clientId,name,reason:reason.slice(0,250)},'Member banned.');
+    if(!confirm('permanently ban '+String(name||'this member')+' from chat?'))return;
+    mutate('/api/admin/chat/ban',{clientId,name,reason:reason.slice(0,250)},'member banned.');
   }
   function updateAvailability() {
     const unavailable=busy||!snapshot||snapshot.locked;
@@ -60,37 +60,37 @@
     const members=snapshot.members||[],bans=snapshot.bans||[],recent=snapshot.recent||[];
     const memberList=$('chatAdminMembers'),banList=$('chatAdminBans'),messages=$('chatAdminMessages');
     $('chatMemberCount').textContent='('+members.length+')';$('chatBanCount').textContent='('+bans.length+')';
-    $('chatAdminLock').textContent=snapshot.locked?'Chat is locked. Moderation changes require unlocking it with the existing chat lock control.':'Chat is unlocked.';
+    $('chatAdminLock').textContent=snapshot.locked?'chat is locked. moderation changes require unlocking it with the existing chat lock control.':'chat is unlocked.';
     if(!motdEdited)$('chatMotdInput').value=snapshot.motd||'';
     memberList.replaceChildren();banList.replaceChildren();messages.replaceChildren();
-    if(!members.length)empty(memberList,'Nobody online.');
-    for(const m of members)row(memberList,m.name||'Anonymous',m.afk?'Away':'Online','',[btn('ban',()=>ban(m.clientId,m.name),true)]);
-    if(!bans.length)empty(banList,'No banned members.');
+    if(!members.length)empty(memberList,'nobody online.');
+    for(const m of members)row(memberList,m.name||'anonymous',m.afk?'away':'online','',[btn('ban',()=>ban(m.clientId,m.name),true)]);
+    if(!bans.length)empty(banList,'no banned members.');
     for(const b of bans) {
       const expired=b.expires_at && Date.parse(b.expires_at)<=Date.now();
-      row(banList,b.name||'Anonymous',b.reason||'No reason provided',
-        [fmt(b.created_at),b.expires_at?(expired?'Expired '+fmt(b.expires_at):'Until '+fmt(b.expires_at)):'Permanent'].filter(Boolean).join(' · '),
-        [btn('unban',()=>{if(confirm('Unban '+String(b.name||'this member')+'?'))mutate('/api/admin/chat/unban',{clientId:b.client_id},'Ban removed.');})]);
+      row(banList,b.name||'anonymous',b.reason||'no reason provided',
+        [fmt(b.created_at),b.expires_at?(expired?'expired '+fmt(b.expires_at):'until '+fmt(b.expires_at)):'permanent'].filter(Boolean).join(' · '),
+        [btn('unban',()=>{if(confirm('unban '+String(b.name||'this member')+'?'))mutate('/api/admin/chat/unban',{clientId:b.client_id},'ban removed.');})]);
     }
-    if(!recent.length)empty(messages,'No messages.');
-    for(const m of recent)row(messages,m.name||'Anonymous',String(m.message||('['+(m.message_type||'message')+']')).slice(0,1000),fmt(m.created_at),[
-      btn('delete',()=>{if(confirm('Permanently delete this message?'))mutate('/api/admin/chat/delete',{id:m.id},'Message deleted.');},true),
+    if(!recent.length)empty(messages,'no messages.');
+    for(const m of recent)row(messages,m.name||'anonymous',String(m.message||('['+(m.message_type||'message')+']')).slice(0,1000),fmt(m.created_at),[
+      btn('delete',()=>{if(confirm('permanently delete this message?'))mutate('/api/admin/chat/delete',{id:m.id},'message deleted.');},true),
       ...(m.client_id?[btn('ban sender',()=>ban(m.client_id,m.name),true)]:[])
     ]);
     const st=current(), queue=party?.queue||[];
-    $('chatPartyState').textContent=party?(st.enabled?(st.paused?'Enabled · paused':'Enabled'):'Disabled'):'Watch party unavailable.';
+    $('chatPartyState').textContent=party?(st.enabled?(st.paused?'enabled · paused':'enabled'):'disabled'):'watch party unavailable.';
     $('chatPartyToggle').textContent=st.enabled?'end party':'enable party';
     const playing=queue[st.currentIndex];
-    $('chatPartyCurrent').textContent=st.currentVideoId?'Now playing: '+(playing?.videoId===st.currentVideoId?playing.title||st.currentVideoId:st.currentVideoId):'Nothing playing.';
+    $('chatPartyCurrent').textContent=st.currentVideoId?'now playing: '+(playing?.videoId===st.currentVideoId?playing.title||st.currentVideoId:st.currentVideoId):'nothing playing.';
     $('chatPartyPlay').textContent=st.paused?'resume':'pause';
     $('chatPartyCount').textContent='('+queue.length+')';
     const list=$('chatAdminQueue');list.replaceChildren();
-    if(!queue.length)empty(list,'The queue is empty.');
-    for(const [i,item] of queue.entries())row(list,(i+1)+'. '+(item.title||item.videoId),[item.requestedByName?'Requested by '+item.requestedByName:'',item.duration?time(item.duration):''].filter(Boolean).join(' · '),'',[
-      btn('play',()=>mutate('/api/watchparty/play',{clientId,queueId:item.id},'Playing selected video.')),
-      btn('remove',()=>{if(confirm('Remove this video from the shared queue?'))mutate('/api/watchparty/remove',{clientId,queueId:item.id},'Video removed.');},true)
+    if(!queue.length)empty(list,'the queue is empty.');
+    for(const [i,item] of queue.entries())row(list,(i+1)+'. '+(item.title||item.videoId),[item.requestedByName?'requested by '+item.requestedByName:'',item.duration?time(item.duration):''].filter(Boolean).join(' · '),'',[
+      btn('play',()=>mutate('/api/watchparty/play',{clientId,queueId:item.id},'playing selected video.')),
+      btn('remove',()=>{if(confirm('remove this video from the shared queue?'))mutate('/api/watchparty/remove',{clientId,queueId:item.id},'video removed.');},true)
     ],Boolean(st.currentVideoId&&i===st.currentIndex));
-    $('chatTreeState').textContent=tree?(tree.active?'A chat tree is currently active.':'No active chat tree.'):'Chat tree unavailable.';
+    $('chatTreeState').textContent=tree?(tree.active?'a chat tree is currently active.':'no active chat tree.'):'chat tree unavailable.';
     $('chatTreeToggle').textContent=tree?.active?'finish tree':'start tree';
     updateAvailability();
   }
@@ -107,35 +107,35 @@
   }
   async function refresh() {
     if(!password||busy)return;
-    const credential=password,id=++generation;busy=true;updateAvailability();status.textContent='Loading chat…';
+    const credential=password,id=++generation;busy=true;updateAvailability();status.textContent='loading chat…';
     try{if(await load(id,credential))status.textContent='';}
-    catch(e){if(id===generation){snapshot=null;party=null;tree=null;status.textContent=e.message;}}
+    catch(e){if(id===generation){snapshot=null;party=null;tree=null;status.textContent=String(e.message||"").toLowerCase();}}
     finally{if(id===generation){busy=false;updateAvailability();}}
   }
   async function mutate(path, data, message, done) {
     if(!password||busy||!snapshot||snapshot.locked)return;
-    const credential=password,id=++generation;busy=true;updateAvailability();status.textContent='Saving…';
+    const credential=password,id=++generation;busy=true;updateAvailability();status.textContent='saving…';
     try{
       await request(path,data,credential);
       if(id!==generation||credential!==password)return;
       if(done)done();
       try{if(await load(id,credential))status.textContent=message;}
-      catch(e){if(id===generation){snapshot=null;status.textContent=message+' Refresh failed: '+e.message;}}
-    }catch(e){if(id===generation)status.textContent=e.message;}
+      catch(e){if(id===generation){snapshot=null;status.textContent=message+' refresh failed: '+String(e.message||"").toLowerCase();}}
+    }catch(e){if(id===generation)status.textContent=String(e.message||"").toLowerCase();}
     finally{if(id===generation){busy=false;updateAvailability();}}
   }
   $('chatAdminRefresh').addEventListener('click',refresh);
   $('chatMotdInput').addEventListener('input',()=>{motdEdited=true;});
-  $('chatMotdForm').addEventListener('submit',e=>{e.preventDefault();mutate('/api/admin/chat/motd',{message:$('chatMotdInput').value},'Message of the day saved.',()=>{motdEdited=false;});});
-  $('chatPartyToggle').addEventListener('click',()=>{const enabled=current().enabled;if(enabled&&!confirm('End the watch party and permanently clear the queue?'))return;mutate('/api/admin/watchparty/'+(enabled?'disable':'enable'),{},enabled?'Watch party ended.':'Watch party enabled.');});
-  $('chatPartyClear').addEventListener('click',()=>{if(confirm('Clear the shared watch party queue? The party stays enabled.'))mutate('/api/admin/watchparty/clear',{},'Queue cleared.');});
-  $('chatPartyPlay').addEventListener('click',()=>mutate('/api/watchparty/'+(current().paused?'play':'pause'),{clientId},current().paused?'Playback resumed.':'Playback paused.'));
-  $('chatPartyPrev').addEventListener('click',()=>mutate('/api/watchparty/previous',{clientId},'Previous video requested.'));
-  $('chatPartyNext').addEventListener('click',()=>mutate('/api/watchparty/next',{clientId,expectedVideoId:current().currentVideoId,expectedIndex:current().currentIndex},'Next video requested.'));
-  $('chatPartySeek').addEventListener('submit',e=>{e.preventDefault();const currentTime=Number($('chatSeekSeconds').value);if(Number.isFinite(currentTime)&&currentTime>=0)mutate('/api/watchparty/seek',{clientId,currentTime},'Playback position updated.');});
-  $('chatPartyAdd').addEventListener('submit',e=>{e.preventDefault();mutate('/api/watchparty/add',{clientId,name:'dashboard',url:$('chatPartyUrl').value,addPlaylist:$('chatPartyPlaylist').checked},'Added to watch party.',()=>{$('chatPartyUrl').value='';});});
-  $('chatTreeToggle').addEventListener('click',()=>{if(tree?.active&&!confirm('Finish the active chat tree?'))return;mutate('/api/admin/chat/tree/'+(tree?.active?'finish':'start'),{},'Chat tree updated.');});
-  $('chatAdminClear').addEventListener('click',()=>{if(!confirm('Permanently delete all chat messages, uploaded images, reactions and archives?'))return;if(prompt('Type CLEAR CHAT to confirm this permanent deletion.')!=='CLEAR CHAT')return;mutate('/api/admin/chat/clear',{},'Chat cleared.');});
+  $('chatMotdForm').addEventListener('submit',e=>{e.preventDefault();mutate('/api/admin/chat/motd',{message:$('chatMotdInput').value},'message of the day saved.',()=>{motdEdited=false;});});
+  $('chatPartyToggle').addEventListener('click',()=>{const enabled=current().enabled;if(enabled&&!confirm('end the watch party and permanently clear the queue?'))return;mutate('/api/admin/watchparty/'+(enabled?'disable':'enable'),{},enabled?'watch party ended.':'watch party enabled.');});
+  $('chatPartyClear').addEventListener('click',()=>{if(confirm('clear the shared watch party queue? the party stays enabled.'))mutate('/api/admin/watchparty/clear',{},'queue cleared.');});
+  $('chatPartyPlay').addEventListener('click',()=>mutate('/api/watchparty/'+(current().paused?'play':'pause'),{clientId},current().paused?'playback resumed.':'playback paused.'));
+  $('chatPartyPrev').addEventListener('click',()=>mutate('/api/watchparty/previous',{clientId},'previous video requested.'));
+  $('chatPartyNext').addEventListener('click',()=>mutate('/api/watchparty/next',{clientId,expectedVideoId:current().currentVideoId,expectedIndex:current().currentIndex},'next video requested.'));
+  $('chatPartySeek').addEventListener('submit',e=>{e.preventDefault();const currentTime=Number($('chatSeekSeconds').value);if(Number.isFinite(currentTime)&&currentTime>=0)mutate('/api/watchparty/seek',{clientId,currentTime},'playback position updated.');});
+  $('chatPartyAdd').addEventListener('submit',e=>{e.preventDefault();mutate('/api/watchparty/add',{clientId,name:'dashboard',url:$('chatPartyUrl').value,addPlaylist:$('chatPartyPlaylist').checked},'added to watch party.',()=>{$('chatPartyUrl').value='';});});
+  $('chatTreeToggle').addEventListener('click',()=>{if(tree?.active&&!confirm('finish the active chat tree?'))return;mutate('/api/admin/chat/tree/'+(tree?.active?'finish':'start'),{},'chat tree updated.');});
+  $('chatAdminClear').addEventListener('click',()=>{if(!confirm('permanently delete all chat messages, uploaded images, reactions and archives?'))return;if((prompt('type clear chat to confirm this permanent deletion.')||'').trim().toLowerCase()!=='clear chat')return;mutate('/api/admin/chat/clear',{},'chat cleared.');});
   window.dashboardChat={refresh,reset(){generation++;busy=false;snapshot=party=tree=null;motdEdited=false;status.textContent='';for(const id of ['chatAdminMembers','chatAdminBans','chatAdminMessages','chatAdminQueue','chatAdminLock','chatPartyState','chatPartyCurrent','chatTreeState','chatMemberCount','chatBanCount','chatPartyCount'])$(id).replaceChildren(); $('chatMotdForm').reset();$('chatPartyAdd').reset();$('chatPartySeek').reset();updateAvailability();}};
   updateAvailability();
 })();
