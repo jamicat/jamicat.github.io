@@ -11,7 +11,7 @@ async function refresh(){
   if(!Array.isArray(p)||!Array.isArray(a.comments))throw Error('unexpected guestbook response');
   render('guestPending',p,true);render('guestApproved',a.comments,false);
   el('pendingCount').textContent='('+p.length+')';el('approvedCount').textContent='('+a.comments.length+')';status().textContent='';
- }catch(e){if(id===generation)status().textContent=e.message;}
+ }catch(e){if(id===generation)status().textContent=String(e.message||"").toLowerCase();}
 }
 function render(id,comments,pending){
  const container=el(id);container.replaceChildren();
@@ -23,7 +23,7 @@ function render(id,comments,pending){
   const request=async (path,reply)=>{const key=password,id=generation;if(!key)return;entry.querySelectorAll('button').forEach(b=>b.disabled=true);status().textContent='saving…';try{
     const res=await fetch(API+'/api/'+path+'/'+encodeURIComponent(comment.id)+'?key='+encodeURIComponent(key),reply===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reply}),cache:'no-store'});
     if(!res.ok)throw Error('guestbook action failed');if(id===generation&&key===password)await refresh();
-   }catch(e){if(id===generation)status().textContent=e.message;}finally{entry.querySelectorAll('button').forEach(b=>b.disabled=false);}};
+   }catch(e){if(id===generation)status().textContent=String(e.message||"").toLowerCase();}finally{entry.querySelectorAll('button').forEach(b=>b.disabled=false);}};
   if(pending)button('approve',()=>request('approve'));
   else{
    if(comment.reply){entry.append(make('p','jamie replied: '+comment.reply,'guest-reply'));button('delete reply',()=>{if(confirm('delete this reply?'))request('reply','');},true);}
@@ -420,7 +420,7 @@ function render() {
         type="url"
         value="${escapeAttribute(song.customThumbnailUrl)}"
         oninput="dashboardPlaylist.editSong(${i}, 'customThumbnailUrl', this.value)"
-        placeholder="custom thumbnail image URL"
+        placeholder="custom thumbnail image url"
         ${customThumbnailEnabled ? "" : "disabled"}
       >
 
@@ -569,7 +569,7 @@ async function saveQuickOrder() {
     if (!saveRes.ok) throw new Error(`couldn't save order (${saveRes.status})`);
     status.textContent = "order saved! your other edits weren't published";
   } catch (error) {
-    status.textContent = error.message || "couldn't save the order";
+    status.textContent = String(error.message||"").toLowerCase() || "couldn't save the order";
   } finally {
     button.disabled = false;
   }
@@ -655,7 +655,7 @@ async function importFromInput() {
       if(id!==generation)return;
       appendImportedSongs(Array.isArray(data) ? data : data.videos || []);
     } catch (error) {
-      status.textContent = error.message;
+      status.textContent = String(error.message||"").toLowerCase();
     }
     return;
   }
@@ -673,7 +673,7 @@ async function importFromFile(input) {
     if (!Array.isArray(items)) throw new Error("please choose a playlist json array");
     if(id===generation)appendImportedSongs(items);
   } catch (error) {
-    document.getElementById("playlistImportStatus").textContent = error.message;
+    document.getElementById("playlistImportStatus").textContent = String(error.message||"").toLowerCase();
   }
   input.value = "";
 }
@@ -729,7 +729,7 @@ async function save() {
 
 
 function editSong(i,field,value){if(playlist[i]){playlist[i][field]=value;if(field==="title")renderQuickOrder();}}
-async function refresh(){if(loaded && !confirm("Reload the published playlist and discard any unsaved changes?"))return;const status=document.getElementById("playlistStatus");status.textContent="loading…";try{await load();status.textContent="";}catch(e){status.textContent=e.message;}}
+async function refresh(){if(loaded && !confirm("reload the published playlist and discard any unsaved changes?"))return;const status=document.getElementById("playlistStatus");status.textContent="loading…";try{await load();status.textContent="";}catch(e){status.textContent=String(e.message||"").toLowerCase();}}
 function reset(){generation++;loaded=false;playlist=[];render();for(const id of ["playlistStatus","playlistImportStatus","autoFillAllStatus","quickOrderStatus"])document.getElementById(id).textContent="";document.getElementById("playlistImportInput").value="";}
 window.dashboardPlaylist={moveSong,moveSongToTop,moveSongToPosition,setJamiePick,updateVideoId,autoFill,setCustomThumbnailEnabled,setYouTubeThumbnailEnabled,updateYouTubeThumbnailSource,remove,addSong,save,autoFillAll,exportPlaylist,deleteAllSongs,importFromInput,importFromFile,saveQuickOrder,editSong,refresh,reset,open(){if(!loaded)refresh();}};
 })();
@@ -756,7 +756,7 @@ function safeContent(html){
  for(const node of root.childNodes)copy(node,fragment);return fragment;
 }
 const plain=html=>safeContent(html).textContent.replace(/\s+/g,' ').trim();
-const date=value=>{const d=new Date(value);return isNaN(d.getTime())?'':new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(d);};
+const date=value=>{const d=new Date(value);return isNaN(d.getTime())?'':new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(d).toLowerCase();};
 function render(){
  el('mailboxUnread').textContent=letters.filter(l=>!l.read_at).length+' unread';
  const list=el('mailboxList');list.replaceChildren();
@@ -779,17 +779,17 @@ async function load(id=generation){
  const data=await r.json();if(id!==generation)return false;
  const previous=letters[index]?.id;letters=Array.isArray(data.letters)?data.letters:[];index=letters.length?Math.max(0,letters.findIndex(l=>l.id===previous)):-1;render();return true;
 }
-function reset(){generation++;key='';letters=[];index=-1;attempted=false;el('mailboxInbox').hidden=true;el('mailboxLogin').hidden=false;el('mailboxLoginButton').disabled=false;setStatus('Opening mailbox…');el('mailboxActionStatus').textContent='';render();}
+function reset(){generation++;key='';letters=[];index=-1;attempted=false;el('mailboxInbox').hidden=true;el('mailboxLogin').hidden=false;el('mailboxLoginButton').disabled=false;setStatus('opening mailbox…');el('mailboxActionStatus').textContent='';render();}
 async function unlock(credential,automatic=false){
  if(!password||!credential)return;const id=++generation;attempted=true;el('mailboxLoginButton').disabled=true;setStatus('opening…');
  try{const r=await auth('/api/admin/letters/login',{method:'POST'},credential);if(id!==generation)return;
-  if(!r.ok)throw Error('The mailbox could not authenticate with the dashboard credential. If the updated Worker is not deployed yet, deploy it and retry.');
+  if(!r.ok)throw Error('the mailbox could not authenticate with the dashboard credential. if the updated worker is not deployed yet, deploy it and retry.');
   key=credential;if(!await load(id))return;setStatus('');el('mailboxLogin').hidden=true;el('mailboxInbox').hidden=false;
- }catch(e){if(id===generation){key='';setStatus(e.message||'could not open mailbox');}}finally{if(id===generation)el('mailboxLoginButton').disabled=false;}
+ }catch(e){if(id===generation){key='';setStatus(String(e.message||"").toLowerCase()||'could not open mailbox');}}finally{if(id===generation)el('mailboxLoginButton').disabled=false;}
 }
 el('mailboxLoginButton').addEventListener('click',()=>unlock(password,true));
-el('mailboxRefresh').addEventListener('click',async()=>{const status=el('mailboxActionStatus'),id=generation;status.textContent='loading…';try{await load(id);if(id===generation)status.textContent='';}catch(e){if(id===generation)status.textContent=e.message;}});
+el('mailboxRefresh').addEventListener('click',async()=>{const status=el('mailboxActionStatus'),id=generation;status.textContent='loading…';try{await load(id);if(id===generation)status.textContent='';}catch(e){if(id===generation)status.textContent=String(e.message||"").toLowerCase();}});
 el('mailboxPrevious').addEventListener('click',()=>select(index+1));el('mailboxNext').addEventListener('click',()=>select(index-1));
-el('mailboxDelete').addEventListener('click',async()=>{const letter=letters[index],id=generation,status=el('mailboxActionStatus');if(!letter||!confirm('delete this letter?'))return;el('mailboxDelete').disabled=true;try{const r=await auth('/api/admin/letters/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:letter.id})});if(!r.ok)throw Error('could not delete letter');if(id===generation){await load(id);status.textContent='letter deleted';}}catch(e){if(id===generation)status.textContent=e.message;}finally{el('mailboxDelete').disabled=false;}});
+el('mailboxDelete').addEventListener('click',async()=>{const letter=letters[index],id=generation,status=el('mailboxActionStatus');if(!letter||!confirm('delete this letter?'))return;el('mailboxDelete').disabled=true;try{const r=await auth('/api/admin/letters/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:letter.id})});if(!r.ok)throw Error('could not delete letter');if(id===generation){await load(id);status.textContent='letter deleted';}}catch(e){if(id===generation)status.textContent=String(e.message||"").toLowerCase();}finally{el('mailboxDelete').disabled=false;}});
 window.dashboardMailbox={reset,open(){if(!attempted && password)unlock(password,true);}};
 })();
