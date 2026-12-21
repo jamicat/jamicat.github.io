@@ -782,8 +782,8 @@ async function load(id=generation){
 function reset(){generation++;key='';letters=[];index=-1;attempted=false;el('mailboxInbox').hidden=true;el('mailboxLogin').hidden=false;el('mailboxLoginButton').disabled=false;setStatus('Opening mailbox…');el('mailboxActionStatus').textContent='';render();}
 async function unlock(credential,automatic=false){
  if(!password||!credential)return;const id=++generation;attempted=true;el('mailboxLoginButton').disabled=true;setStatus('opening…');
- try{const r=await auth('/api/admin/login',{method:'POST'},credential);if(id!==generation)return;
-  if(!r.ok)throw Error('The mailbox API did not accept the dashboard credential. Its server-side admin key must match the dashboard password.');
+ try{const r=await auth('/api/admin/letters/login',{method:'POST'},credential);if(id!==generation)return;
+  if(!r.ok)throw Error('The mailbox could not authenticate with the dashboard credential. If the updated Worker is not deployed yet, deploy it and retry.');
   key=credential;if(!await load(id))return;setStatus('');el('mailboxLogin').hidden=true;el('mailboxInbox').hidden=false;
  }catch(e){if(id===generation){key='';setStatus(e.message||'could not open mailbox');}}finally{if(id===generation)el('mailboxLoginButton').disabled=false;}
 }
