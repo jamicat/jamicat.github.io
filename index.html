@@ -46,15 +46,16 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 <link rel="stylesheet" href="watch-party-theme.css?v=3">
 <style id="mapleCompanionStyles">
 #mapleCompanion[hidden],#mapleRankCredit[hidden]{display:none!important}
-#mapleCompanion{--maple-name:var(--desktop-accent,#e1e2e9);position:absolute;z-index:1;left:84%;bottom:calc(100% - 8px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;margin:0;pointer-events:none;color:var(--maple-name);font:600 13px/1.2 var(--site-body-family,"Site Fredoka",sans-serif)}
+#mapleCompanion{--maple-name:var(--desktop-accent,#e1e2e9);position:absolute;z-index:1;left:84%;bottom:calc(100% - 9px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;margin:0;pointer-events:none;color:var(--maple-name);font:600 14.3px/1.2 var(--site-body-family,"Site Fredoka",sans-serif)}
 html.theme-pastel #mapleCompanion{--maple-name:#f8e3a5}
 #mapleCompanion #mapleCompanionName{color:var(--maple-name)!important;font:inherit!important;text-shadow:0 1px 2px #293341,1px 1px #293341!important;margin-bottom:-10px;position:relative;z-index:1;white-space:nowrap}
-#mapleCompanion #mapleCompanionImage{display:block;width:96px;height:96px;object-fit:contain;image-rendering:pixelated;max-width:none;border:0;border-radius:0;background:transparent;filter:none}
+#mapleCompanion #mapleCompanionImage{display:block;width:106px;height:106px;object-fit:contain;image-rendering:pixelated;max-width:none;border:0;border-radius:0;background:transparent;filter:none}
 #terminal.maple-companion-below #mapleCompanion{bottom:auto;top:calc(100% - 3px)}
 #terminal.terminal-minimized #mapleCompanion,#terminal:not(:has(#buttonRow)) #mapleCompanion,html.site-tilly-open #mapleCompanion,html:has(.tilly-video-gallery.lg-visible) #mapleCompanion,html:not(.mobile-site).site-watch-party-active #mapleCompanion,html.mobile-site:not([data-mobile-view="home"]) #mapleCompanion{display:none!important}
 #mapleRankCredit{position:fixed;z-index:9;left:calc(50% + 105px);bottom:max(17px,env(safe-area-inset-bottom));color:#f0f5fb;font:400 10px/1.2 var(--site-body-family,"Site Fredoka",sans-serif);text-shadow:0 1px 2px #293341;text-decoration:underline;text-underline-offset:2px}
 html:not(.mobile-site):has(#terminal.terminal-minimized) #mapleRankCredit,html:not(.mobile-site):not(:has(#terminal #buttonRow)) #mapleRankCredit,html:not(.mobile-site).site-watch-party-active #mapleRankCredit,html.site-tilly-open #mapleRankCredit,html:has(.tilly-video-gallery.lg-visible) #mapleRankCredit,html.mobile-site:not([data-mobile-view="home"]) #mapleRankCredit{display:none!important}
 html.mobile-site #mapleCompanion{position:relative;inset:auto;transform:none;grid-column:1/-1;order:3;justify-self:center;width:max-content;margin:-4px 0}
+html.mobile-site #mapleCompanion{font-size:13px}
 html.mobile-site #mapleCompanion #mapleCompanionImage{width:80px;height:80px}
 html.mobile-site.mobile-landscape #mapleCompanion #mapleCompanionImage{width:64px;height:64px}
 html.mobile-site #mapleRankCredit{position:static;grid-column:1/-1;order:5;justify-self:end;margin-top:-8px}
@@ -732,7 +733,7 @@ html.mobile-site #mapleRankCredit{position:static;grid-column:1/-1;order:5;justi
     } else {
       if (companion.parentElement !== terminal) terminal.appendChild(companion);
       const bounds = terminal.getBoundingClientRect();
-      terminal.classList.toggle("maple-companion-below", bounds.top < 100 && window.innerHeight - bounds.bottom > 110);
+      terminal.classList.toggle("maple-companion-below", bounds.top < 111 && window.innerHeight - bounds.bottom > 122);
     }
   }
 
