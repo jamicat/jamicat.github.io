@@ -48,9 +48,10 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 #mapleCompanion[hidden],html.theme-halloween #mapleCompanion{display:none!important}
 #mapleCompanion{--maple-name:var(--desktop-accent,#e1e2e9);position:absolute;z-index:1;left:84%;bottom:calc(100% - 9px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;margin:0;pointer-events:none;color:var(--maple-name);font:600 14.3px/1.2 var(--site-body-family,"Site Fredoka",sans-serif)}
 html.theme-pastel #mapleCompanion{--maple-name:#f8cada}
-html.theme-pastel #mapleCompanion #mapleCompanionName{text-shadow:1px 2px 0 #6c84a4 !important}
+html.theme-pastel body #mapleCompanion#mapleCompanion #mapleCompanionName{text-shadow:1px 2px 0 #53698e !important}
 #mapleCompanion #mapleCompanionName{color:var(--maple-name)!important;font:inherit!important;text-shadow:0 1px 2px #293341,1px 1px #293341!important;margin-bottom:-10px;position:relative;z-index:1;white-space:nowrap;pointer-events:auto;text-decoration:none}
-#mapleCompanion #mapleCompanionName:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:2px}
+#mapleCompanion#mapleCompanion #mapleCompanionName:is(:hover,:focus-visible){text-decoration:none!important}
+#mapleCompanion #mapleCompanionName:focus-visible{outline:1px solid currentColor;outline-offset:2px;border-radius:2px}
 #mapleCompanion #mapleCompanionRanking{display:block;pointer-events:auto;cursor:pointer;text-decoration:none}
 #mapleCompanion #mapleCompanionRanking:focus-visible{outline:2px solid var(--maple-name);outline-offset:2px;border-radius:4px}
 #mapleCompanion #mapleCompanionImage{display:block;width:106px;height:106px;object-fit:contain;image-rendering:pixelated;max-width:none;border:0;border-radius:0;background:transparent;filter:none}
