@@ -45,21 +45,19 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 <link rel="stylesheet" href="mobile.css?v=15">
 <link rel="stylesheet" href="watch-party-theme.css?v=3">
 <style id="mapleCompanionStyles">
-#mapleCompanion[hidden],#mapleRankCredit[hidden]{display:none!important}
+#mapleCompanion[hidden]{display:none!important}
 #mapleCompanion{--maple-name:var(--desktop-accent,#e1e2e9);position:absolute;z-index:1;left:84%;bottom:calc(100% - 9px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:max-content;margin:0;pointer-events:none;color:var(--maple-name);font:600 14.3px/1.2 var(--site-body-family,"Site Fredoka",sans-serif)}
 html.theme-pastel #mapleCompanion{--maple-name:#f8cada}
 html.theme-pastel #mapleCompanion #mapleCompanionName{text-shadow:1px 2px 0 #6c84a4 !important}
-#mapleCompanion #mapleCompanionName{color:var(--maple-name)!important;font:inherit!important;text-shadow:0 1px 2px #293341,1px 1px #293341!important;margin-bottom:-10px;position:relative;z-index:1;white-space:nowrap}
+#mapleCompanion #mapleCompanionName{color:var(--maple-name)!important;font:inherit!important;text-shadow:0 1px 2px #293341,1px 1px #293341!important;margin-bottom:-10px;position:relative;z-index:1;white-space:nowrap;pointer-events:auto;text-decoration:none}
+#mapleCompanion #mapleCompanionName:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:2px}
 #mapleCompanion #mapleCompanionImage{display:block;width:106px;height:106px;object-fit:contain;image-rendering:pixelated;max-width:none;border:0;border-radius:0;background:transparent;filter:none}
 #terminal.maple-companion-below #mapleCompanion{bottom:auto;top:calc(100% - 3px)}
 #terminal.terminal-minimized #mapleCompanion,#terminal:not(:has(#buttonRow)) #mapleCompanion,html.site-tilly-open #mapleCompanion,html:has(.tilly-video-gallery.lg-visible) #mapleCompanion,html:not(.mobile-site).site-watch-party-active #mapleCompanion,html.mobile-site:not([data-mobile-view="home"]) #mapleCompanion{display:none!important}
-#mapleRankCredit{position:fixed;z-index:9;left:calc(50% + 105px);bottom:max(17px,env(safe-area-inset-bottom));color:#f0f5fb;font:400 10px/1.2 var(--site-body-family,"Site Fredoka",sans-serif);text-shadow:0 1px 2px #293341;text-decoration:underline;text-underline-offset:2px}
-html:not(.mobile-site):has(#terminal.terminal-minimized) #mapleRankCredit,html:not(.mobile-site):not(:has(#terminal #buttonRow)) #mapleRankCredit,html:not(.mobile-site).site-watch-party-active #mapleRankCredit,html.site-tilly-open #mapleRankCredit,html:has(.tilly-video-gallery.lg-visible) #mapleRankCredit,html.mobile-site:not([data-mobile-view="home"]) #mapleRankCredit{display:none!important}
 html.mobile-site #mapleCompanion{position:relative;inset:auto;transform:none;grid-column:1/-1;order:3;justify-self:center;width:max-content;margin:-4px 0}
 html.mobile-site #mapleCompanion{font-size:13px}
 html.mobile-site #mapleCompanion #mapleCompanionImage{width:80px;height:80px}
 html.mobile-site.mobile-landscape #mapleCompanion #mapleCompanionImage{width:64px;height:64px}
-html.mobile-site #mapleRankCredit{position:static;grid-column:1/-1;order:5;justify-self:end;margin-top:-8px}
 </style>
 <script type="application/ld+json">
 {
@@ -327,7 +325,7 @@ html.mobile-site #mapleRankCredit{position:static;grid-column:1/-1;order:5;justi
 
 <div id="terminal" class="terminal absolute p-6 max-w-full w-[90vw] sm:w-[480px] rounded-3xl shadow-lg backdrop-blur-xl" style="z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%);">
   <aside id="mapleCompanion" class="terminal-expanded-only" aria-label="MapleStory Classic World character" hidden>
-    <span id="mapleCompanionName">strawbabi</span>
+    <a id="mapleCompanionName" href="https://classicrank.com/" target="_blank" rel="noopener noreferrer" title="Character image via ClassicRank" aria-label="strawbabi — character image via ClassicRank">strawbabi</a>
     <img id="mapleCompanionImage" width="96" height="96" alt="strawbabi's MapleStory character" decoding="async">
   </aside>
 <div class="drag-area text-pink-600 text-xs mb-2 select-none flex justify-between items-center">
@@ -708,16 +706,14 @@ html.mobile-site #mapleRankCredit{position:static;grid-column:1/-1;order:5;justi
   <button type="button" data-mobile-view="chat" aria-label="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="8" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="16" cy="12" r="1.15"/></g></svg><span>chat</span></button>
 </nav>
 <script src="mobile.js?v=8" defer></script>
-<a id="mapleRankCredit" href="https://classicrank.com" target="_blank" rel="noopener noreferrer" hidden>ClassicRank</a>
 <script id="mapleCompanionScript">
 (() => {
   const terminal = document.getElementById("terminal");
   const companion = document.getElementById("mapleCompanion");
   const image = document.getElementById("mapleCompanionImage");
   const name = document.getElementById("mapleCompanionName");
-  const credit = document.getElementById("mapleRankCredit");
   const root = document.documentElement;
-  if (!terminal || !companion || !image || !name || !credit) return;
+  if (!terminal || !companion || !image || !name) return;
   const character = "strawbabi";
   const world = "windia";
   const endpoint = "https://classicrank.com/api/v1/characters/" + encodeURIComponent(character) + "?world=" + world + "&fields=name,photo";
@@ -750,11 +746,11 @@ html.mobile-site #mapleRankCredit{position:static;grid-column:1/-1;order:5;justi
       if (loadingPhoto !== url) return;
       image.src = url;
       name.textContent = displayName || character;
+      name.setAttribute("aria-label", (displayName || character) + " — character image via ClassicRank");
       image.alt = (displayName || character) + "'s MapleStory character";
       currentPhoto = url;
       loadingPhoto = "";
       companion.hidden = false;
-      credit.hidden = false;
       place();
     };
     nextImage.onerror = () => { if (loadingPhoto === url) loadingPhoto = ""; };
