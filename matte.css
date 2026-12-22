@@ -1467,3 +1467,84 @@ html[data-chat-theme="stars"] body #chatWatchPartyPanel#chatWatchPartyPanel:is(:
 html[data-chat-theme="paws"] body #chatWatchPartyPanel#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-volume input {
   accent-color:#d76e82 !important;
 }
+
+
+/* Dark-only matte panel treatment. Separate from the wallpaper so it can
+   be reverted independently. Original chat and black/default watch-party
+   colours follow Dark; standalone chat themes and explicit colours do not. */
+html.theme-halloween body:not(.lounge-only) {
+  --desktop-paper: #242426;
+  --desktop-header: #2c2c2f;
+  --desktop-inset: #1e1e20;
+  --desktop-hover: #37373a;
+  --desktop-line: #5b5b60;
+  --desktop-divider: #414145;
+}
+html.theme-halloween body:not(.lounge-only) :is(#terminal#terminal,#guestBookWindow#guestBookWindow,#guestbookComments#guestbookComments,#localPlaylistWindow#localPlaylistWindow,.letter-maker-window,#tooltip#tooltip,#discordStatus#discordStatus,.homepage-media-controls,#siteClock#siteClock,#siteBackgroundSelector#siteBackgroundSelector) {
+  border-width: 1px !important;
+  border-color: var(--desktop-line) !important;
+  background: var(--desktop-paper) !important;
+  box-shadow: 1px 2px 0 rgba(0,0,0,.30) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.theme-halloween body:not(.lounge-only) #discordStatus:hover {
+  background: var(--desktop-header) !important;
+  border-color: var(--desktop-line) !important;
+}
+html.theme-halloween body:not(.lounge-only) #localPlaylistWindow :is(.local-playlist-header,.local-playlist-track.is-current) {
+  background: var(--desktop-header) !important;
+  box-shadow: none !important;
+}
+html.theme-halloween body:not(.lounge-only) #localPlaylistWindow :is(.local-playlist-tracks,.local-playlist-count,.local-playlist-time-tip) {
+  background: var(--desktop-inset) !important;
+  box-shadow: none !important;
+}
+html.theme-halloween body:not(.lounge-only) #localPlaylistWindow .local-playlist-track:hover {
+  background: var(--desktop-hover) !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow[data-chat-theme="original"] {
+  background: var(--desktop-paper) !important;
+  color: var(--desktop-ink) !important;
+  border: 1px solid var(--desktop-line) !important;
+  box-shadow: 1px 2px 0 rgba(0,0,0,.30) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow[data-chat-theme="original"] :is(#chatTitleBar,#chatControls) {
+  background: var(--desktop-header) !important;
+  border-color: var(--desktop-divider) !important;
+  box-shadow: none !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow[data-chat-theme="original"] :is(#chatMotd,#chatMembersPanel,#chatTyping) {
+  background: var(--desktop-inset) !important;
+  border-color: var(--desktop-divider) !important;
+  box-shadow: none !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow[data-chat-theme="original"] :is(#chatMain,#chatMessages) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input,.jami-cute-message-shell,.jami-cute-avatar-button,.jami-cute-square-button,.jami-original-image-button,.jami-original-emoji-button,.jami-original-send-button,#chatWatchPartyButton,.jami-chat-inline-editor,.jami-chat-reply-reference) {
+  background: var(--desktop-inset) !important;
+  border-color: var(--desktop-divider) !important;
+  box-shadow: none !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow[data-chat-theme="original"] :is(.jami-original-send-button,.jami-cute-avatar-button,.jami-original-image-button,.jami-original-emoji-button,#chatWatchPartyButton):is(:hover,:focus-visible) {
+  background: var(--desktop-hover) !important;
+  border-color: var(--desktop-line) !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) :is(#chatAvatarPicker,#chatThemeMenu,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-remix-editor,.jami-remix-emoji-picker) {
+  background: var(--desktop-paper) !important;
+  border-color: var(--desktop-line) !important;
+  box-shadow: 1px 2px 0 rgba(0,0,0,.30) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.theme-halloween[data-chat-theme="original"] body:not(.lounge-only) :is(#chatWatchPartyPanel#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+  background: var(--desktop-paper) !important;
+  border: 1px solid var(--desktop-line) !important;
+  box-shadow: 1px 2px 0 rgba(0,0,0,.30) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
