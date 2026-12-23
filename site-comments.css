@@ -6,7 +6,7 @@ html.mobile-site .site-comment-tools button{min-height:44px}html.mobile-site .si
 .site-reply-picker{display:grid;gap:7px;min-width:0}.site-reply-picker>button{justify-self:start}
 
 /* A single avatar button beside the comment identity; picker floats over windows. */
-.site-comment-name-row{display:flex;gap:8px;align-items:stretch;min-width:0;width:100%;grid-column:1/-1}
+.site-comment-name-row{display:flex;gap:4px;align-items:stretch;min-width:0;width:100%;grid-column:1/-1}
 .site-comment-name-row>input{flex:1 1 auto;min-width:0;width:0!important;margin:0!important}
 .site-comment-name-row>.site-avatar-select{flex:0 0 38px;width:38px;min-width:38px;display:flex!important;align-items:center;justify-content:center;gap:0;padding:4px!important;margin:0!important;background:var(--desktop-inset);border:1px solid var(--desktop-divider);border-radius:3px;color:var(--desktop-ink);line-height:1;box-sizing:border-box;cursor:pointer}
 .site-avatar-select .comment-avatar{width:26px;height:26px;object-fit:contain}

@@ -6,7 +6,7 @@ const standard=['😊','🐱','🐾','❤️','✨','🌸','🥺','😂','😭',
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 const get=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-let avatarValue=get('site_comment_avatar')||'cat:'+(get('chat_avatar')||'original.gif');
+let avatarValue=get('site_comment_avatar')||'🐱';
 if(!cats.includes(avatarValue)&&!custom.has(avatarValue)&&!(/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(avatarValue)))avatarValue='🐱';
 function glyph(value,cls='comment-avatar'){
  const e=custom.get(value),src=e?.src||(cats.includes(value)?'/avatars/'+value.slice(4):null);
