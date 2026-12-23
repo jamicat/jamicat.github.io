@@ -221,6 +221,7 @@ html.mobile-site body #homepageSocialLinks a { display: grid; place-items: cente
 html.mobile-site body #homepageSocialLinks img { width: 28px; height: 28px; }
 html.mobile-site body #discordStatus { grid-column: 1 / -1; order: 3; width: 100% !important; max-width: 100% !important; min-width: 0; }
 html.mobile-site body #tillyVideoTrigger {
+  grid-column: 1 / -1;
   order: 4;
   justify-self: start;
   min-height: 48px;
@@ -261,22 +262,26 @@ html.mobile-site body #tillyVideoTrigger .tilly-video-tooltip {
   white-space: normal;
   text-align: center;
 }
-html.mobile-site body #letterMakerTrigger {
+html.mobile-site body #homepageSocialLinks #letterMakerTrigger {
   order: 4;
-  justify-self: end;
   align-self: center;
-  width: 48px !important;
-  min-height: 48px;
-  height: 48px !important;
-  display: grid;
-  place-items: center;
+  flex: 0 0 44px;
+  width: 44px !important;
+  min-height: 44px;
+  height: 44px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   padding: 0 !important;
-  filter: none !important;
+  filter: drop-shadow(1px 1px 0 rgba(0,0,0,.24)) !important;
 }
-html.mobile-site body #letterMakerTrigger img { margin: auto; }
+html.mobile-site body #homepageSocialLinks #letterMakerTrigger img {
+  width: 40px;
+  height: 40px;
+}
 html.mobile-site body #siteBackgroundSelector { order: 5; justify-self: start; max-width: 100%; }
 html.mobile-site body #siteBackgroundSelector button { min-height: 36px; font-size: 12px; padding: 4px 6px; }
 html.mobile-site body #homepageViewCounter { order: 5; justify-self: end; font-size: 13px; }
