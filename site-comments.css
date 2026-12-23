@@ -29,18 +29,22 @@ html.mobile-site .site-picker-bar button{min-height:40px}
 html.mobile-site .site-picker-bar .site-picker-close{width:40px}
 :root[data-dashboard-theme]{--desktop-header:var(--header);--desktop-line:var(--line)}
 
-/* Tiny coordinated pixel-style reactions, in the same palette as the desktop. */
+/* Flat wallpaper hearts and coordinated comment icons. */
 :root{--site-reaction-color:var(--desktop-accent,#e1e2e9);--site-reaction-edge:var(--desktop-line,#6a6d78);--site-jamie-reaction:var(--desktop-accent2,#b5bac8)}
 html.theme-pastel,:root[data-dashboard-theme="pastel"]{--site-reaction-color:var(--desktop-heart-blue,#c6e0f2);--site-reaction-edge:#5c7a9d;--site-jamie-reaction:#f6d98b}
 html.theme-default{--site-reaction-color:#cde1b6;--site-reaction-edge:#61775b}
 html.theme-halloween{--site-reaction-color:#d5d8e1;--site-reaction-edge:#646c82}
 .site-icon{position:relative;display:inline-block;vertical-align:middle;width:14px;height:14px;flex:0 0 14px;line-height:1;filter:drop-shadow(0 .7px 0 var(--site-reaction-edge)) drop-shadow(.65px 0 0 var(--site-reaction-edge)) drop-shadow(-.65px 0 0 var(--site-reaction-edge)) drop-shadow(0 -.65px 0 var(--site-reaction-edge))}
 .site-icon::before{content:"";position:absolute;inset:0;background:var(--site-reaction-color)}
-.site-icon-heart::before{clip-path:polygon(0 18%,12% 18%,12% 6%,35% 6%,35% 18%,50% 31%,65% 18%,65% 6%,88% 6%,88% 18%,100% 18%,100% 46%,88% 46%,88% 60%,50% 96%,12% 60%,12% 46%,0 46%)}
+/* The wallpaper uses two 4.2px-radius lobes, 5.94px apart, over a 90° cone.
+   Normalize that 14.34 × 13.11 heart to the icon box, with no outline or shadow. */
+.site-icon-heart{filter:none!important;opacity:1!important}
+.site-icon-heart::before,.site-icon-heart::after{content:"";position:absolute;left:0;right:0;top:4.288%;height:91.424%;background:none;box-shadow:none;filter:none}
+.site-icon-heart::before{background:radial-gradient(ellipse 29.2887% 32.0366% at 29.2887% 32.0366%,var(--site-reaction-color) 95%,transparent 100%),radial-gradient(ellipse 29.2887% 32.0366% at 70.7113% 32.0366%,var(--site-reaction-color) 95%,transparent 100%)}
+.site-icon-heart::after{background:var(--site-reaction-color);clip-path:polygon(4.6% 50.343%,95.4% 50.343%,50% 100%)}
 .site-icon-comment::before{clip-path:polygon(12% 6%,88% 6%,88% 17%,100% 17%,100% 74%,88% 74%,88% 85%,42% 85%,20% 100%,20% 85%,12% 85%,12% 74%,0 74%,0 17%,12% 17%)}
 .site-icon-comment::after{content:"";position:absolute;left:25%;top:37%;width:2px;height:2px;background:var(--site-reaction-edge);box-shadow:4px 0 var(--site-reaction-edge),8px 0 var(--site-reaction-edge);transform:scale(.8);transform-origin:left center}
-:is(.local-playlist-heart,.jami-gallery-heart)[aria-pressed=false] .site-icon-heart,#blogWindow .blog-vote[aria-pressed=false] .site-icon-heart{opacity:.65}
-:is(.local-playlist-heart,.jami-gallery-heart)[aria-pressed=true] .site-icon-heart,#blogWindow .blog-vote[aria-pressed=true] .site-icon-heart{opacity:1;filter:drop-shadow(0 1px 0 var(--site-reaction-edge)) drop-shadow(1px 0 0 var(--site-reaction-edge)) drop-shadow(-1px 0 0 var(--site-reaction-edge)) drop-shadow(0 -1px 0 var(--site-reaction-edge))}
+:is(.local-playlist-heart,.jami-gallery-heart)[aria-pressed=true]{background:var(--desktop-hover)!important;border-radius:3px}
 .local-playlist-jamie-heart .site-icon{--site-reaction-color:var(--site-jamie-reaction)}
 .local-playlist-track-heart .site-icon,.local-playlist-jamie-heart .site-icon{width:11px;height:11px;flex-basis:11px}
 html.theme-pastel .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="pastel"] .site-floating-picker em-emoji-picker{--rgb-background:240,201,219;--rgb-color:78,88,106;--rgb-accent:72,107,153;--rgb-input:232,178,204;--border-radius:3px;--shadow:none}
