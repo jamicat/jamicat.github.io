@@ -1,0 +1,46 @@
+(() => {
+  'use strict';
+  const API='https://api.jmeow.co.uk';
+  const fonts={fredoka:'fredoka',retro:'nintendoh (retro)',serif:'storybook',fink:'fink',dynapuff:'dynapuff',nunito:'nunito',sans:'sans'};
+  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  const allowed=new Set(['p','div','br','strong','b','em','i','u','a','img']);
+  function safeLink(value){try{const u=new URL(value);return ['https:','http:','mailto:'].includes(u.protocol)?u.href:null;}catch{return null;}}
+  function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+  function imageUrl(post,id,admin=false){return uuid.test(post)&&uuid.test(id)?API+'/api/'+(admin?'admin/':'')+'blog/image/'+post+'/'+id:'';}
+  function date(value){const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',hourCycle:'h23',timeZone:'Europe/London'}).format(d):'';}
+  function style(node,font,size){node.dataset.blogFont=Object.hasOwn(fonts,font)?font:'fredoka';node.style.setProperty('--blog-size',Math.max(12,Math.min(28,Number(size)||16))+'px');}
+  function render(container,nodes,resolve,editor=false){
+    function make(x,depth){
+      if(typeof x==='string')return document.createTextNode(x);
+      if(!x||depth>20||!allowed.has(x.tag))return document.createTextNode('');
+      const n=el(x.tag);
+      if(x.tag==='img'){
+        if(!uuid.test(x.id||''))return document.createTextNode('');
+        n.dataset.blogImage=x.id;n.alt=typeof x.alt==='string'?x.alt:'';n.loading=editor?'eager':'lazy';n.decoding='async';
+        if(editor)n.contentEditable='false';
+        Promise.resolve(resolve(x.id)).then(url=>{if(url)n.src=url;}).catch(()=>{n.alt+=' (image unavailable)';});
+      }else{
+        if(x.tag==='a'){const href=safeLink(x.href);if(href)n.href=href;n.rel='noopener noreferrer';n.target='_blank';}
+        if(Array.isArray(x.children))for(const child of x.children)n.append(make(child,depth+1));
+      }
+      return n;
+    }
+    container.replaceChildren(...(Array.isArray(nodes)?nodes:[]).map(x=>make(x,0)));
+  }
+  function serialize(editor){
+    function convert(n){
+      if(n.nodeType===Node.TEXT_NODE)return [n.textContent];
+      if(n.nodeType!==Node.ELEMENT_NODE)return [];
+      const tag=n.tagName.toLowerCase();
+      if(tag==='img')return uuid.test(n.dataset.blogImage||'')?[{tag,id:n.dataset.blogImage,alt:n.alt||''}]:[];
+      if(tag==='br')return [{tag}];
+      const children=Array.from(n.childNodes).flatMap(convert);
+      if(tag==='a'){const href=safeLink(n.getAttribute('href'));return href?[{tag,href,children}]:children;}
+      if(allowed.has(tag))return [{tag,children}];
+      return children;
+    }
+    return Array.from(editor.childNodes).flatMap(convert);
+  }
+  async function request(path,options={}){const res=await fetch(API+path,{cache:'no-store',...options});const data=await res.json().catch(()=>null);if(!res.ok||!data)throw Error(data?.error||'blog is unavailable');return data;}
+  window.JmeowBlog={API,fonts,uuid,el,date,style,render,serialize,imageUrl,safeLink,request};
+})();
