@@ -87,3 +87,15 @@ html.mobile-site #blogWindow #blogClose{width:44px;height:44px;min-height:44px}
 .blog-content .blog-video-link{display:block;width:fit-content;font-size:.8em;margin-top:4px;opacity:.82}
 .blog-content .blog-video-frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0;border-radius:0}
 .blog-video-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:#24252bcf;border-radius:4px;padding:6px 10px;white-space:nowrap}
+
+/* Match the existing desktop's understated gallery and guestbook controls. */
+#blogWindow .blog-header>div{display:flex;align-items:center;gap:6px}
+#blogWindow #blogBack{font:500 12px/1.2 var(--site-body-family,"Site Fredoka",sans-serif);min-height:0;padding:5px 7px;background:transparent;border:0;box-shadow:none;color:var(--desktop-accent);border-radius:3px}
+#blogWindow #blogBack:hover,#blogWindow #blogBack:focus-visible{background:var(--desktop-hover);color:var(--desktop-accent)}
+#blogWindow #blogClose{width:22px;height:22px}
+#blogWindow #blogClose svg{width:12px;height:12px}
+html.mobile-site #blogWindow :is(#blogBack,#blogClose){min-height:44px}
+html.mobile-site #blogWindow #blogClose{width:44px;height:44px}
+#blogPost h2{color:var(--desktop-accent);font-weight:600}
+html.theme-pastel #blogPost h2{color:#42618b}
+html.theme-halloween #blogPost h2{color:var(--desktop-accent2)}
