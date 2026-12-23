@@ -940,41 +940,6 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigge
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger[hidden] {
   display: none;
 }
-/* Little pixel-heart wax seal, tinted to the active main-site theme. */
-html.theme-pastel body #letterMakerTrigger {
-  --mail-heart: #f5b9d4;
-  --mail-heart-outline: #95617f;
-}
-html.theme-default body #letterMakerTrigger {
-  --mail-heart: #f4d6a5;
-  --mail-heart-outline: #75674c;
-}
-html.theme-halloween body #letterMakerTrigger {
-  --mail-heart: #e3e4eb;
-  --mail-heart-outline: #626570;
-}
-html:is(.theme-pastel,.theme-halloween,.theme-default) body #letterMakerTrigger::before,
-html:is(.theme-pastel,.theme-halloween,.theme-default) body #letterMakerTrigger::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 53%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  clip-path: polygon(0 16.67%, 14.29% 16.67%, 14.29% 0, 42.86% 0, 42.86% 16.67%, 57.14% 16.67%, 57.14% 0, 85.71% 0, 85.71% 16.67%, 100% 16.67%, 100% 50%, 85.71% 50%, 85.71% 66.67%, 71.43% 66.67%, 71.43% 83.33%, 57.14% 83.33%, 57.14% 100%, 42.86% 100%, 42.86% 83.33%, 28.57% 83.33%, 28.57% 66.67%, 14.29% 66.67%, 14.29% 50%, 0 50%);
-}
-html:is(.theme-pastel,.theme-halloween,.theme-default) body #letterMakerTrigger::before {
-  width: 12px;
-  height: 10px;
-  background: var(--mail-heart-outline);
-  z-index: 1;
-}
-html:is(.theme-pastel,.theme-halloween,.theme-default) body #letterMakerTrigger::after {
-  width: 8px;
-  height: 7px;
-  background: var(--mail-heart);
-  z-index: 2;
-}
 @media (max-width: 640px) {
   html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
     right: max(24px, calc(env(safe-area-inset-right) + 11px));
