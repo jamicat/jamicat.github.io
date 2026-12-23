@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>dashboard</title>
 <link rel="stylesheet" href="dashboard.css?v=3">
-<link rel="stylesheet" href="/blog.css?v=2">
-<link rel="stylesheet" href="blog-admin.css?v=2">
+<link rel="stylesheet" href="/blog.css?v=3">
+<link rel="stylesheet" href="blog-admin.css?v=3">
 </head>
 <body>
 <div class="shell">
@@ -183,9 +183,9 @@
 <label>title<input id="blogTitle" required maxlength="160" placeholder="post title"></label>
 <div class="blog-editor-options"><label><span id="blogFontLabel">post font</span><select id="blogFont"><option value="" hidden>choose font for selection</option><option value="fredoka">fredoka</option><option value="retro">nintendoh (retro)</option><option value="serif">storybook</option><option value="fink">fink</option><option value="dynapuff">dynapuff</option><option value="nunito">nunito</option><option value="sans">sans</option></select></label><label>text size<select id="blogSize"><option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="15">15px</option><option value="16" selected>16px</option><option value="17">17px</option><option value="18">18px</option><option value="19">19px</option><option value="20">20px</option><option value="21">21px</option><option value="22">22px</option><option value="23">23px</option><option value="24">24px</option><option value="25">25px</option><option value="26">26px</option><option value="27">27px</option><option value="28">28px</option></select></label></div>
 <label>thumbnail preview<input type="file" id="blogThumbFile" accept="image/png,image/jpeg,image/gif,image/webp"></label><div class="blog-thumb-row"><img id="blogThumbPreview" alt="thumbnail preview" hidden><button type="button" id="blogRemoveThumb" hidden>remove thumbnail</button></div>
-<div class="blog-toolbar" role="group" aria-label="format post"><button type="button" data-blog-command="bold" aria-label="bold"><b>b</b></button><button type="button" data-blog-command="italic" aria-label="italic"><i>i</i></button><button type="button" data-blog-command="underline" aria-label="underline"><u>u</u></button><button type="button" id="blogLink">link</button><button type="button" data-blog-command="unlink">unlink</button><button type="button" id="blogEmoji">emoji</button><button type="button" id="blogImage">+ image</button><input id="blogImageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden></div>
+<div class="blog-toolbar" role="group" aria-label="format post"><button type="button" data-blog-command="bold" aria-label="bold"><b>b</b></button><button type="button" data-blog-command="italic" aria-label="italic"><i>i</i></button><button type="button" data-blog-command="underline" aria-label="underline"><u>u</u></button><div class="blog-align-buttons" role="group" aria-label="text alignment"><button type="button" data-blog-command="justifyLeft" title="align paragraph left" aria-label="align text left">left</button><button type="button" data-blog-command="justifyCenter" title="centre paragraph" aria-label="centre text">centre</button><button type="button" data-blog-command="justifyRight" title="align paragraph right" aria-label="align text right">right</button></div><button type="button" id="blogLink">link</button><button type="button" data-blog-command="unlink">unlink</button><button type="button" id="blogEmoji">emoji</button><button type="button" id="blogImage">+ image</button><input id="blogImageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden></div>
 <div id="blogEmojiBox" hidden></div>
-<div class="blog-image-tools" id="blogImageTools" hidden><label for="blogImageSize">image width <output id="blogImageSizeValue">100%</output></label><input id="blogImageSize" type="range" min="25" max="100" step="5" value="100"><button type="button" id="blogRemoveImage">remove image</button></div>
+<div class="blog-image-tools" id="blogImageTools" hidden><label for="blogImageSize">image width <output id="blogImageSizeValue">auto</output></label><div class="blog-image-width-controls"><input id="blogImageSize" type="range" min="1" max="100" step="1" value="100" aria-label="image width percentage"><label><input id="blogImageWidthNumber" type="number" min="1" max="100" step="1" value="100" aria-label="exact image width percentage">%</label><button type="button" id="blogImageAuto">auto</button></div><div class="blog-align-buttons" role="group" aria-label="image alignment"><button type="button" data-blog-image-align="left" aria-pressed="false">left</button><button type="button" data-blog-image-align="center" aria-pressed="true">centre</button><button type="button" data-blog-image-align="right" aria-pressed="false">right</button></div><button type="button" id="blogRemoveImage">remove image</button></div>
 <div id="blogEditor" class="blog-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="post body" data-placeholder="write your post here..."></div>
 <button type="submit" id="blogSave">save post</button>
 </form></div></section>
@@ -546,12 +546,13 @@ document.getElementById('artFilter').addEventListener('change',refreshArt);
 </script>
 <script src="dashboard-tools.js?v=3"></script>
 <script src="chat-admin.js?v=2"></script>
-<script src="/blog-common.js?v=2"></script>
-<script src="blog-admin.js?v=2"></script>
+<script src="/blog-common.js?v=3"></script>
+<script src="blog-admin.js?v=3"></script>
 <script>
 if(password){const credential=password;verify(credential).then(ok=>{if(password!==credential)return;if(ok)showDashboard();else{sessionStorage.removeItem(AUTH_KEY);password='';}}).catch(()=>{if(password===credential){sessionStorage.removeItem(AUTH_KEY);password='';}});}
 </script>
 <script src="theme-images.js?v=6"></script>
 </body>
 </html>
+
 
