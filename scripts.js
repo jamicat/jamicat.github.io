@@ -4653,7 +4653,7 @@ function updateLocalPlaylistWindow() {
     avatar.removeAttribute("src");
     avatar.hidden = true;
   }
-  heart.textContent = localPlaylistFavourites.includes(id) ? "♥" : "♡";
+  heart.replaceChildren(window.JmeowComments.icon("heart"));
   heart.title = item?.jamiePick ? "your favourite · jamie's pick ♥" : "your favourite";
   heart.setAttribute("aria-pressed", String(localPlaylistFavourites.includes(id)));
   heart.disabled = !id;
@@ -4697,13 +4697,13 @@ function updateLocalPlaylistWindow() {
       link.setAttribute("aria-label", `open ${song.title || "video"} on youtube`);
       const favouriteMark = document.createElement("span");
       favouriteMark.className = "local-playlist-track-heart";
-      favouriteMark.textContent = "♥";
+      favouriteMark.append(window.JmeowComments.icon("heart"));
       favouriteMark.setAttribute("aria-label", "favourite video");
       favouriteMark.hidden = !localPlaylistFavourites.includes(song.videoId);
       row.appendChild(favouriteMark);
       const jamieMark = document.createElement("span");
       jamieMark.className = "local-playlist-jamie-heart";
-      jamieMark.textContent = "♥";
+      jamieMark.append(window.JmeowComments.icon("heart"));
       jamieMark.setAttribute("aria-label", "jamie's pick");
       jamieMark.title = "jamie's pick";
       jamieMark.hidden = song.jamiePick !== true;
@@ -5011,7 +5011,7 @@ function jamiArtInView(art) {
 
 function jamiArtHeart(art) {
   const active = jamiArtFavourites.includes(art.id);
-  return `<button class="jami-gallery-heart${active ? ' is-favourite' : ''}" type="button" data-jami-favourite="${art.id}" aria-label="${active ? 'remove' : 'add'} ${jamiArtEscape(art.title)} ${active ? 'from' : 'to'} favourites" aria-pressed="${active}" title="${active ? 'remove favourite' : 'favourite'}">${active ? '♥' : '♡'}</button>`;
+  return `<button class="jami-gallery-heart${active ? ' is-favourite' : ''}" type="button" data-jami-favourite="${art.id}" aria-label="${active ? 'remove' : 'add'} ${jamiArtEscape(art.title)} ${active ? 'from' : 'to'} favourites" aria-pressed="${active}" title="${active ? 'remove favourite' : 'favourite'}"><span class="site-icon site-icon-heart" aria-hidden="true"></span></button>`;
 }
 
 function jamiArtCard(art, index) {
@@ -5173,7 +5173,7 @@ function jamiRenderArtGallery() {
     const label = jamiUploadedFolders.find(folder => folder.id === jamiArtView)?.name || section?.title || '';
     content = `<p class="jami-gallery-subtitle">${jamiArtEscape(label)}</p><div class="jami-gallery-grid">${entries.map((art, i) => jamiArtCard(art, i)).join('')}</div>`;
   }
-  wrap.innerHTML = `<div class="jami-gallery-header"><div class="jami-gallery-heading"><span>artworks!!</span><span class="jami-gallery-count">${total} pieces</span></div><button class="jami-gallery-heart jami-gallery-filter-toggle${jamiArtFavouritesOnly ? ' is-favourite' : ''}" type="button" data-jami-filter="true" aria-pressed="${jamiArtFavouritesOnly}" aria-label="${jamiArtFavouritesOnly ? 'show all artworks' : 'show favourites'}" title="${jamiArtFavouritesOnly ? 'show all' : 'your favourites'}">${jamiArtFavouritesOnly ? '♥' : '♡'}</button></div><div class="jami-gallery-scroll">${content}</div><div class="jami-gallery-footer"><button class="terminal-button jami-gallery-back" type="button" data-jami-back="true">back</button></div>`;
+  wrap.innerHTML = `<div class="jami-gallery-header"><div class="jami-gallery-heading"><span>artworks!!</span><span class="jami-gallery-count">${total} pieces</span></div><button class="jami-gallery-heart jami-gallery-filter-toggle${jamiArtFavouritesOnly ? ' is-favourite' : ''}" type="button" data-jami-filter="true" aria-pressed="${jamiArtFavouritesOnly}" aria-label="${jamiArtFavouritesOnly ? 'show all artworks' : 'show favourites'}" title="${jamiArtFavouritesOnly ? 'show all' : 'your favourites'}"><span class="site-icon site-icon-heart" aria-hidden="true"></span></button></div><div class="jami-gallery-scroll">${content}</div><div class="jami-gallery-footer"><button class="terminal-button jami-gallery-back" type="button" data-jami-back="true">back</button></div>`;
   wrap.querySelectorAll('[data-jami-folder]').forEach(button => button.addEventListener('click', () => {
     jamiArtView = button.dataset.jamiFolder;
     jamiRenderArtGallery();

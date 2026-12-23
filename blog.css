@@ -110,3 +110,24 @@ html.theme-halloween #blogPost h2{color:var(--desktop-accent2)}
 #blogPost time{margin-bottom:7px}.blog-rule{border:0;border-top:1px solid var(--desktop-divider);margin:14px 0}#blogPost .blog-post-nav{border-top:1px solid var(--desktop-divider);margin-top:15px;padding-top:8px}#blogWindow .blog-post-nav button{background:transparent;border:0;color:var(--desktop-accent);font-size:12px}#blogWindow .blog-post-nav button:disabled{opacity:.45}
 .blog-engagement{border-top:1px solid var(--desktop-divider);margin-top:12px;padding-top:12px;display:grid;gap:10px}.blog-engagement-bar:empty{display:none}.blog-comments-title{font-size:14px;color:var(--desktop-accent)}#blogWindow .blog-vote{color:var(--desktop-accent);font-size:15px}#blogWindow .blog-vote[aria-pressed=true]{color:var(--desktop-accent2);background:var(--desktop-hover)}.blog-comment-note{font-size:12px;margin:0;color:var(--desktop-muted)}.blog-comment-note:empty{display:none}
 html.mobile-site #blogWindow .blog-tag{min-height:38px}html.mobile-site #blogWindow .blog-card-title{min-height:32px}html.mobile-site #blogWindow .blog-comment-form input,html.mobile-site #blogWindow .blog-comment-form textarea{font-size:16px}
+
+/* Compact post cards: a single clickable surface, with independently interactive tags. */
+#blogWindow .blog-card{position:relative;display:block;padding:10px 11px;cursor:pointer}
+#blogWindow .blog-card:hover{border-color:var(--desktop-line);background:var(--desktop-hover)}
+#blogWindow .blog-card:focus-within{outline:1px solid var(--desktop-accent);outline-offset:1px}
+#blogWindow .blog-card-open{position:absolute;inset:0;z-index:1;width:100%;height:100%;min-height:0;border:0;padding:0;background:transparent;box-shadow:none;border-radius:3px}
+#blogWindow .blog-card-open:hover,#blogWindow .blog-card-open:focus-visible{background:none;border:0;outline:0}
+.blog-card-inner{align-items:center;gap:11px}.blog-card-inner>img{width:68px;height:68px;align-self:center}
+.blog-card-copy{display:grid;gap:5px;min-width:0}.blog-card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.blog-card-meta .blog-date-ticket{border-color:var(--desktop-divider);padding:3px 6px;gap:5px}.blog-card-meta .blog-date-ticket b{font-size:14px}.blog-card-meta .blog-first-entry{background:none;border:none;padding:0;font-size:11px;color:var(--desktop-muted)}
+.blog-card-title-row{display:flex;align-items:baseline;gap:9px;justify-content:space-between;min-width:0}.blog-card-title-row .blog-card-title{font-size:16px;line-height:1.3;font-weight:500;overflow-wrap:anywhere;min-width:0;flex:1}
+.blog-card-title-row .blog-stats{display:inline-flex;gap:8px;align-items:center;flex:none;margin:0;white-space:nowrap}
+.blog-stat{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:1.2}
+.blog-card .blog-tag{position:relative;z-index:2}
+.blog-card .blog-excerpt{font-size:12px;line-height:1.35}
+.blog-card .blog-tags{gap:4px}
+#blogWindow .blog-vote{display:inline-flex;align-items:center;gap:6px;line-height:1.2}
+#blogWindow .blog-vote .site-icon{width:17px;height:17px;flex-basis:17px}
+.blog-tags .comment-inline-emoji{width:16px!important;height:16px!important}
+@media(max-width:380px){.blog-card-inner>img{width:52px;height:52px}.blog-card-title-row{gap:5px}.blog-card-title-row .blog-stats{gap:5px}.blog-stat{gap:3px}}
+html.mobile-site #blogWindow .blog-card-title-row .blog-card-title{min-height:0}

@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>dashboard</title>
 <link rel="stylesheet" href="dashboard.css?v=3">
-<link rel="stylesheet" href="/blog.css?v=6">
-<link rel="stylesheet" href="blog-admin.css?v=5"><link rel="stylesheet" href="/site-comments.css?v=1">
+<link rel="stylesheet" href="/blog.css?v=7">
+<link rel="stylesheet" href="blog-admin.css?v=6"><link rel="stylesheet" href="/site-comments.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -183,7 +183,7 @@
 <form id="blogForm" class="blog-admin-editor" hidden>
 <h3 id="blogEditorHeading">new post</h3>
 <label>title<input id="blogTitle" required maxlength="160" placeholder="post title"></label>
-<label>tags (comma separated)<input id="blogTags" maxlength="250" placeholder="life, music, website"></label>
+<div class="blog-tag-field"><label for="blogTags">tags (comma separated)</label><div class="blog-tag-input-row"><input id="blogTags" maxlength="250" placeholder="life, music, website"><button type="button" id="blogTagEmoji" aria-label="insert tag emoji">☺</button></div></div>
 <label>preview text (optional)<textarea id="blogExcerpt" maxlength="220" rows="2" placeholder="leave blank for an automatic preview"></textarea></label>
 <div class="blog-admin-options"><label><input type="checkbox" id="blogPostComments" checked> comments on this post</label><label><input type="checkbox" id="blogPostVotes" checked> upvotes on this post</label></div>
 <div class="blog-editor-options"><label><span id="blogFontLabel">post font</span><select id="blogFont"><option value="" hidden>choose font for selection</option><option value="fredoka">fredoka</option><option value="retro">nintendoh (retro)</option><option value="serif">storybook</option><option value="fink">fink</option><option value="dynapuff">dynapuff</option><option value="nunito">nunito</option><option value="sans">sans</option></select></label><label>text size<select id="blogSize"><option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="15">15px</option><option value="16" selected>16px</option><option value="17">17px</option><option value="18">18px</option><option value="19">19px</option><option value="20">20px</option><option value="21">21px</option><option value="22">22px</option><option value="23">23px</option><option value="24">24px</option><option value="25">25px</option><option value="26">26px</option><option value="27">27px</option><option value="28">28px</option></select></label></div>
@@ -550,8 +550,8 @@ document.getElementById('artFilter').addEventListener('change',refreshArt);
 </script>
 <script src="dashboard-tools.js?v=4"></script>
 <script src="chat-admin.js?v=2"></script>
-<script src="/comment-emojis.js?v=1"></script><script src="/site-comments.js?v=1"></script><script src="/blog-common.js?v=5"></script>
-<script src="blog-admin.js?v=5"></script>
+<script src="/comment-emojis.js?v=1"></script><script src="/site-comments.js?v=2"></script><script src="/blog-common.js?v=5"></script>
+<script src="blog-admin.js?v=6"></script>
 <script>
 if(password){const credential=password;verify(credential).then(ok=>{if(password!==credential)return;if(ok)showDashboard();else{sessionStorage.removeItem(AUTH_KEY);password='';}}).catch(()=>{if(password===credential){sessionStorage.removeItem(AUTH_KEY);password='';}});}
 </script>

@@ -4,3 +4,45 @@
 html.mobile-site .site-comment-tools button{min-height:44px}html.mobile-site .site-emoji-grid button{min-height:44px!important}.jami-art-comment-form .site-comment-tools,.jami-art-comment-form .site-emoji-picker{grid-column:1/-1}.blog-comment-form{display:grid;gap:8px}.blog-comment-form input,.blog-comment-form textarea{box-sizing:border-box;width:100%;min-width:0;background:var(--desktop-inset);color:var(--desktop-ink);border:1px solid var(--desktop-divider);border-radius:3px;padding:8px;font:inherit}.blog-comment-form textarea{resize:vertical;min-height:70px}
 :root[data-dashboard-theme]{--desktop-inset:var(--inset);--desktop-paper:var(--paper);--desktop-divider:var(--divider);--desktop-ink:var(--ink);--desktop-accent:var(--accent);--desktop-muted:var(--muted);--desktop-hover:var(--hover);--site-body-family:var(--dashboard-font)}
 .site-reply-picker{display:grid;gap:7px;min-width:0}.site-reply-picker>button{justify-self:start}
+
+/* A single avatar button beside the comment identity; picker floats over windows. */
+.site-comment-name-row{display:flex;gap:8px;align-items:stretch;min-width:0;width:100%;grid-column:1/-1}
+.site-comment-name-row>input{flex:1 1 auto;min-width:0;width:0!important;margin:0!important}
+.site-comment-name-row>.site-avatar-select{flex:0 0 38px;width:38px;min-width:38px;display:flex!important;align-items:center;justify-content:center;gap:0;padding:4px!important;margin:0!important;background:var(--desktop-inset);border:1px solid var(--desktop-divider);border-radius:3px;color:var(--desktop-ink);line-height:1;box-sizing:border-box;cursor:pointer}
+.site-avatar-select .comment-avatar{width:26px;height:26px;object-fit:contain}
+.site-comment-name-row>.site-avatar-select:hover,.site-comment-name-row>.site-avatar-select[aria-expanded=true]{background:var(--desktop-hover);border-color:var(--desktop-line)}
+html.mobile-site .site-comment-name-row>.site-avatar-select{flex-basis:44px;width:44px;min-width:44px;min-height:44px}
+html.mobile-site .site-comment-name-row>input{font-size:16px}
+.site-floating-picker{box-sizing:border-box;position:fixed;inset:auto;margin:0;z-index:2147483647;width:338px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;padding:0;background:var(--desktop-paper,#e5b0ca);color:var(--desktop-ink,#465366);border:1px solid var(--desktop-line,#7892b7);border-radius:4px;box-shadow:3px 4px 0 #0004;font:400 13px/1.35 var(--site-body-family,inherit);text-align:left;scrollbar-color:var(--desktop-line) var(--desktop-inset)}
+.site-picker-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;background:var(--desktop-header,var(--desktop-paper));border-bottom:1px solid var(--desktop-divider)}
+.site-picker-bar strong{color:var(--desktop-accent);font-weight:500}
+.site-picker-modes{display:flex;gap:4px;align-items:center}
+.site-picker-bar button{box-sizing:border-box;border:1px solid transparent;background:transparent;border-radius:3px;color:var(--desktop-accent);font:inherit;padding:5px 7px;min-height:28px;box-shadow:none;cursor:pointer}
+.site-picker-bar button[aria-pressed=true]{border-color:var(--desktop-divider);background:var(--desktop-inset)}
+.site-picker-bar .site-picker-close{font-size:19px;line-height:1;width:30px;flex:none}
+.site-floating-picker .site-emoji-picker{border:0;background:transparent;padding:7px;max-height:none;overflow:visible;display:block}
+.site-floating-picker .site-emoji-picker>strong{display:block;padding:8px 2px 5px;color:var(--desktop-accent)}
+.site-floating-picker em-emoji-picker{display:block;width:100%;max-width:100%;height:320px;min-height:245px}
+.site-floating-picker .site-emoji-grid button{cursor:pointer;background:var(--desktop-inset);color:var(--desktop-ink);box-shadow:none}
+.site-floating-picker .site-emoji-grid button:hover{background:var(--desktop-hover)}
+html.mobile-site .site-picker-bar button{min-height:40px}
+html.mobile-site .site-picker-bar .site-picker-close{width:40px}
+:root[data-dashboard-theme]{--desktop-header:var(--header);--desktop-line:var(--line)}
+
+/* Tiny coordinated pixel-style reactions, in the same palette as the desktop. */
+:root{--site-reaction-color:var(--desktop-accent,#e1e2e9);--site-reaction-edge:var(--desktop-line,#6a6d78);--site-jamie-reaction:var(--desktop-accent2,#b5bac8)}
+html.theme-pastel,:root[data-dashboard-theme="pastel"]{--site-reaction-color:var(--desktop-heart-blue,#c6e0f2);--site-reaction-edge:#5c7a9d;--site-jamie-reaction:#f6d98b}
+html.theme-default{--site-reaction-color:#cde1b6;--site-reaction-edge:#61775b}
+html.theme-halloween{--site-reaction-color:#d5d8e1;--site-reaction-edge:#646c82}
+.site-icon{position:relative;display:inline-block;vertical-align:middle;width:14px;height:14px;flex:0 0 14px;line-height:1;filter:drop-shadow(0 .7px 0 var(--site-reaction-edge)) drop-shadow(.65px 0 0 var(--site-reaction-edge)) drop-shadow(-.65px 0 0 var(--site-reaction-edge)) drop-shadow(0 -.65px 0 var(--site-reaction-edge))}
+.site-icon::before{content:"";position:absolute;inset:0;background:var(--site-reaction-color)}
+.site-icon-heart::before{clip-path:polygon(0 18%,12% 18%,12% 6%,35% 6%,35% 18%,50% 31%,65% 18%,65% 6%,88% 6%,88% 18%,100% 18%,100% 46%,88% 46%,88% 60%,50% 96%,12% 60%,12% 46%,0 46%)}
+.site-icon-comment::before{clip-path:polygon(12% 6%,88% 6%,88% 17%,100% 17%,100% 74%,88% 74%,88% 85%,42% 85%,20% 100%,20% 85%,12% 85%,12% 74%,0 74%,0 17%,12% 17%)}
+.site-icon-comment::after{content:"";position:absolute;left:25%;top:37%;width:2px;height:2px;background:var(--site-reaction-edge);box-shadow:4px 0 var(--site-reaction-edge),8px 0 var(--site-reaction-edge);transform:scale(.8);transform-origin:left center}
+:is(.local-playlist-heart,.jami-gallery-heart)[aria-pressed=false] .site-icon-heart,#blogWindow .blog-vote[aria-pressed=false] .site-icon-heart{opacity:.65}
+:is(.local-playlist-heart,.jami-gallery-heart)[aria-pressed=true] .site-icon-heart,#blogWindow .blog-vote[aria-pressed=true] .site-icon-heart{opacity:1;filter:drop-shadow(0 1px 0 var(--site-reaction-edge)) drop-shadow(1px 0 0 var(--site-reaction-edge)) drop-shadow(-1px 0 0 var(--site-reaction-edge)) drop-shadow(0 -1px 0 var(--site-reaction-edge))}
+.local-playlist-jamie-heart .site-icon{--site-reaction-color:var(--site-jamie-reaction)}
+.local-playlist-track-heart .site-icon,.local-playlist-jamie-heart .site-icon{width:11px;height:11px;flex-basis:11px}
+html.theme-pastel .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="pastel"] .site-floating-picker em-emoji-picker{--rgb-background:240,201,219;--rgb-color:78,88,106;--rgb-accent:72,107,153;--rgb-input:232,178,204;--border-radius:3px;--shadow:none}
+html.theme-default .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="animal-crossing"] .site-floating-picker em-emoji-picker{--rgb-background:45,59,50;--rgb-color:245,240,225;--rgb-accent:205,225,182;--rgb-input:58,75,65;--border-radius:3px;--shadow:none}
+html.theme-halloween .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="dark"] .site-floating-picker em-emoji-picker{--rgb-background:32,34,41;--rgb-color:242,242,245;--rgb-accent:181,186,200;--rgb-input:41,43,50;--border-radius:3px;--shadow:none}
