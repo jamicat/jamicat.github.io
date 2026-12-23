@@ -36,14 +36,11 @@ html.theme-default{--site-reaction-color:#cde1b6;--site-reaction-edge:#61775b}
 html.theme-halloween{--site-reaction-color:#d5d8e1;--site-reaction-edge:#646c82}
 .site-icon{position:relative;display:inline-block;vertical-align:middle;width:14px;height:14px;flex:0 0 14px;line-height:1;filter:drop-shadow(0 .7px 0 var(--site-reaction-edge)) drop-shadow(.65px 0 0 var(--site-reaction-edge)) drop-shadow(-.65px 0 0 var(--site-reaction-edge)) drop-shadow(0 -.65px 0 var(--site-reaction-edge))}
 .site-icon::before{content:"";position:absolute;inset:0;background:var(--site-reaction-color)}
-/* Use the exact four-layer wallpaper mask in a tightly cropped 52px tile.
-   One painted silhouette, rather than overlapping separate shapes. */
+/* Wallpaper geometry in one SVG silhouette: identical circle centres and
+   lower triangle, without browser-dependent multi-layer mask compositing. */
 .site-icon-heart{filter:none!important;opacity:1!important}
-.site-icon-heart::before{content:"";position:absolute;inset:auto;left:50%;top:50%;width:14.34px;height:13.11px;transform:translate(-50%,-50%) scale(var(--site-heart-scale,1));background:var(--site-reaction-color);box-shadow:none;filter:none;clip-path:polygon(0 30%,8% 12%,22% 1%,36% 5%,50% 19%,64% 5%,78% 1%,92% 12%,100% 30%,96% 48%,50% 100%,4% 48%)}
+.site-icon-heart::before{content:"";position:absolute;inset:auto;left:50%;top:50%;width:14.34px;height:13.11px;transform:translate(-50%,-50%) scale(var(--site-heart-scale,1));background:var(--site-reaction-color);box-shadow:none;filter:none;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18.83 17.8 14.34 13.11'%3E%3Ccircle cx='23.03' cy='22' r='4.2'/%3E%3Ccircle cx='28.97' cy='22' r='4.2'/%3E%3Cpath d='M19.49 24.4H32.51L26 30.91Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18.83 17.8 14.34 13.11'%3E%3Ccircle cx='23.03' cy='22' r='4.2'/%3E%3Ccircle cx='28.97' cy='22' r='4.2'/%3E%3Cpath d='M19.49 24.4H32.51L26 30.91Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .site-icon-heart::after{content:none}
-@supports(mask-composite:intersect){
- .site-icon-heart::before{clip-path:none;mask-image:radial-gradient(circle 4.2px at 23.03px 22px,#000 95%,transparent 100%),radial-gradient(circle 4.2px at 28.97px 22px,#000 95%,transparent 100%),conic-gradient(from 315deg at 26px 30.91px,#000 0deg 90deg,transparent 90deg),linear-gradient(to bottom,transparent 0 24.4px,#000 24.4px 31px,transparent 31px);mask-size:52px 52px;mask-position:-18.83px -17.8px;mask-repeat:no-repeat;mask-composite:add,add,intersect}
-}
 .site-icon-comment{filter:none!important;opacity:1}
 .site-icon-comment::before{clip-path:polygon(12% 6%,88% 6%,88% 17%,100% 17%,100% 74%,88% 74%,88% 85%,42% 85%,20% 100%,20% 85%,12% 85%,12% 74%,0 74%,0 17%,12% 17%)}
 .site-icon-comment::after{content:"";position:absolute;left:20%;right:20%;top:37%;height:2px;background:radial-gradient(circle at 13% 50%,var(--site-reaction-edge) 0 1px,transparent 1.1px),radial-gradient(circle at 50% 50%,var(--site-reaction-edge) 0 1px,transparent 1.1px),radial-gradient(circle at 87% 50%,var(--site-reaction-edge) 0 1px,transparent 1.1px)}
@@ -72,3 +69,19 @@ html:not(.jami-art-focus) .jami-art-lightbox-host{visibility:hidden;pointer-even
 html.jami-art-focus body> :not(.jami-art-lightbox-host):not(script):not(style):not(link),
 html.jami-art-focus body> :not(.jami-art-lightbox-host):not(script):not(style):not(link) *{visibility:hidden!important;pointer-events:none!important}
 html.jami-art-focus .jami-art-lightbox-host{visibility:visible!important;pointer-events:auto}
+
+/* Single scroll area, independent category buttons, custom items stay available. */
+.site-floating-picker .site-independent-picker{display:flex;flex-direction:column;overflow:hidden;padding:4px;gap:4px;height:calc(var(--site-picker-height,410px) - 48px);max-height:calc(var(--site-picker-height,410px) - 48px)}
+.site-emoji-categories{display:flex;flex-wrap:wrap;gap:2px;align-items:center;flex:none}
+.site-emoji-categories button{flex:1 0 22px;max-width:36px;min-height:27px;box-sizing:border-box;padding:2px;border:1px solid transparent;background:transparent;color:var(--desktop-accent);font:inherit;font-size:17px;cursor:pointer;border-radius:3px}
+.site-emoji-categories button[aria-pressed=true],.site-emoji-categories button:hover{background:var(--desktop-inset);border-color:var(--desktop-divider);color:var(--desktop-accent)}
+.site-emoji-search-row{display:flex;gap:4px;align-items:center;flex:none}
+.site-emoji-search-row input,.site-emoji-search-row select{min-width:0;box-sizing:border-box;min-height:29px;padding:4px 6px;border:1px solid var(--desktop-divider);border-radius:3px;background:var(--desktop-inset);color:var(--desktop-ink);font:inherit}
+.site-emoji-search-row input{flex:1;width:0}
+.site-emoji-search-row select{flex:none;width:48px}
+.site-emoji-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 3px 0;scrollbar-color:var(--desktop-line) var(--desktop-inset)}
+.site-emoji-scroll>strong{display:block;padding:4px 2px 6px;color:var(--desktop-accent);font-weight:500}
+.site-emoji-scroll .site-emoji-grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:3px}
+.site-emoji-scroll .site-emoji-grid button{min-width:0;min-height:34px!important;font-size:19px;padding:2px!important}
+.site-emoji-empty{padding:8px 2px;color:var(--desktop-muted)}
+@media(pointer:coarse){.site-emoji-categories button{min-height:32px}.site-emoji-search-row input{font-size:16px}.site-emoji-scroll .site-emoji-grid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}.site-emoji-scroll .site-emoji-grid button{min-height:42px!important}}
