@@ -1,0 +1,51 @@
+/* Shared post typography, independent of the visitor's selected site font. */
+[data-blog-font="fredoka"]{--blog-family:"Site Fredoka",Fredoka,sans-serif}
+[data-blog-font="retro"]{--blog-family:nintendoh,sans-serif}
+[data-blog-font="serif"]{--blog-family:spirits,serif}
+[data-blog-font="fink"]{--blog-family:Fink,serif}
+[data-blog-font="dynapuff"]{--blog-family:DynaPuff,sans-serif}
+[data-blog-font="nunito"]{--blog-family:nunito,sans-serif}
+[data-blog-font="sans"]{--blog-family:Arial,Helvetica,sans-serif}
+.blog-content{font-family:var(--blog-family,inherit)!important;font-size:var(--blog-size,16px);line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;text-align:left;min-width:0}
+.blog-content :is(p,div){margin:0 0 .65em;min-height:1em}
+.blog-content img{display:block;max-width:100%;height:auto;max-height:70vh;object-fit:contain;margin:.65em auto;border-radius:3px}
+.blog-content a{text-decoration:underline;color:inherit}
+.blog-content :is(b,strong){font-weight:700}.blog-content :is(i,em){font-style:italic}.blog-content u{text-decoration:underline}
+#blogTerminalButton[hidden],#blogMobileButton[hidden],#blogWindow [hidden]{display:none!important}
+#blogWindow:not([open]){display:none!important}
+#blogWindow{position:fixed;inset:0;margin:auto;width:min(660px,calc(100vw - 32px));max-width:calc(100vw - 32px);height:min(650px,calc(100dvh - 36px));max-height:calc(100dvh - 36px);padding:0;border:2px solid var(--desktop-line);border-radius:4px;background:var(--desktop-paper);color:var(--desktop-ink);box-shadow:3px 3px 0 rgba(0,0,0,.28);font:400 14px/1.45 var(--site-body-family,"Site Fredoka",sans-serif);overflow:hidden;text-align:left}
+#blogWindow[open]{display:flex;flex-direction:column}
+#blogWindow::backdrop{background:rgba(0,0,0,.4)}
+.blog-header{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 14px;background:var(--desktop-header);border-bottom:1px solid var(--desktop-divider);flex:none}
+.blog-header h2{margin:0;font-size:18px;font-weight:600;color:var(--desktop-accent)}
+html.theme-pastel .blog-header h2{color:#f6d98b;text-shadow:1px 1px #6c84a4}html.theme-pastel .blog-header h2 span{color:#9fc8ea}
+html.theme-default .blog-header h2 span{color:var(--desktop-accent2)}
+html.theme-halloween .blog-header h2 span{color:var(--desktop-accent2)}
+#blogWindow button{font:inherit;color:inherit;background:var(--desktop-inset);border:1px solid var(--desktop-divider);border-radius:3px;padding:7px 10px;cursor:pointer;min-height:34px;text-decoration:none}
+#blogWindow button:hover,#blogWindow button:focus-visible{background:var(--desktop-hover);border-color:var(--desktop-line);outline:none}
+.blog-scroll{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:14px;scrollbar-color:var(--desktop-line) var(--desktop-inset)}
+#blogList{display:grid;gap:10px}
+#blogWindow .blog-card{display:flex;gap:12px;text-align:left;width:100%;align-items:center;min-height:70px;padding:10px}
+.blog-card img{width:100px;height:76px;object-fit:cover;border-radius:3px;flex:none}
+.blog-card-copy{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.blog-card-copy strong{font-size:16px;font-weight:600}
+.blog-card-copy small,#blogPost time{color:var(--desktop-muted);font-size:12px}
+.blog-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#blogPost h2{font-family:var(--blog-family,inherit)!important;font-size:var(--blog-size,22px);line-height:1.2;margin:0 0 5px;overflow-wrap:anywhere;color:var(--desktop-ink)}
+#blogPost time{display:block;margin-bottom:16px}
+#blogStatus{margin:0 0 8px;color:var(--desktop-muted)}
+#blogStatus:empty{display:none}
+#blogMore{margin-top:12px;width:100%}
+html.mobile-site.site-blog-enabled:not(.mobile-landscape) #mobileSiteNav{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.mobile-site #blogWindow{width:calc(100vw - 20px);max-width:calc(100vw - 20px);height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)}
+html.mobile-site #blogWindow button{min-height:42px}
+@media(max-width:400px){.blog-card img{width:72px;height:64px}.blog-scroll{padding:10px}html.mobile-site.site-blog-enabled #mobileSiteNav button{font-size:10px}}
+@media(orientation:landscape) and (max-height:550px){#blogWindow{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}.blog-header{padding:5px 10px}.blog-scroll{padding:10px}}
+html.mobile-site.mobile-landscape.site-blog-enabled #mobileSiteNav{grid-template-rows:repeat(6,minmax(38px,1fr))}
+/* Desktop window floats above the desktop; on phones it is a normal tab. */
+#blogWindow{z-index:10040}
+html.mobile-site #blogWindow{position:relative;inset:auto;margin:0;grid-column:1/-1;width:100%;max-width:100%;height:auto;min-height:calc(var(--mobile-vh,100dvh) - var(--mobile-bottom,120px) - 24px);max-height:none;overflow:visible}
+html.mobile-site #blogWindow .blog-scroll{overflow:visible;flex:none}
+html.mobile-site:not([data-mobile-view="blog"]) #blogWindow{display:none!important}
+html.mobile-site.mobile-landscape #blogWindow{min-height:calc(var(--mobile-vh,100dvh) - var(--landscape-pad-top,8px) - var(--landscape-pad-bottom,8px))}
+html.mobile-site #blogWindow .blog-header{position:sticky;top:0;z-index:1}
