@@ -22,7 +22,7 @@ html.mobile-site .site-comment-name-row>input{font-size:16px}
 .site-picker-bar .site-picker-close{font-size:19px;line-height:1;width:30px;flex:none}
 .site-floating-picker .site-emoji-picker{border:0;background:transparent;padding:3px;max-height:calc(var(--site-picker-height,410px) - 48px);overflow:auto;display:block;box-sizing:border-box;width:100%;scrollbar-gutter:auto}
 .site-floating-picker .site-emoji-picker>strong{display:block;padding:8px 2px 5px;color:var(--desktop-accent)}
-.site-floating-picker em-emoji-picker{display:block;width:100%!important;max-width:100%;height:min(324px,calc(var(--site-picker-height,410px) - 54px));min-height:0;margin:0;--border-radius:3px}
+.site-floating-picker em-emoji-picker{display:block;width:100%!important;max-width:100%;height:100%!important;max-height:100%;min-height:0;margin:0;--border-radius:3px}
 .site-floating-picker .site-emoji-grid button{cursor:pointer;background:var(--desktop-inset);color:var(--desktop-ink);box-shadow:none}
 .site-floating-picker .site-emoji-grid button:hover{background:var(--desktop-hover)}
 html.mobile-site .site-picker-bar button{min-height:40px}
@@ -47,7 +47,7 @@ html.theme-halloween{--site-reaction-color:#d5d8e1;--site-reaction-edge:#646c82}
 :is(.local-playlist-heart,.jami-gallery-heart)[aria-pressed=true]{background:var(--desktop-hover)!important;border-radius:3px}
 .local-playlist-jamie-heart .site-icon{--site-reaction-color:var(--site-jamie-reaction)}
 .local-playlist-track-heart .site-icon,.local-playlist-jamie-heart .site-icon{width:11px;height:11px;flex-basis:11px}
-html.theme-pastel .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="pastel"] .site-floating-picker em-emoji-picker{--rgb-background:240,201,219;--rgb-color:78,88,106;--rgb-accent:72,107,153;--rgb-input:232,178,204;--border-radius:3px;--shadow:none}
+html.theme-pastel .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="pastel"] .site-floating-picker em-emoji-picker{--rgb-background:232,178,204;--rgb-color:65,76,96;--rgb-accent:66,97,139;--rgb-input:240,201,219;--rgb-input-border:196,137,166;--rgb-border:108,135,169;--border-radius:3px;--shadow:none;color-scheme:light}
 html.theme-default .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="animal-crossing"] .site-floating-picker em-emoji-picker{--rgb-background:45,59,50;--rgb-color:245,240,225;--rgb-accent:205,225,182;--rgb-input:58,75,65;--border-radius:3px;--shadow:none}
 html.theme-halloween .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="dark"] .site-floating-picker em-emoji-picker{--rgb-background:32,34,41;--rgb-color:242,242,245;--rgb-accent:181,186,200;--rgb-input:41,43,50;--border-radius:3px;--shadow:none}
 
@@ -70,18 +70,12 @@ html.jami-art-focus body> :not(.jami-art-lightbox-host):not(script):not(style):n
 html.jami-art-focus body> :not(.jami-art-lightbox-host):not(script):not(style):not(link) *{visibility:hidden!important;pointer-events:none!important}
 html.jami-art-focus .jami-art-lightbox-host{visibility:visible!important;pointer-events:auto}
 
-/* Single scroll area, independent category buttons, custom items stay available. */
-.site-floating-picker .site-independent-picker{display:flex;flex-direction:column;overflow:hidden;padding:4px;gap:4px;height:calc(var(--site-picker-height,410px) - 48px);max-height:calc(var(--site-picker-height,410px) - 48px)}
-.site-emoji-categories{display:flex;flex-wrap:wrap;gap:2px;align-items:center;flex:none}
-.site-emoji-categories button{flex:1 0 22px;max-width:36px;min-height:27px;box-sizing:border-box;padding:2px;border:1px solid transparent;background:transparent;color:var(--desktop-accent);font:inherit;font-size:17px;cursor:pointer;border-radius:3px}
-.site-emoji-categories button[aria-pressed=true],.site-emoji-categories button:hover{background:var(--desktop-inset);border-color:var(--desktop-divider);color:var(--desktop-accent)}
-.site-emoji-search-row{display:flex;gap:4px;align-items:center;flex:none}
-.site-emoji-search-row input,.site-emoji-search-row select{min-width:0;box-sizing:border-box;min-height:29px;padding:4px 6px;border:1px solid var(--desktop-divider);border-radius:3px;background:var(--desktop-inset);color:var(--desktop-ink);font:inherit}
-.site-emoji-search-row input{flex:1;width:0}
-.site-emoji-search-row select{flex:none;width:48px}
-.site-emoji-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 2px 3px 0;scrollbar-color:var(--desktop-line) var(--desktop-inset)}
-.site-emoji-scroll>strong{display:block;padding:4px 2px 6px;color:var(--desktop-accent);font-weight:500}
-.site-emoji-scroll .site-emoji-grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:3px}
-.site-emoji-scroll .site-emoji-grid button{min-width:0;min-height:34px!important;font-size:19px;padding:2px!important}
-.site-emoji-empty{padding:8px 2px;color:var(--desktop-muted)}
-@media(pointer:coarse){.site-emoji-categories button{min-height:32px}.site-emoji-search-row input{font-size:16px}.site-emoji-scroll .site-emoji-grid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}.site-emoji-scroll .site-emoji-grid button{min-height:42px!important}}
+
+/* Match chat: Emoji Mart owns its category navigation, search and scroller. */
+.site-floating-picker .site-native-picker{display:flex;flex-direction:column;overflow:hidden;padding:3px;height:calc(var(--site-picker-height,410px) - 48px);max-height:calc(var(--site-picker-height,410px) - 48px);min-height:0}
+.site-floating-picker .site-picker-custom-jump{margin-left:auto;color:var(--desktop-accent);font-size:12px}
+.site-picker-fallback{min-height:0;overflow:auto}
+.site-picker-fallback .site-native-custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:2px}
+.site-picker-fallback .site-native-custom-grid button{display:grid;place-items:center;background:transparent;color:var(--desktop-ink);border:0;border-radius:6px;padding:2px;min-height:28px;font-size:19px;cursor:pointer}
+.site-picker-fallback .site-native-custom-grid button:hover{background:var(--desktop-hover)}
+.site-picker-fallback .site-native-custom-heading{font-weight:500;color:var(--desktop-accent);padding:7px 2px}

@@ -26,72 +26,96 @@ function card(c){
  if(c.reply){const r=el('div',null,'site-comment-reply');r.append(el('strong','jamie replied:'),richText(el('div',null,'site-comment-text'),c.reply));if(c.reply_timestamp)r.append(el('time',date(c.reply_timestamp)));item.append(r)}
  return item;
 }
-let emojiData;
-function loadEmojiData(){return emojiData||=fetch('https://cdn.jsdelivr.net/npm/@emoji-mart/data@1.2.1').then(r=>{if(!r.ok)throw Error('emoji data unavailable');return r.json()}).catch(()=>{emojiData=null;return null})}
+let emojiLoader,emojiData;
+function loadEmoji(){
+ if(window.EmojiMart?.Picker)return Promise.resolve();
+ return emojiLoader||=(new Promise((resolve,reject)=>{
+   const script=el('script');script.src='https://cdn.jsdelivr.net/npm/emoji-mart@5.6.0/dist/browser.js';
+   script.onload=resolve;script.onerror=()=>{emojiLoader=null;reject(Error('emoji picker unavailable'))};document.head.append(script);
+ }));
+}
+function loadEmojiData(){return emojiData||=fetch('https://cdn.jsdelivr.net/npm/@emoji-mart/data@1.2.1').then(r=>{if(!r.ok)throw Error('emoji data unavailable');return r.json()}).catch(e=>{emojiData=null;throw e})}
 function icon(kind){const n=el('span',null,'site-icon site-icon-'+kind);n.setAttribute('aria-hidden','true');return n}
-const emojiCategories=[
- ['frequent','recent','◷'],['people','smileys & people','☺'],['nature','animals & nature','🐻'],
- ['foods','food & drink','🍎'],['activity','activities','⚽'],['places','travel & places','🚘'],
- ['objects','objects','💡'],['symbols','symbols','♫'],['flags','flags','⚑']
-];
 function picker(box,choose,{avatars=false}={}){
- // Each picker owns its state: no shared EmojiMart initialization or DOM replacement.
- box.replaceChildren();box.classList.add('site-emoji-picker','site-independent-picker');
- const nav=el('div',null,'site-emoji-categories');nav.setAttribute('aria-label','emoji categories');
- const search=el('input',null,'site-emoji-search');search.type='search';search.placeholder='search emojis...';search.setAttribute('aria-label','search emojis');
- const skin=el('select',null,'site-emoji-skin');skin.setAttribute('aria-label','skin tone');
- ['🟡','🏻','🏼','🏽','🏾','🏿'].forEach((v,i)=>{const opt=el('option',v);opt.value=String(i);skin.append(opt)});
- const toolbar=el('div',null,'site-emoji-search-row');toolbar.append(search,skin);
- const scroller=el('div',null,'site-emoji-scroll');box.append(nav,toolbar,scroller);
- const makeEntry=(value,name,keywords=[],skins=[])=>({value,name,keywords,skins});
- const customEntries=catalog.map(e=>makeEntry(':'+e.id+':',e.name,[e.id]));
- const pixelEntries=cats.map(v=>makeEntry(v,v.slice(4,-4)+' avatar',['pixel','cat','avatar']));
- let stored=[];try{stored=JSON.parse(get('site_recent_emojis')||'[]')}catch{}if(!Array.isArray(stored))stored=[];
- const groups=new Map(emojiCategories.map(([id,label])=>[id,{label,entries:[]}]));
- groups.get('frequent').entries=Array.from(new Set([...stored,...standard])).filter(v=>avatars||!cats.includes(v)).slice(0,28).map(v=>makeEntry(v,custom.get(v)?.name||v));
- groups.get('people').entries=standard.map(v=>makeEntry(v,v));
- if(avatars)groups.set('pixels',{label:'pixel avatars',entries:pixelEntries});
- groups.set('custom',{label:'custom emojis',entries:customEntries});
- const tabs=[...emojiCategories,...(avatars?[['pixels','pixel avatars','🐱']]:[]),['custom','custom emojis','✦']];
- let active='frequent';
- const buttons=new Map();
- function selectEntry(entry){
-   const value=entry.skins[Number(skin.value)]?.native||entry.value;
-   set('site_recent_emojis',JSON.stringify(Array.from(new Set([value,...stored])).slice(0,28)));
-   choose(value);
- }
- function render(){
-   const query=search.value.trim().toLowerCase(),entries=query?
-     Array.from(new Map([...groups.values()].flatMap(g=>g.entries).filter(e=>[e.value,e.name,...e.keywords].some(x=>String(x).toLowerCase().includes(query))).map(e=>[e.value,e])).values()):
-     groups.get(active)?.entries||[];
-   buttons.forEach((button,id)=>button.setAttribute('aria-pressed',String(!query&&id===active)));
-   scroller.replaceChildren();scroller.scrollTop=0;
-   scroller.append(el('strong',query?'search results':groups.get(active)?.label));
-   const grid=el('div',null,'site-emoji-grid');scroller.append(grid);
-   for(const entry of entries){
-     const value=entry.skins[Number(skin.value)]?.native||entry.value;
-     const b=el('button');b.type='button';b.title=entry.name;b.setAttribute('aria-label',entry.name);b.append(glyph(value,'comment-inline-emoji'));b.onclick=()=>selectEntry(entry);grid.append(b);
+ // Use the same native Emoji Mart picker and shadow-scroll custom section as chat.
+ box._disposePicker?.();box.replaceChildren();box.classList.add('site-emoji-picker','site-native-picker');
+ const entries=catalog.map(e=>({value:':'+e.id+':',id:e.id,name:e.name,src:e.src}));
+ const pixels=avatars?cats.map((v,i)=>({value:v,id:'site_pixel_'+i,name:v.slice(4,-4)+' avatar',src:'/avatars/'+v.slice(4)})):[];
+ const lookup=new Map([...entries,...pixels].map(e=>[e.id,e.value]));
+ const groups=[...(avatars?[{id:'site_pixels',name:'pixel avatars',emojis:pixels.map(e=>({id:e.id,name:e.name,keywords:['pixel','avatar','cat'],skins:[{src:e.src}]}))}]:[]),
+   {id:'custom',name:'custom',emojis:entries.map(e=>({id:e.id,name:e.name,keywords:[e.id,e.name],skins:[{src:e.src}]}))}];
+ function makeSection(label,list){
+   const section=el('section',null,'site-native-custom-section');
+   section.append(el('div',label,'site-native-custom-heading'));
+   const grid=el('div',null,'site-native-custom-grid');
+   for(const entry of list){
+     const button=el('button');button.type='button';button.title=entry.name;button.setAttribute('aria-label',entry.name);
+     button.append(glyph(entry.value,'comment-inline-emoji'));
+     button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();choose(entry.value)});
+     grid.append(button);
    }
-   if(!entries.length)scroller.append(el('div',query?'no matching emojis':'no emojis available','site-emoji-empty'));
+   section.append(grid);return section
  }
- for(const [id,label,symbol] of tabs){const b=el('button',symbol);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=()=>{active=id;search.value='';render()};buttons.set(id,b);nav.append(b)}
- search.addEventListener('input',render);skin.addEventListener('change',render);render();
- const generation=Symbol();box._emojiGeneration=generation;
- loadEmojiData().then(data=>{
-   if(!data||!box.isConnected||box._emojiGeneration!==generation)return;
-   for(const c of data.categories||[]){
-     if(!groups.has(c.id)||c.id==='frequent')continue;
-     const entries=c.emojis.map(id=>data.emojis[id]).filter(e=>e?.skins?.[0]?.native).map(e=>makeEntry(e.skins[0].native,e.name||e.id,[e.id,...(e.keywords||[])],e.skins));
-     if(entries.length)groups.get(c.id).entries=entries;
+ let disposed=false,frame=0,observer=null,host=null,section=null,root=null,searchInput=null;
+ box._disposePicker=()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();searchInput?.removeEventListener('input',schedule)};
+ function schedule(){if(!disposed&&!frame)frame=requestAnimationFrame(()=>{frame=0;inject()})}
+ function inject(){
+   if(disposed||!box.isConnected)return;
+   root=host?.shadowRoot;
+   const scroll=root?.querySelector('.scroll.flex-grow.padding-lr')||root?.querySelector('.scroll');
+   if(!scroll){schedule();return}
+   if(!observer){observer=new MutationObserver(schedule);observer.observe(root,{childList:true,subtree:true})}
+   if(!root.querySelector('style[data-site-native-custom]')){
+     const style=el('style');style.dataset.siteNativeCustom='1';
+     style.textContent=`
+       #root{width:100%;height:100%;max-height:100%;box-sizing:border-box}
+       .scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(var(--rgb-color),.30) transparent}
+       .scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:rgba(var(--rgb-color),.30);border-radius:6px}
+       .site-native-custom-section{padding:8px 0 10px;border-top:1px solid rgba(var(--rgb-color),.15)}
+       .site-native-custom-heading{margin-bottom:6px;font-size:13px;font-weight:500;color:rgb(var(--rgb-color))}
+       .site-native-custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:2px}
+       .site-native-custom-grid button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:2px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer;font-size:19px}
+       .site-native-custom-grid button:hover,.site-native-custom-grid button:focus-visible{background:rgba(var(--rgb-color),.12)}
+       .site-native-custom-grid img{width:22px;height:22px;object-fit:contain}
+     `;root.append(style);
    }
-   // Don't recreate the controls or remove custom groups when unicode data arrives.
-   if(search.value.trim()||!['frequent','pixels','custom'].includes(active))render();
+   const input=root.querySelector('input[type=search]')||root.querySelector('input');
+   if(searchInput!==input){searchInput?.removeEventListener('input',schedule);searchInput=input;searchInput?.addEventListener('input',schedule)}
+   const query=(input?.value||'').trim().toLowerCase(),match=e=>[e.name,e.id].some(v=>v.toLowerCase().includes(query));
+   // The chat picker supplies its custom list inside the native scroll area.
+   // Append it after the native categories (not above the Unicode emojis).
+   if(!section||section.dataset.query!==query){
+      section?.remove();section=el('div');section.dataset.siteNativeEntries='1';section.dataset.query=query;
+      const p=pixels.filter(match),c=entries.filter(match);
+      if(p.length)section.append(makeSection('pixel avatars',p));
+      if(c.length)section.append(makeSection('custom emojis',c));
+   }
+   // Native search/category rendering may replace the scroll contents. Restore
+   // the injected section only if it was actually removed.
+   if(section.parentNode!==scroll)scroll.append(section);
+ }
+ box._jumpCustom=()=>{
+   if(!root)return;const input=root.querySelector('input[type=search]')||root.querySelector('input');if(input?.value){input.value='';input.dispatchEvent(new Event('input',{bubbles:true,composed:true}))}
+   requestAnimationFrame(()=>{inject();if(section?.parentNode){const scroll=section.parentNode;scroll.scrollTop+=section.getBoundingClientRect().top-scroll.getBoundingClientRect().top}});
+ };
+ const fallback=el('div',null,'site-picker-fallback');
+ const fallbackGrid=el('div',null,'site-native-custom-grid');
+ standard.forEach(v=>{const b=el('button',v);b.type='button';b.onclick=()=>choose(v);fallbackGrid.append(b)});
+ fallback.append(fallbackGrid);
+ if(pixels.length)fallback.append(makeSection('pixel avatars',pixels));
+ fallback.append(makeSection('custom emojis',entries));box.append(fallback);
+ Promise.all([loadEmoji(),loadEmojiData()]).then(([,data])=>{
+   if(disposed||!box.isConnected)return;
+   // Same options as chat, no restrictive categories array, and a fixed-height
+   // native scroll area (no outer competing scrollbar).
+   host=new window.EmojiMart.Picker({data:()=>Promise.resolve(data),custom:groups,emojiSize:16,emojiButtonSize:26,perLine:Math.max(4,Math.min(10,Math.floor((box.clientWidth-26)/26))),theme:document.documentElement.classList.contains('theme-pastel')||document.documentElement.dataset.dashboardTheme==='pastel'?'light':'dark',previewPosition:'none',onEmojiSelect:e=>{const value=e.native||lookup.get(e.id);if(value)choose(value)}});
+   box.replaceChildren(host);schedule();
  }).catch(()=>{});
 }
 let floating=null,anchor=null,closeObserver=null,sizeObserver=null;
 function closePicker(restoreFocus=false){
  const p=floating,a=anchor;floating=null;anchor=null;closeObserver?.disconnect();closeObserver=null;sizeObserver?.disconnect();sizeObserver=null;
- if(a)a.setAttribute('aria-expanded','false');if(p){try{if(p.matches(':popover-open'))p.hidePopover()}catch{}p.remove()}
+ if(a)a.setAttribute('aria-expanded','false');if(p){p.querySelector('.site-native-picker')?._disposePicker?.();try{if(p.matches(':popover-open'))p.hidePopover()}catch{}p.remove()}
  if(restoreFocus&&a?.isConnected)(a._emojiReturnFocus||a).focus({preventScroll:true});
 }
 function positionPicker(){if(!floating||!anchor)return;if(!anchor.isConnected||!anchor.getClientRects().length){closePicker();return}
@@ -107,10 +131,10 @@ function openPicker(button,choose,{avatars=false}={}){
  const close=el('button','×','site-picker-close');close.type='button';close.setAttribute('aria-label','close emoji picker');close.onclick=()=>closePicker(true);
  function render(){picker(box,v=>{closePicker();choose(v);if(avatars&&button.isConnected)button.focus({preventScroll:true})},{avatars});positionPicker()}
  bar.append(el('strong',avatars?'choose avatar':'choose emoji'));
- bar.append(close);p.append(bar,box);document.body.append(p);button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',p.id);try{p.showPopover()}catch{p.removeAttribute('popover')};
+ const jump=el('button','custom','site-picker-custom-jump');jump.type='button';jump.title='jump to custom emojis';jump.onclick=()=>box._jumpCustom?.();bar.append(jump,close);p.append(bar,box);document.body.append(p);button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',p.id);try{p.showPopover()}catch{p.removeAttribute('popover')};
  render();positionPicker();if(window.ResizeObserver){sizeObserver=new ResizeObserver(positionPicker);sizeObserver.observe(p)}closeObserver=new MutationObserver(()=>{if(!anchor?.isConnected||!anchor.getClientRects().length)closePicker()});closeObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','style','class']});
 }
-document.addEventListener('pointerdown',e=>{if(floating&&!floating.contains(e.target)&&!anchor?.contains(e.target))closePicker()},true);
+document.addEventListener('pointerdown',e=>{const path=e.composedPath();if(floating&&!path.includes(floating)&&!path.includes(anchor))closePicker()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&floating){e.preventDefault();e.stopPropagation();closePicker(true)}},true);
 window.addEventListener('resize',positionPicker);window.visualViewport?.addEventListener('resize',positionPicker);window.visualViewport?.addEventListener('scroll',positionPicker);document.addEventListener('scroll',e=>{if(floating&&!floating.contains(e.target))positionPicker()},true);
 function attach(form,field){
