@@ -5122,10 +5122,11 @@ function jamiArtBindComments(wrap) {
     .then(comments => {
       if (requestId !== jamiArtCommentRequest || !section.isConnected) return;
       count.textContent = String(comments.length);
-      list.innerHTML = comments.length ? comments.map(comment => `<div class="jami-art-comment"><div class="jami-art-comment-name">${jamiArtEscape(comment.name)}</div><div class="jami-art-comment-text">${jamiArtEscape(comment.comment)}</div>${comment.reply ? `<div class="jami-art-comment-reply"><strong>jamie replied:</strong> ${jamiArtEscape(comment.reply)}</div>` : ''}${jamiArtNoteTime(comment.created_at) ? `<div class="jami-art-comment-time">${jamiArtNoteTime(comment.created_at)}</div>` : ''}</div>`).join('') : '';
+      list.replaceChildren(...comments.map(c=>window.JmeowComments.card(c)));
     })
     .catch(() => { if (section.isConnected) list.textContent = 'could not load notes'; });
-  section.querySelector('[data-jami-comment-form]')?.addEventListener('submit', async event => {
+  const commentForm=section.querySelector('[data-jami-comment-form]');window.JmeowComments.attach(commentForm,commentForm?.elements.comment);
+  commentForm?.addEventListener('submit', async event => {
     event.preventDefault();
     const form = event.currentTarget;
     const button = form.querySelector('button[type=submit]');
@@ -5136,7 +5137,7 @@ function jamiArtBindComments(wrap) {
     button.disabled = true;
     status.textContent = 'sending...';
     try {
-      const result = await fetch(jamiArtCommentApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ art_id: artId, name, comment, website: form.elements.website.value }) });
+      const result = await fetch(jamiArtCommentApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ art_id: artId, name, comment, avatar:window.JmeowComments.avatar(), website: form.elements.website.value }) });
       if (!result.ok) throw new Error('could not submit');
       form.elements.comment.value = '';
       status.textContent = 'sent for approval';
@@ -5532,6 +5533,7 @@ guestBookWindow.id = 'guestBookWindow';
  </div> 
  </div>`;
 document.body.appendChild(guestBookWindow);
+window.JmeowComments.attach(guestBookWindow.querySelector('#guestbookForm'),guestBookWindow.querySelector('#message'));
 
   guestBookWindow.setAttribute(
   "data-x",
@@ -5749,18 +5751,13 @@ lastGbSubmissionTime= now;
 const data = {
 name: name,
 comment: message,
+avatar: window.JmeowComments.avatar(),
 timestamp: new Date().toISOString(),
 };
 
 const url = `${API}/api/comments`;
 
-await fetch(url, {
-method: "POST",
-headers: {
-"Content-Type": "application/json",
-},
-body: JSON.stringify(data),
-});
+try {const result=await fetch(url, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!result.ok)throw Error("could not submit");}catch{lastGbSubmissionTime=0;alert("could not submit your comment");return;}
 
 document.getElementById("name").value = "";
 document.getElementById("message").value = "";
@@ -5857,66 +5854,8 @@ async function loadGuestbookComments() {
 
     container.innerHTML = '';
 
-    comments.forEach(entry => {
+    container.replaceChildren(...comments.map(entry=>window.JmeowComments.card(entry)));
 
-      const div = document.createElement('div');
-
-      div.className = 'gb-entry bg-pink-50 bg-opacity-[0.03] rounded p-3 mb-2 text-sm';
-
-div.innerHTML = `
-  <div class="gb-name theme-body text-xs mb-1 font-medium text-white text-blue-glow no-theme-glow break-all">
-    ${themeName === 'Pastel' ? pastelLetterText(entry.name || 'Anonymous', comments.indexOf(entry)) : (themeName === 'Halloween' ? halloweenLetterText(entry.name || 'Anonymous', comments.indexOf(entry)) : (entry.name || 'Anonymous'))}
-  </div>
-
-  <div class="gb-comment theme-body text-[0.60rem] mb-1 break-all">
-    ${entry.comment || ''}
-  </div>
-
- <div class="gb-timestamp theme-body text-[7px] text-right">
-  ${entry.timestamp
-    ? `${new Date(entry.timestamp).toLocaleDateString("en-GB")} ${new Date(entry.timestamp).toLocaleTimeString("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      })}`
-    : ""
-  }
-</div>
-
-  ${
-    entry.reply
-      ? `
-      <div class="gb-reply-divider border-b border-blue-100/20 my-3 opacity-60"></div>
-
-      <div class="gb-reply-note">
-      <div class="gb-reply-head mb-1 flex items-center gap-1 font-medium">
-  <span class="gb-name theme-body text-xs text-white text-blue-glow">${themeName === 'Pastel' ? pastelLetterText('jamie replied:', 0) : (themeName === 'Halloween' ? halloweenLetterText('jamie replied:', 2) : 'jamie replied:')}</span>
-</div>
-
-      <div class="gb-comment theme-body text-[0.60rem] mb-1 break-all">
-        ${entry.reply}
-      </div>
-<div class="gb-timestamp theme-body text-[7px] text-right">
-  ${
-    entry.reply_timestamp
-      ? `${new Date(entry.reply_timestamp).toLocaleDateString("en-GB")} ${new Date(entry.reply_timestamp).toLocaleTimeString("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        })}`
-      : ""
-  }
-</div>
-</div>
-      `
-      : ''
-  }
-`;
-
-      container.appendChild(div);
-
-    });
-    
     // Comments are already rendered with the active theme. Do not re-apply the
     // entire site theme here while the Guestbook window is open.
     fetchDiscordStatus();

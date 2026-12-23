@@ -3,7 +3,7 @@
   const B=window.JmeowBlog,dialog=document.getElementById('blogWindow'),mobile=document.getElementById('blogMobileButton');
   if(!dialog||!B)return;
   const list=dialog.querySelector('#blogList'),post=dialog.querySelector('#blogPost'),back=dialog.querySelector('#blogBack'),more=dialog.querySelector('#blogMore'),status=dialog.querySelector('#blogStatus');
-  let enabled=false,offset=0,sequence=0,refreshing=false;
+  let enabled=false,offset=0,sequence=0,refreshing=false,tagFilter='',lastMonth='',loadedPosts=[];const C=window.JmeowComments;
   function syncTerminal(){
     const row=document.querySelector('#buttonRow');
     if(!row?.querySelector('[onclick="toggleHomepageChat()"]'))return;
@@ -66,20 +66,36 @@
   post.addEventListener('focusout',hidePreview);
   dialog.querySelector('.blog-scroll').addEventListener('scroll',hidePreview,{passive:true});
   window.addEventListener('resize',hidePreview,{passive:true});
+  function tagButtons(tags){const row=B.el('div',undefined,'blog-tags');for(const tag of tags||[]){const b=B.el('button','# '+tag,'blog-tag');b.type='button';b.onclick=()=>{tagFilter=tag;loadList()};row.append(b);}return row;}
+  function month(value){return new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date(value)).toLowerCase();}
+  function makeCard(p){const card=B.el('article',undefined,'blog-card');const head=B.el('div',undefined,'blog-card-head');const d=new Date(p.created_at),parts=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/London'}).formatToParts(d),part=k=>parts.find(x=>x.type===k)?.value||'';
+    const date=B.el('span',undefined,'blog-date-ticket');date.append(B.el('b',part('day')),B.el('span',part('month').toLowerCase()+' · '+part('hour')+':'+part('minute')));head.append(date);if(p.first_entry)head.append(B.el('span','✦ first entry','blog-first-entry'));card.append(head);
+    const inner=B.el('div',undefined,'blog-card-inner');if(p.thumbnail){const img=B.el('img');img.alt='';img.loading='lazy';img.src=B.imageUrl(p.id,p.thumbnail);inner.append(img);}
+    const text=B.el('div',undefined,'blog-card-copy'),title=B.el('button',p.title,'blog-card-title');title.type='button';title.onclick=()=>showPost(p.id);text.append(title);if(p.custom_excerpt||p.excerpt)text.append(B.el('span',p.custom_excerpt||p.excerpt,'blog-excerpt'));inner.append(text);card.append(inner);
+    const footer=B.el('div',undefined,'blog-card-footer');footer.append(tagButtons(p.tags));const stats=B.el('span',undefined,'blog-stats');if(p.votes_enabled)stats.append(B.el('span','♡ '+p.votes));if(p.comments_enabled)stats.append(B.el('span','💬 '+p.comment_count));footer.append(stats);card.append(footer);return card;
+  }
+  async function postEngagement(p,seq){if(!C||(!p.comments_enabled&&!p.votes_enabled))return;
+    const section=B.el('section',undefined,'blog-engagement'),bar=B.el('div',undefined,'blog-engagement-bar');section.append(bar);post.append(section);
+    const endpoint='/api/blog/post/'+p.id,send=(path,data)=>B.request(endpoint+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(p.votes_enabled){const vote=B.el('button','♡ …','blog-vote');vote.type='button';vote.disabled=true;bar.append(vote);let active=false;
+      function update(data){active=data.active;vote.setAttribute('aria-pressed',String(active));vote.textContent=(active?'♥ ':'♡ ')+data.votes;vote.disabled=false;}
+      B.request(endpoint+'/vote?visitor='+encodeURIComponent(C.visitor)).then(update).catch(()=>{vote.textContent='upvotes unavailable'});
+      vote.onclick=async()=>{vote.disabled=true;try{update(await send('/vote',{visitor:C.visitor,active:!active}));}catch{vote.disabled=false;vote.title='could not update vote';}};
+    }
+    if(!p.comments_enabled)return;
+    const heading=B.el('strong','comments','blog-comments-title'),comments=B.el('div',undefined,'blog-comments-list'),form=B.el('form',undefined,'blog-comment-form'),name=B.el('input'),message=B.el('textarea'),submit=B.el('button','post comment'),note=B.el('p',undefined,'blog-comment-note'),honey=B.el('input');name.name='name';name.placeholder='your name';name.required=true;name.maxLength=40;message.name='comment';message.placeholder='leave a comment...';message.required=true;message.minLength=2;message.maxLength=500;honey.name='website';honey.hidden=true;honey.tabIndex=-1;submit.type='submit';note.setAttribute('role','status');form.append(name,message,honey,submit,note);C.attach(form,message);section.append(heading,comments,form);
+    async function refresh(){try{const data=await B.request(endpoint+'/comments');if(seq!==sequence)return;heading.textContent='comments ('+data.comments.length+')';comments.replaceChildren(...data.comments.map(C.card));}catch{comments.textContent='could not load comments';}}
+    form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;note.textContent='sending...';try{const data=await send('/comments',{name:name.value,comment:message.value,avatar:C.avatar(),website:honey.value});message.value='';note.textContent=data.status==='pending'?'sent for approval':'comment posted';await refresh();}catch(e){note.textContent=e.message;}finally{submit.disabled=false;}};
+    await refresh();
+  }
   function viewList(){hidePreview();post.hidden=true;list.hidden=false;back.hidden=true;}
   async function loadList(append=false){
     const seq=++sequence;viewList();status.textContent='loading...';more.hidden=true;
-    if(!append){offset=0;list.replaceChildren();}
+    if(!append){offset=0;lastMonth='';loadedPosts=[];list.replaceChildren();if(tagFilter){const clear=B.el('button','show all posts ×','blog-clear-tag');clear.type='button';clear.onclick=()=>{tagFilter='';loadList()};list.append(clear);}}
     try{
-      const data=await B.request('/api/blog?offset='+offset);if(seq!==sequence)return;
+      const data=await B.request('/api/blog?offset='+offset+'&tag='+encodeURIComponent(tagFilter));if(seq!==sequence)return;
       availability(data.enabled);if(!enabled)return;
-      for(const p of data.posts){
-        const card=B.el('button',undefined,'blog-card');card.type='button';
-        if(p.thumbnail){const img=B.el('img');img.alt='';img.loading='lazy';img.src=B.imageUrl(p.id,p.thumbnail);card.append(img);}
-        const text=B.el('span',undefined,'blog-card-copy');text.append(B.el('strong',p.title),B.el('small',B.date(p.created_at)));
-        if(p.excerpt)text.append(B.el('span',p.excerpt,'blog-excerpt'));
-        card.append(text);card.addEventListener('click',()=>showPost(p.id));list.append(card);
-      }
+      for(const p of data.posts){const m=month(p.created_at);if(lastMonth!==m){list.append(B.el('div',m,'blog-month'));lastMonth=m;}loadedPosts.push(p);list.append(makeCard(p));}
       offset+=data.posts.length;more.hidden=!data.more;status.textContent=offset?'':'no posts yet';
     }catch(e){if(seq===sequence)status.textContent=e.message;}
   }
@@ -88,7 +104,7 @@
     try{
       const p=await B.request('/api/blog/post/'+id);if(seq!==sequence||!enabled)return;
       const heading=B.el('h2',p.title),time=B.el('time',B.date(p.created_at));time.dateTime=p.created_at;
-      const body=B.el('div',undefined,'blog-content');B.style(body,p.font,p.size);B.style(heading,p.font,Math.min(28,p.size+4));B.render(body,p.content,asset=>B.imageUrl(id,asset));post.append(heading,time,body);status.textContent='';dialog.querySelector('.blog-scroll').scrollTop=0;
+      const body=B.el('div',undefined,'blog-content');B.style(body,p.font,p.size);B.style(heading,p.font,Math.min(28,p.size+4));B.render(body,p.content,asset=>B.imageUrl(id,asset));post.append(heading,time,tagButtons(p.tags),B.el('hr',undefined,'blog-rule'),body);const nav=B.el('div',undefined,'blog-post-nav');for(const [label,index] of [['← older post',p.older],['newer post →',p.newer]]){const b=B.el('button',label);b.type='button';b.disabled=!index;b.onclick=()=>showPost(index);nav.append(b)}post.append(nav);status.textContent='';dialog.querySelector('.blog-scroll').scrollTop=0;if(root.classList.contains('mobile-site'))dialog.scrollIntoView({block:'start'});postEngagement(p,seq);
     }catch(e){if(seq===sequence)status.textContent=e.message;}
   }
   // Same interact.js as the other desktop windows; phones stay in tab mode.
@@ -133,4 +149,5 @@
   window.addEventListener('focus',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
   setInterval(()=>{if(!document.hidden)check();},60000);check();
 })();
+
 

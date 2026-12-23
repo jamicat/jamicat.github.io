@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>dashboard</title>
 <link rel="stylesheet" href="dashboard.css?v=3">
-<link rel="stylesheet" href="/blog.css?v=5">
-<link rel="stylesheet" href="blog-admin.css?v=4">
+<link rel="stylesheet" href="/blog.css?v=6">
+<link rel="stylesheet" href="blog-admin.css?v=5"><link rel="stylesheet" href="/site-comments.css?v=1">
 </head>
 <body>
 <div class="shell">
@@ -175,12 +175,17 @@
 </section>
 <section class="panel" id="panelBlog" hidden>
 <div class="panel-top"><h2>blog</h2><div class="blog-admin-top"><label class="blog-enabled"><input type="checkbox" id="blogEnabled" disabled> enable blog</label><button type="button" id="blogAdminRefresh">refresh</button></div></div>
+<div class="blog-admin-options"><label><input type="checkbox" id="blogGlobalComments" checked> enable comments</label><label><input type="checkbox" id="blogGlobalVotes" checked> enable upvotes</label><label><input type="checkbox" id="blogApproval" checked> require comment approval</label><button type="button" id="blogSaveSettings">save settings</button></div>
+<details id="blogModeration"><summary>blog comments &amp; banned commenters</summary><button type="button" id="blogCommentsRefresh">refresh comments</button><div id="blogModerationList"></div></details>
 <p id="blogAdminStatus" class="status" role="status"></p>
 <div class="blog-admin-grid">
 <aside class="blog-admin-sidebar"><button type="button" id="blogNew">+ new post</button><div id="blogAdminList"></div><button type="button" id="blogAdminMore" hidden>more posts</button></aside>
 <form id="blogForm" class="blog-admin-editor" hidden>
 <h3 id="blogEditorHeading">new post</h3>
 <label>title<input id="blogTitle" required maxlength="160" placeholder="post title"></label>
+<label>tags (comma separated)<input id="blogTags" maxlength="250" placeholder="life, music, website"></label>
+<label>preview text (optional)<textarea id="blogExcerpt" maxlength="220" rows="2" placeholder="leave blank for an automatic preview"></textarea></label>
+<div class="blog-admin-options"><label><input type="checkbox" id="blogPostComments" checked> comments on this post</label><label><input type="checkbox" id="blogPostVotes" checked> upvotes on this post</label></div>
 <div class="blog-editor-options"><label><span id="blogFontLabel">post font</span><select id="blogFont"><option value="" hidden>choose font for selection</option><option value="fredoka">fredoka</option><option value="retro">nintendoh (retro)</option><option value="serif">storybook</option><option value="fink">fink</option><option value="dynapuff">dynapuff</option><option value="nunito">nunito</option><option value="sans">sans</option></select></label><label>text size<select id="blogSize"><option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="15">15px</option><option value="16" selected>16px</option><option value="17">17px</option><option value="18">18px</option><option value="19">19px</option><option value="20">20px</option><option value="21">21px</option><option value="22">22px</option><option value="23">23px</option><option value="24">24px</option><option value="25">25px</option><option value="26">26px</option><option value="27">27px</option><option value="28">28px</option></select></label></div>
 <label>thumbnail preview<input type="file" id="blogThumbFile" accept="image/png,image/jpeg,image/gif,image/webp"></label><div class="blog-thumb-row"><img id="blogThumbPreview" alt="thumbnail preview" hidden><button type="button" id="blogRemoveThumb" hidden>remove thumbnail</button></div>
 <div class="blog-toolbar" role="group" aria-label="format post"><button type="button" data-blog-command="bold" aria-label="bold"><b>b</b></button><button type="button" data-blog-command="italic" aria-label="italic"><i>i</i></button><button type="button" data-blog-command="underline" aria-label="underline"><u>u</u></button><div class="blog-align-buttons" role="group" aria-label="text alignment"><button type="button" data-blog-command="justifyLeft" title="align paragraph left" aria-label="align text left">left</button><button type="button" data-blog-command="justifyCenter" title="centre paragraph" aria-label="centre text">centre</button><button type="button" data-blog-command="justifyRight" title="align paragraph right" aria-label="align text right">right</button></div><button type="button" id="blogLink">link</button><button type="button" data-blog-command="unlink">unlink</button><button type="button" id="blogEmoji">emoji</button><button type="button" id="blogImage">+ image</button><button type="button" id="blogYoutube">+ youtube</button><input id="blogImageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden></div>
@@ -331,10 +336,8 @@ async function refreshArt(){
       const card=make('article',undefined,`art-entry ${c.status}`);
       const meta=make('div',undefined,'art-meta');
       meta.append(make('strong',artNames[c.art_id]||c.art_id,'name'),make('small',c.status,'muted'));
-      card.append(meta,make('div',c.name,'name'),make('div',c.comment,'content'));
-      if(c.reply)card.append(make('div',`jamie replied: ${c.reply}`,'reply'));
-      card.append(make('small',new Date(c.created_at).toLocaleString().toLowerCase(),'muted'));
-      const textarea=make('textarea');textarea.value=c.reply||'';textarea.maxLength=500;textarea.placeholder='write a reply...';card.append(textarea);
+      card.append(meta,window.JmeowComments.card(c));
+      const textarea=make('textarea');textarea.value=c.reply||'';textarea.maxLength=500;textarea.placeholder='write a reply...';card.append(textarea,window.JmeowComments.replyPicker(textarea));
       const actions=make('div',undefined,'actions');
       if(c.status==='pending')actions.append(actionButton('approve',c,'approve'));
       actions.append(actionButton('save reply',c,'reply',()=>textarea.value),actionButton('delete',c,'delete'));
@@ -545,16 +548,17 @@ document.getElementById('uploadRefresh').addEventListener('click',refreshUploads
 document.getElementById('artRefresh').addEventListener('click',refreshArt);
 document.getElementById('artFilter').addEventListener('change',refreshArt);
 </script>
-<script src="dashboard-tools.js?v=3"></script>
+<script src="dashboard-tools.js?v=4"></script>
 <script src="chat-admin.js?v=2"></script>
-<script src="/blog-common.js?v=4"></script>
-<script src="blog-admin.js?v=4"></script>
+<script src="/comment-emojis.js?v=1"></script><script src="/site-comments.js?v=1"></script><script src="/blog-common.js?v=5"></script>
+<script src="blog-admin.js?v=5"></script>
 <script>
 if(password){const credential=password;verify(credential).then(ok=>{if(password!==credential)return;if(ok)showDashboard();else{sessionStorage.removeItem(AUTH_KEY);password='';}}).catch(()=>{if(password===credential){sessionStorage.removeItem(AUTH_KEY);password='';}});}
 </script>
 <script src="theme-images.js?v=6"></script>
 </body>
 </html>
+
 
 
 
