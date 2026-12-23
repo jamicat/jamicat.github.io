@@ -4,6 +4,8 @@
   if(!B||!panel)return;
   const get=id=>document.getElementById(id), editor=get('blogEditor'),title=get('blogTitle'),font=get('blogFont'),size=get('blogSize'),toggle=get('blogEnabled'),status=get('blogAdminStatus'),list=get('blogAdminList'),thumb=get('blogThumbPreview'),form=get('blogForm'),save=get('blogSave'),more=get('blogAdminMore');
   const credential=()=>sessionStorage.getItem('jmeow_admin_key')||'';
+  let postFont='fredoka',selectedImage=null,fontRange=null;
+  const imageTools=get('blogImageTools'),imageSize=get('blogImageSize'),imageSizeValue=get('blogImageSizeValue'),fontLabel=get('blogFontLabel');
   let postId=null,thumbnail=null,range=null,dirty=false,busy=false,generation=0,listGeneration=0,offset=0,enabled=null,urls=new Map(),created=false;
   const req=(path,options={})=>B.request('/api/admin/blog'+path,{...options,headers:{Authorization:'Bearer '+credential(),...options.headers}});
   const send=(path,data)=>req(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
@@ -11,10 +13,19 @@
   function release(){for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();}
   function setBusy(value){busy=value;save.disabled=value;toggle.disabled=value||enabled===null;for(const button of panel.querySelectorAll('[data-blog-edit],#blogNew,#blogAdminMore'))button.disabled=value;}
   function mark(){dirty=true;}
+  function selectImage(img){
+    selectedImage?.classList.remove('blog-selected-image');selectedImage=img&&editor.contains(img)?img:null;
+    imageTools.hidden=!selectedImage;
+    if(selectedImage){selectedImage.classList.add('blog-selected-image');const width=Number(selectedImage.dataset.blogWidth)||Math.min(100,Math.max(25,Math.round(selectedImage.getBoundingClientRect().width/Math.max(1,editor.clientWidth-24)*100/5)*5));imageSize.value=String(width);imageSizeValue.textContent=width+'%';}
+  }
+  function fontUI(){const inline=range&&!range.collapsed&&editor.contains(range.commonAncestorContainer);fontLabel.textContent=inline?'selected text font':'post font';font.value=inline?'':postFont;}
+  editor.addEventListener('click',e=>{const img=e.target.closest('img[data-blog-image]');selectImage(img);});
+  imageSize.addEventListener('input',()=>{if(!selectedImage||!editor.contains(selectedImage))return;B.imageWidth(selectedImage,Number(imageSize.value));imageSizeValue.textContent=imageSize.value+'%';mark();});
+  get('blogRemoveImage').onclick=()=>{if(!selectedImage)return;selectedImage.remove();selectImage(null);range=null;mark();};
   function canLeave(){return !dirty||confirm('discard unsaved changes?');}
   function newPost(force=false){
     if(!force&&(busy||!canLeave()))return;
-    generation++;release();postId=crypto.randomUUID();thumbnail=null;range=null;dirty=false;created=false;title.value='';font.value='fredoka';size.value='16';editor.replaceChildren();thumb.hidden=true;thumb.removeAttribute('src');get('blogRemoveThumb').hidden=true;get('blogEditorHeading').textContent='new post';B.style(editor,font.value,size.value);form.hidden=false;
+    generation++;release();postId=crypto.randomUUID();thumbnail=null;range=null;fontRange=null;dirty=false;created=false;title.value='';postFont='fredoka';font.value=postFont;size.value='16';selectImage(null);editor.replaceChildren();fontUI();thumb.hidden=true;thumb.removeAttribute('src');get('blogRemoveThumb').hidden=true;get('blogEditorHeading').textContent='new post';B.style(editor,postFont,size.value);form.hidden=false;
   }
   async function resolveImage(id,owner=postId){
     if(urls.has(id))return urls.get(id);
@@ -50,17 +61,17 @@
     if(busy||!canLeave())return;const gen=++generation;setBusy(true);report('loading...');
     try{
       const p=await req('/post/'+id);if(gen!==generation)return;
-      release();postId=p.id;created=true;thumbnail=p.thumbnail||null;range=null;dirty=false;title.value=p.title;font.value=p.font;size.value=String(p.size);B.style(editor,font.value,size.value);B.render(editor,p.content,asset=>resolveImage(asset,p.id),true);await showThumb();if(gen!==generation)return;get('blogEditorHeading').textContent='edit post';form.hidden=false;report('');
+      release();postId=p.id;created=true;thumbnail=p.thumbnail||null;range=null;fontRange=null;dirty=false;title.value=p.title;postFont=p.font;font.value=postFont;size.value=String(p.size);selectImage(null);fontUI();B.style(editor,postFont,size.value);B.render(editor,p.content,asset=>resolveImage(asset,p.id),true);await showThumb();if(gen!==generation)return;get('blogEditorHeading').textContent='edit post';form.hidden=false;report('');
     }catch(e){if(gen===generation)report(e.message);}finally{if(gen===generation)setBusy(false);}
   }
   async function deletePost(id,name){
     if(busy||!confirm('delete “'+name+'”? this cannot be undone.'))return;const gen=generation;setBusy(true);
     try{await send('/delete',{id});if(gen!==generation)return;if(postId===id)newPost(true);report('post deleted');await refresh();}catch(e){report(e.message);}finally{setBusy(false);}
   }
-  function remember(){const sel=window.getSelection();if(sel?.rangeCount&&editor.contains(sel.anchorNode)&&editor.contains(sel.focusNode))range=sel.getRangeAt(0).cloneRange();}
+  function remember(){const sel=window.getSelection();if(sel?.rangeCount&&editor.contains(sel.anchorNode)&&editor.contains(sel.focusNode)){range=sel.getRangeAt(0).cloneRange();fontUI();}}
   function restore(){editor.focus();const sel=window.getSelection();if(range&&editor.contains(range.commonAncestorContainer)){sel.removeAllRanges();sel.addRange(range);}else{const r=document.createRange();r.selectNodeContents(editor);r.collapse(false);sel.removeAllRanges();sel.addRange(r);}}
   function command(cmd,value=null){restore();document.execCommand('styleWithCSS',false,false);document.execCommand(cmd,false,value);remember();mark();}
-  document.addEventListener('selectionchange',remember);editor.addEventListener('input',()=>{remember();mark();});
+  document.addEventListener('selectionchange',remember);editor.addEventListener('input',()=>{if(selectedImage&&!editor.contains(selectedImage))selectImage(null);remember();mark();});
   editor.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));mark();});
   editor.addEventListener('drop',e=>e.preventDefault());
   for(const button of panel.querySelectorAll('[data-blog-command]')){
@@ -85,7 +96,7 @@
       const data=new FormData();data.append('image',file);const result=await req('/upload/'+id,{method:'POST',body:data});if(gen!==generation)return;
       urls.set(result.id,URL.createObjectURL(file));
       if(asThumb){thumbnail=result.id;await showThumb();}
-      else {restore();const img=B.el('img');img.dataset.blogImage=result.id;img.src=urls.get(result.id);img.alt=file.name.replace(/\.[^.]+$/,'').slice(0,300);img.contentEditable='false';document.execCommand('insertHTML',false,img.outerHTML+'<br>');remember();}
+      else {restore();const img=B.el('img');img.dataset.blogImage=result.id;img.src=urls.get(result.id);img.alt=file.name.replace(/\.[^.]+$/,'').slice(0,300);img.contentEditable='false';document.execCommand('insertHTML',false,img.outerHTML+'<br>');remember();const added=Array.from(editor.querySelectorAll('img[data-blog-image]')).find(n=>n.dataset.blogImage===result.id);if(added)selectImage(added);}
       mark();report('image added; save the post to publish');
     }catch(e){if(gen===generation)report(e.message);}finally{if(gen===generation)setBusy(false);}
   }
@@ -93,17 +104,27 @@
   get('blogImageFile').onchange=e=>{upload(e.target.files[0],false);e.target.value='';};
   get('blogThumbFile').onchange=e=>{upload(e.target.files[0],true);e.target.value='';};
   get('blogRemoveThumb').onclick=()=>{if(busy)return;thumbnail=null;showThumb();mark();};
-  for(const n of [title,font,size])n.addEventListener('input',()=>{B.style(editor,font.value,size.value);mark();});
+  title.addEventListener('input',mark);title.addEventListener('focus',()=>{range=null;fontRange=null;fontUI();});
+  font.addEventListener('pointerdown',()=>{fontRange=range&&!range.collapsed?range.cloneRange():null;});
+  size.addEventListener('input',()=>{B.style(editor,postFont,size.value);mark();});
+  font.addEventListener('change',()=>{
+    const chosen=font.value;if(fontRange&&editor.contains(fontRange.commonAncestorContainer))range=fontRange;fontRange=null;if(!Object.hasOwn(B.fontFaces,chosen)){fontUI();return;}
+    if(range&&!range.collapsed&&editor.contains(range.commonAncestorContainer)){
+      // Explicitly restore the highlighted range after the native selector takes focus.
+      command('fontName',B.fontFaces[chosen]);fontUI();
+    }else{postFont=chosen;B.style(editor,postFont,size.value);fontUI();mark();}
+  });
   form.onsubmit=async e=>{
     e.preventDefault();if(busy)return;const gen=generation,content=B.serialize(editor);
     if(!title.value.trim()||(!editor.textContent.trim()&&!editor.querySelector('img'))){report('enter a title and post body');return;}
     setBusy(true);report('saving...');
-    try{await send('/save',{id:postId,title:title.value,font:font.value,size:Number(size.value),thumbnail,content});if(gen!==generation)return;created=true;dirty=false;get('blogEditorHeading').textContent='edit post';report(enabled?'post published':'post saved (blog hidden)');await refresh();}
+    try{await send('/save',{id:postId,title:title.value,font:postFont,size:Number(size.value),thumbnail,content});if(gen!==generation)return;created=true;dirty=false;get('blogEditorHeading').textContent='edit post';report(enabled?'post published':'post saved (blog hidden)');await refresh();}
     catch(e){if(gen===generation)report(e.message);}finally{if(gen===generation)setBusy(false);}
   };
   toggle.onchange=async()=>{const previous=enabled,gen=generation;setBusy(true);try{const res=await send('/settings',{enabled:toggle.checked});if(gen!==generation)return;enabled=res.enabled;toggle.checked=enabled;report(enabled?'blog enabled':'blog hidden; posts kept');}catch(e){toggle.checked=previous;report(e.message);}finally{if(gen===generation)setBusy(false);}};
   get('blogNew').onclick=()=>{newPost();report('');};more.onclick=()=>refresh(true);
   get('blogAdminRefresh').onclick=()=>refresh();
-  window.dashboardBlog={open:()=>refresh(),reset(){generation++;listGeneration++;release();postId=null;thumbnail=null;range=null;dirty=false;enabled=null;busy=false;editor.replaceChildren();title.value='';list.replaceChildren();form.hidden=true;emojiBox.hidden=true;report('');toggle.disabled=true;}};
+  window.dashboardBlog={open:()=>refresh(),reset(){generation++;listGeneration++;release();postId=null;thumbnail=null;range=null;fontRange=null;dirty=false;enabled=null;busy=false;selectImage(null);editor.replaceChildren();title.value='';list.replaceChildren();form.hidden=true;emojiBox.hidden=true;report('');toggle.disabled=true;}};
   window.addEventListener('beforeunload',e=>{if(dirty&&credential()){e.preventDefault();e.returnValue='';}});
 })();
+
