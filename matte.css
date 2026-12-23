@@ -30,7 +30,7 @@ html.theme-pastel {
     conic-gradient(from 315deg at 130px 30.91px, var(--desktop-heart-blue) 0deg 90deg, transparent 90deg),
     conic-gradient(from 315deg at 182px 30.91px, var(--desktop-heart-mint) 0deg 90deg, transparent 90deg);
   --desktop-dog-bg: #f5cce1;
-  --desktop-dog-ink: #4b6fb4;
+  --desktop-dog-ink: #42618b;
 }
 html.theme-halloween {
   --desktop-bg: #1b1d23;
@@ -51,7 +51,7 @@ html.theme-halloween {
     linear-gradient(-45deg, transparent 49.2%, var(--desktop-pattern) 49.5% 50.5%, transparent 50.8%),
     conic-gradient(from 45deg at 50% 50%, #20232a 0 25%, #252831 25% 50%, #20232a 50% 75%, #252831 75%);
   --desktop-dog-bg: #d0d3dd;
-  --desktop-dog-ink: #555c6d;
+  --desktop-dog-ink: #30323a;
 }
 html.theme-default {
   --desktop-bg: #28362f;
@@ -67,7 +67,7 @@ html.theme-default {
   --desktop-accent2: #efd3a2;
   --desktop-pattern: #58725d;
   --desktop-dog-bg: #dae5bf;
-  --desktop-dog-ink: #4c674f;
+  --desktop-dog-ink: #384b37;
   --desktop-tile-size: 40px 40px, 40px 40px, 40px 40px, 40px 40px, 80px 80px;
   --desktop-tile:
     radial-gradient(ellipse 2.8px 4.6px at 17px 14px, #68856b 95%, transparent 100%),
@@ -911,10 +911,14 @@ html.theme-pastel[data-chat-theme="original"] body :is(#chatWindow[data-chat-the
 }
 
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
-  right: max(29px, calc(env(safe-area-inset-right) + 11px));
-  bottom: max(43px, calc(env(safe-area-inset-bottom) + 25px));
-  width: 48px;
-  height: 48px;
+  position: relative;
+  inset: auto;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -928,8 +932,12 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigge
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger img {
   width: 48px;
   height: 48px;
+  flex: none;
   object-fit: contain;
   image-rendering: pixelated;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger[hidden] {
+  display: none;
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger:is(:hover,:focus-visible) {
   transform: translateY(-3px) rotate(-5deg);
@@ -942,12 +950,6 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigge
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger:focus-visible {
   outline: 1px solid var(--desktop-accent);
   outline-offset: -2px;
-}
-@media (max-width: 640px) {
-  html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
-    right: max(24px, calc(env(safe-area-inset-right) + 11px));
-    bottom: max(36px, calc(env(safe-area-inset-bottom) + 23px));
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger,
@@ -974,11 +976,14 @@ html:is(.theme-default,.theme-pastel) body #letterMakerTrigger .letter-mail-pink
 }
 html.theme-pastel body #letterMakerTrigger .letter-mail-blue {
   display: block;
-  filter: saturate(.8) brightness(1.08);
+  filter: saturate(.75) brightness(1.22);
 }
 html.theme-default body #letterMakerTrigger .letter-mail-green {
   display: block;
-  filter: saturate(.72);
+  filter: saturate(.72) brightness(1.18);
+}
+html.theme-halloween body #letterMakerTrigger .letter-mail-pink {
+  filter: grayscale(1) brightness(1.23);
 }
 
 html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-jamie-letter {
