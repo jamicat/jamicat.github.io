@@ -40,7 +40,7 @@ function picker(box,choose,{avatars=false}={}){
  const customGroups=[...(avatars?[{id:'site_pixels',name:'pixel avatars',emojis:cats.map((v,i)=>({id:'site_pixel_'+i,name:v.slice(4,-4),keywords:['pixel','avatar','cat'],skins:[{src:'/avatars/'+v.slice(4)}]}))}]:[]),{id:'site_custom',name:'custom emojis',emojis:catalog.map((e,i)=>({id:'site_custom_'+i,name:e.name,keywords:[e.id,e.name],skins:[{src:e.src}]}))}];
  const generation=Symbol();box._emojiGeneration=generation;
  Promise.all([loadEmoji(),loadEmojiData()]).then(([,data])=>{if(!box.isConnected||box._emojiGeneration!==generation||!data)return;
-   const options={data,custom:customGroups,categories:['frequent','people','nature','foods','activity','places','objects','symbols','flags',...customGroups.map(c=>c.id)],onEmojiSelect:e=>{if(e.native)choose(e.native);else if(e.id?.startsWith('site_pixel_')){const v=cats[Number(e.id.slice(11))];if(v)choose(v)}else if(e.id?.startsWith('site_custom_')){const v=catalog[Number(e.id.slice(12))];if(v)choose(':'+v.id+':')}},theme:document.documentElement.classList.contains('theme-pastel')||document.documentElement.dataset.dashboardTheme==='pastel'?'light':'dark',previewPosition:'none',maxFrequentRows:1,perLine:7};
+   const options={data,custom:customGroups,categories:['frequent','people','nature','foods','activity','places','objects','symbols','flags',...customGroups.map(c=>c.id)],onEmojiSelect:e=>{if(e.native)choose(e.native);else if(e.id?.startsWith('site_pixel_')){const v=cats[Number(e.id.slice(11))];if(v)choose(v)}else if(e.id?.startsWith('site_custom_')){const v=catalog[Number(e.id.slice(12))];if(v)choose(':'+v.id+':')}},theme:document.documentElement.classList.contains('theme-pastel')||document.documentElement.dataset.dashboardTheme==='pastel'?'light':'dark',previewPosition:'none',maxFrequentRows:1,dynamicWidth:true,perLine:7};
    const p=new window.EmojiMart.Picker(options);box.replaceChildren(p);
  }).catch(()=>{});
 }
@@ -48,21 +48,21 @@ let floating=null,anchor=null,closeObserver=null,sizeObserver=null;
 function closePicker(restoreFocus=false){
  const p=floating,a=anchor;floating=null;anchor=null;closeObserver?.disconnect();closeObserver=null;sizeObserver?.disconnect();sizeObserver=null;
  if(a)a.setAttribute('aria-expanded','false');if(p){try{if(p.matches(':popover-open'))p.hidePopover()}catch{}p.remove()}
- if(restoreFocus&&a?.isConnected)a.focus({preventScroll:true});
+ if(restoreFocus&&a?.isConnected)(a._emojiReturnFocus||a).focus({preventScroll:true});
 }
 function positionPicker(){if(!floating||!anchor)return;if(!anchor.isConnected||!anchor.getClientRects().length){closePicker();return}
  const r=anchor.getBoundingClientRect(),v=window.visualViewport,x=v?.offsetLeft||0,y=v?.offsetTop||0,w=v?.width||innerWidth,h=v?.height||innerHeight,pad=8;
- const width=Math.min(338,w-2*pad),height=Math.min(410,h-2*pad);floating.style.width=width+'px';floating.style.maxHeight=height+'px';
+ const width=Math.min(310,w-2*pad),height=Math.min(410,h-2*pad);floating.style.width=width+'px';floating.style.maxHeight=height+'px';floating.style.setProperty('--site-picker-height',height+'px');
  const actual=Math.min(floating.offsetHeight||height,height),bottom=y+h-pad;
  const top=r.bottom+actual+6<=bottom?r.bottom+6:r.top-actual-6>=y+pad?r.top-actual-6:Math.max(y+pad,Math.min(r.bottom+6,bottom-actual));
  floating.style.left=Math.max(x+pad,Math.min(r.left,x+w-width-pad))+'px';floating.style.top=top+'px';
 }
-function openPicker(button,choose,{avatars=false,field=null}={}){
+function openPicker(button,choose,{avatars=false}={}){
  if(anchor===button){closePicker(true);return}closePicker();anchor=button;
- const p=el('div',null,'site-floating-picker'),bar=el('div',null,'site-picker-bar'),box=el('div');p.setAttribute('role','dialog');p.setAttribute('aria-label',avatars?'choose an emoji or avatar':'choose an emoji');p.setAttribute('popover','manual');p.id='siteFloatingEmojiPicker';floating=p;
+ const p=el('div',null,'site-floating-picker'),bar=el('div',null,'site-picker-bar'),box=el('div');p.setAttribute('role','dialog');p.setAttribute('aria-label',avatars?'choose avatar':'choose an emoji');p.setAttribute('popover','manual');p.id='siteFloatingEmojiPicker';floating=p;
  const close=el('button','×','site-picker-close');close.type='button';close.setAttribute('aria-label','close emoji picker');close.onclick=()=>closePicker(true);
- let mode='avatar';function render(){picker(box,v=>{const current=mode;closePicker();if(avatars&&current==='message'&&field){field.setRangeText(v,field.selectionStart??field.value.length,field.selectionEnd??field.value.length,'end');field.focus()}else{choose(v);if(avatars&&button.isConnected)button.focus({preventScroll:true})}},{avatars:avatars&&mode==='avatar'});positionPicker()}
- if(avatars&&field){const modes=el('div',null,'site-picker-modes');for(const [key,label] of [['avatar','avatar'],['message','comment emoji']]){const b=el('button',label);b.type='button';b.setAttribute('aria-pressed',String(key===mode));b.onclick=()=>{mode=key;for(const child of modes.children)child.setAttribute('aria-pressed',String(child===b));render()};modes.append(b)}bar.append(modes)}else bar.append(el('strong','choose emoji'));
+ function render(){picker(box,v=>{closePicker();choose(v);if(avatars&&button.isConnected)button.focus({preventScroll:true})},{avatars});positionPicker()}
+ bar.append(el('strong',avatars?'choose avatar':'choose emoji'));
  bar.append(close);p.append(bar,box);document.body.append(p);button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',p.id);try{p.showPopover()}catch{p.removeAttribute('popover')};
  render();positionPicker();if(window.ResizeObserver){sizeObserver=new ResizeObserver(positionPicker);sizeObserver.observe(p)}closeObserver=new MutationObserver(()=>{if(!anchor?.isConnected||!anchor.getClientRects().length)closePicker()});closeObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','style','class']});
 }
@@ -74,10 +74,18 @@ function attach(form,field){
  const name=form.elements.name;if(name){name.maxLength=40;if(!name.value)name.value=get('site_comment_name')||get('chat_name');name.addEventListener('change',()=>set('site_comment_name',name.value.trim()))}
  if(field)field.maxLength=500;
  const wrap=el('div',null,'site-comment-name-row'),avatar=el('button');avatar.type='button';avatar.className='site-avatar-select';avatar.setAttribute('aria-label','choose avatar');avatar.setAttribute('aria-expanded','false');avatar.setAttribute('aria-haspopup','dialog');avatar.append(glyph(avatarValue));if(name){name.before(wrap);wrap.append(avatar,name)}else{form.prepend(wrap);wrap.append(avatar)}
- avatar.onclick=()=>openPicker(avatar,v=>{avatarValue=v;set('site_comment_avatar',v);document.querySelectorAll('.site-avatar-select').forEach(b=>b.replaceChildren(glyph(v)))},{avatars:true,field});
+ avatar.onclick=()=>openPicker(avatar,v=>{avatarValue=v;set('site_comment_avatar',v);document.querySelectorAll('.site-avatar-select').forEach(b=>b.replaceChildren(glyph(v)))},{avatars:true});
+ if(field){const next=field.nextSibling;const holder=replyPicker(field);form.insertBefore(holder,next?.parentNode===form?next:null);}
  form.addEventListener('submit',()=>{if(name)set('site_comment_name',name.value.trim());closePicker()},true);
 }
-function replyPicker(field){const wrap=el('div',null,'site-reply-picker'),button=el('button','☺ emoji');button.type='button';button.setAttribute('aria-haspopup','dialog');button.onclick=()=>openPicker(button,v=>{field.setRangeText(v,field.selectionStart??field.value.length,field.selectionEnd??field.value.length,'end');field.focus()});wrap.append(button);return wrap;}
+function replyPicker(field){
+ const wrap=el('div',null,'site-comment-content-row'),button=el('button','☺︎','site-comment-emoji-button');
+ button.type='button';button.setAttribute('aria-label','insert emoji');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
+ // Keep the caret and selection when the pointer activates the button.
+ button._emojiReturnFocus=field;button.addEventListener('mousedown',e=>e.preventDefault());
+ button.onclick=()=>openPicker(button,v=>{field.setRangeText(v,field.selectionStart??field.value.length,field.selectionEnd??field.value.length,'end');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()});
+ wrap.append(field,button);return wrap;
+}
 let visitor=get('blog_visitor');if(!/^[a-f0-9-]{36}$/.test(visitor)){visitor=crypto.randomUUID();set('blog_visitor',visitor)}
 window.JmeowComments={el,glyph,richText,card,picker,openPicker,closePicker,icon,replyPicker,attach,avatar:()=>avatarValue,visitor,date};
 })();

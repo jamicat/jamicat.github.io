@@ -28,7 +28,7 @@ function render(id,comments,pending){
   else{
    if(comment.reply){button('delete reply',()=>{if(confirm('delete this reply?'))request('reply','');},true);}
    const form=make('div',undefined,'reply-form'),input=make('textarea');input.value=comment.reply||'';input.placeholder='write a reply…';input.setAttribute('aria-label','reply');form.hidden=true;
-   const send=make('button','send reply');send.type='button';send.addEventListener('click',()=>{if(input.value.trim())request('reply',input.value.trim());});form.append(input,window.JmeowComments.replyPicker(input),send);
+   const send=make('button','send reply');send.type='button';send.addEventListener('click',()=>{if(input.value.trim())request('reply',input.value.trim());});form.append(window.JmeowComments.replyPicker(input),send);
    button('reply',()=>{form.hidden=!form.hidden;if(!form.hidden)input.focus();});entry.append(form);
   }
   button('delete',()=>{if(confirm('delete this guestbook comment?'))request(pending?'deletePending':'delete');},true);entry.append(actions);container.append(entry);

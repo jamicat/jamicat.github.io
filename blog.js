@@ -74,7 +74,7 @@
     const inner=B.el('div',undefined,'blog-card-inner');if(p.thumbnail){const img=B.el('img');img.alt='';img.loading='lazy';img.src=B.imageUrl(p.id,p.thumbnail);inner.append(img);}
     const text=B.el('div',undefined,'blog-card-copy'),meta=B.el('div',undefined,'blog-card-meta');
     const d=new Date(p.created_at),parts=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/London'}).formatToParts(d),part=k=>parts.find(x=>x.type===k)?.value||'';
-    const date=B.el('span',undefined,'blog-date-ticket');date.append(B.el('b',part('day')),B.el('span',part('month').toLowerCase()+' · '+part('hour')+':'+part('minute')));meta.append(date);if(p.first_entry)meta.append(B.el('span','✦ first entry','blog-first-entry'));text.append(meta);
+    const date=B.el('span',undefined,'blog-date-ticket');date.append(B.el('b',part('day')),B.el('span',part('month').toLowerCase()+' · '+part('hour')+':'+part('minute')));meta.append(date);text.append(meta);
     const line=B.el('div',undefined,'blog-card-title-row'),title=B.el('strong',p.title,'blog-card-title'),stats=B.el('span',undefined,'blog-stats');
     if(p.votes_enabled)stats.append(reaction('heart',p.votes));if(p.comments_enabled)stats.append(reaction('comment',p.comment_count));
     line.append(title);if(stats.childNodes.length)line.append(stats);text.append(line);
