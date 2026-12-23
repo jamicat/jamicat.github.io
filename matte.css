@@ -1220,7 +1220,7 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow
   color: var(--desktop-title-second) !important;
   text-shadow: 1px 1px 0 var(--desktop-title-shadow) !important;
 }
-html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow #localPlaylistCat :is(.local-playlist-cat-face,.local-playlist-cat-ear) {
+html:is(.theme-pastel,.theme-halloween,.theme-default) body #localPlaylistWindow #localPlaylistCat :is(.local-playlist-cat-face,.local-playlist-cat-ear,.local-playlist-cat-fur) {
   color: var(--desktop-title-first) !important;
   text-shadow: 1px 1px 0 var(--desktop-title-shadow) !important;
 }
