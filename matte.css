@@ -30,7 +30,7 @@ html.theme-pastel {
     conic-gradient(from 315deg at 130px 30.91px, var(--desktop-heart-blue) 0deg 90deg, transparent 90deg),
     conic-gradient(from 315deg at 182px 30.91px, var(--desktop-heart-mint) 0deg 90deg, transparent 90deg);
   --desktop-dog-bg: #f5cce1;
-  --desktop-dog-ink: #42618b;
+  --desktop-dog-ink: #4b6fb4;
 }
 html.theme-halloween {
   --desktop-bg: #1b1d23;
@@ -51,7 +51,7 @@ html.theme-halloween {
     linear-gradient(-45deg, transparent 49.2%, var(--desktop-pattern) 49.5% 50.5%, transparent 50.8%),
     conic-gradient(from 45deg at 50% 50%, #20232a 0 25%, #252831 25% 50%, #20232a 50% 75%, #252831 75%);
   --desktop-dog-bg: #d0d3dd;
-  --desktop-dog-ink: #30323a;
+  --desktop-dog-ink: #555c6d;
 }
 html.theme-default {
   --desktop-bg: #28362f;
@@ -67,7 +67,7 @@ html.theme-default {
   --desktop-accent2: #efd3a2;
   --desktop-pattern: #58725d;
   --desktop-dog-bg: #dae5bf;
-  --desktop-dog-ink: #384b37;
+  --desktop-dog-ink: #4c674f;
   --desktop-tile-size: 40px 40px, 40px 40px, 40px 40px, 40px 40px, 80px 80px;
   --desktop-tile:
     radial-gradient(ellipse 2.8px 4.6px at 17px 14px, #68856b 95%, transparent 100%),
