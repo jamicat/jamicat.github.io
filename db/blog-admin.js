@@ -1,0 +1,109 @@
+(() => {
+  'use strict';
+  const B=window.JmeowBlog, panel=document.getElementById('panelBlog');
+  if(!B||!panel)return;
+  const get=id=>document.getElementById(id), editor=get('blogEditor'),title=get('blogTitle'),font=get('blogFont'),size=get('blogSize'),toggle=get('blogEnabled'),status=get('blogAdminStatus'),list=get('blogAdminList'),thumb=get('blogThumbPreview'),form=get('blogForm'),save=get('blogSave'),more=get('blogAdminMore');
+  const credential=()=>sessionStorage.getItem('jmeow_admin_key')||'';
+  let postId=null,thumbnail=null,range=null,dirty=false,busy=false,generation=0,listGeneration=0,offset=0,enabled=null,urls=new Map(),created=false;
+  const req=(path,options={})=>B.request('/api/admin/blog'+path,{...options,headers:{Authorization:'Bearer '+credential(),...options.headers}});
+  const send=(path,data)=>req(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  function report(text){status.textContent=text;}
+  function release(){for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();}
+  function setBusy(value){busy=value;save.disabled=value;toggle.disabled=value||enabled===null;for(const button of panel.querySelectorAll('[data-blog-edit],#blogNew,#blogAdminMore'))button.disabled=value;}
+  function mark(){dirty=true;}
+  function canLeave(){return !dirty||confirm('discard unsaved changes?');}
+  function newPost(force=false){
+    if(!force&&(busy||!canLeave()))return;
+    generation++;release();postId=crypto.randomUUID();thumbnail=null;range=null;dirty=false;created=false;title.value='';font.value='fredoka';size.value='16';editor.replaceChildren();thumb.hidden=true;thumb.removeAttribute('src');get('blogRemoveThumb').hidden=true;get('blogEditorHeading').textContent='new post';B.style(editor,font.value,size.value);form.hidden=false;
+  }
+  async function resolveImage(id,owner=postId){
+    if(urls.has(id))return urls.get(id);
+    const gen=generation, res=await fetch(B.imageUrl(owner,id,true),{headers:{Authorization:'Bearer '+credential()},cache:'no-store'});
+    if(!res.ok)throw Error('image unavailable');
+    const blob=await res.blob();if(gen!==generation)return '';
+    const url=URL.createObjectURL(blob);if(urls.has(id)){URL.revokeObjectURL(url);return urls.get(id);}urls.set(id,url);return url;
+  }
+  async function showThumb(){
+    const gen=generation,id=thumbnail;
+    thumb.hidden=!id;get('blogRemoveThumb').hidden=!id;
+    if(!id){thumb.removeAttribute('src');return;}
+    const src=await resolveImage(id).catch(()=>null);
+    if(gen===generation&&thumbnail===id&&src)thumb.src=src;
+  }
+  async function refresh(append=false){
+    if(!credential())return;const seq=++listGeneration;if(!append){offset=0;list.replaceChildren();}
+    toggle.disabled=true;more.hidden=true;
+    try{
+      const data=await req('?offset='+offset);if(seq!==listGeneration||!credential())return;
+      enabled=data.enabled===true;toggle.checked=enabled;toggle.disabled=busy;
+      for(const p of data.posts){
+        const row=B.el('div',undefined,'blog-admin-row');const info=B.el('div');info.append(B.el('strong',p.title),B.el('small',B.date(p.created_at)));const actions=B.el('div',undefined,'actions');
+        const edit=B.el('button','edit'),del=B.el('button','delete','danger-button');edit.type=del.type='button';edit.dataset.blogEdit=del.dataset.blogEdit='';edit.disabled=del.disabled=busy;
+        edit.onclick=()=>openPost(p.id);del.onclick=()=>deletePost(p.id,p.title);actions.append(edit,del);row.append(info,actions);list.append(row);
+      }
+      offset+=data.posts.length;more.hidden=!data.more;
+      if(!offset)list.append(B.el('p','no posts yet','muted'));
+      if(!postId)newPost(true);
+    }catch(e){if(seq===listGeneration)report(e.message);}
+  }
+  async function openPost(id){
+    if(busy||!canLeave())return;const gen=++generation;setBusy(true);report('loading...');
+    try{
+      const p=await req('/post/'+id);if(gen!==generation)return;
+      release();postId=p.id;created=true;thumbnail=p.thumbnail||null;range=null;dirty=false;title.value=p.title;font.value=p.font;size.value=String(p.size);B.style(editor,font.value,size.value);B.render(editor,p.content,asset=>resolveImage(asset,p.id),true);await showThumb();if(gen!==generation)return;get('blogEditorHeading').textContent='edit post';form.hidden=false;report('');
+    }catch(e){if(gen===generation)report(e.message);}finally{if(gen===generation)setBusy(false);}
+  }
+  async function deletePost(id,name){
+    if(busy||!confirm('delete “'+name+'”? this cannot be undone.'))return;const gen=generation;setBusy(true);
+    try{await send('/delete',{id});if(gen!==generation)return;if(postId===id)newPost(true);report('post deleted');await refresh();}catch(e){report(e.message);}finally{setBusy(false);}
+  }
+  function remember(){const sel=window.getSelection();if(sel?.rangeCount&&editor.contains(sel.anchorNode)&&editor.contains(sel.focusNode))range=sel.getRangeAt(0).cloneRange();}
+  function restore(){editor.focus();const sel=window.getSelection();if(range&&editor.contains(range.commonAncestorContainer)){sel.removeAllRanges();sel.addRange(range);}else{const r=document.createRange();r.selectNodeContents(editor);r.collapse(false);sel.removeAllRanges();sel.addRange(r);}}
+  function command(cmd,value=null){restore();document.execCommand('styleWithCSS',false,false);document.execCommand(cmd,false,value);remember();mark();}
+  document.addEventListener('selectionchange',remember);editor.addEventListener('input',()=>{remember();mark();});
+  editor.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));mark();});
+  editor.addEventListener('drop',e=>e.preventDefault());
+  for(const button of panel.querySelectorAll('[data-blog-command]')){
+    button.addEventListener('mousedown',e=>e.preventDefault());button.onclick=()=>command(button.dataset.blogCommand);
+  }
+  get('blogLink').addEventListener('mousedown',e=>e.preventDefault());get('blogLink').onclick=()=>{remember();const raw=prompt('link url (https:// or mailto:)');if(raw===null)return;const href=B.safeLink(raw);if(!href){report('enter a valid link');return;}restore();if(window.getSelection().isCollapsed){const a=B.el('a',href);a.href=href;document.execCommand('insertHTML',false,a.outerHTML);remember();mark();}else command('createLink',href);};
+  const emojiBox=get('blogEmojiBox');get('blogEmoji').addEventListener('mousedown',e=>e.preventDefault());get('blogEmoji').onclick=async()=>{
+    if(!emojiBox.hidden){emojiBox.hidden=true;return;}remember();emojiBox.hidden=false;
+    if(emojiBox.childNodes.length)return;
+    function insert(emoji){command('insertText',emoji);emojiBox.hidden=true;}
+    const fallback=()=>{emojiBox.replaceChildren();for(const emoji of ['❤️','✨','🌸','🐱','🐾','😊','😭','😂','🥺','💖','🌙','⭐','🍓','🎵','💌','🫶']){const b=B.el('button',emoji);b.type='button';b.onclick=()=>insert(emoji);emojiBox.append(b);}};
+    try{
+      if(!window.EmojiMart){await new Promise((ok,fail)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/emoji-mart@5.6.0/dist/browser.js';script.onload=ok;script.onerror=fail;document.head.append(script);});}
+      if(!window.EmojiMart?.Picker)throw Error('picker unavailable');
+      emojiBox.append(new window.EmojiMart.Picker({onEmojiSelect:e=>insert(e.native),theme:document.documentElement.dataset.dashboardTheme==='pastel'?'light':'dark',previewPosition:'none',maxFrequentRows:2}));
+    }catch{fallback();}
+  };
+  async function upload(file,asThumb){
+    if(!file||busy)return;if(file.size>8000000){report('image must be under 8 mb');return;}
+    const gen=generation,id=postId;setBusy(true);report('uploading...');
+    try{
+      const data=new FormData();data.append('image',file);const result=await req('/upload/'+id,{method:'POST',body:data});if(gen!==generation)return;
+      urls.set(result.id,URL.createObjectURL(file));
+      if(asThumb){thumbnail=result.id;await showThumb();}
+      else {restore();const img=B.el('img');img.dataset.blogImage=result.id;img.src=urls.get(result.id);img.alt=file.name.replace(/\.[^.]+$/,'').slice(0,300);img.contentEditable='false';document.execCommand('insertHTML',false,img.outerHTML+'<br>');remember();}
+      mark();report('image added; save the post to publish');
+    }catch(e){if(gen===generation)report(e.message);}finally{if(gen===generation)setBusy(false);}
+  }
+  get('blogImage').addEventListener('mousedown',e=>e.preventDefault());get('blogImage').onclick=()=>{remember();get('blogImageFile').click();};
+  get('blogImageFile').onchange=e=>{upload(e.target.files[0],false);e.target.value='';};
+  get('blogThumbFile').onchange=e=>{upload(e.target.files[0],true);e.target.value='';};
+  get('blogRemoveThumb').onclick=()=>{if(busy)return;thumbnail=null;showThumb();mark();};
+  for(const n of [title,font,size])n.addEventListener('input',()=>{B.style(editor,font.value,size.value);mark();});
+  form.onsubmit=async e=>{
+    e.preventDefault();if(busy)return;const gen=generation,content=B.serialize(editor);
+    if(!title.value.trim()||(!editor.textContent.trim()&&!editor.querySelector('img'))){report('enter a title and post body');return;}
+    setBusy(true);report('saving...');
+    try{await send('/save',{id:postId,title:title.value,font:font.value,size:Number(size.value),thumbnail,content});if(gen!==generation)return;created=true;dirty=false;get('blogEditorHeading').textContent='edit post';report(enabled?'post published':'post saved (blog hidden)');await refresh();}
+    catch(e){if(gen===generation)report(e.message);}finally{if(gen===generation)setBusy(false);}
+  };
+  toggle.onchange=async()=>{const previous=enabled,gen=generation;setBusy(true);try{const res=await send('/settings',{enabled:toggle.checked});if(gen!==generation)return;enabled=res.enabled;toggle.checked=enabled;report(enabled?'blog enabled':'blog hidden; posts kept');}catch(e){toggle.checked=previous;report(e.message);}finally{if(gen===generation)setBusy(false);}};
+  get('blogNew').onclick=()=>{newPost();report('');};more.onclick=()=>refresh(true);
+  get('blogAdminRefresh').onclick=()=>refresh();
+  window.dashboardBlog={open:()=>refresh(),reset(){generation++;listGeneration++;release();postId=null;thumbnail=null;range=null;dirty=false;enabled=null;busy=false;editor.replaceChildren();title.value='';list.replaceChildren();form.hidden=true;emojiBox.hidden=true;report('');toggle.disabled=true;}};
+  window.addEventListener('beforeunload',e=>{if(dirty&&credential()){e.preventDefault();e.returnValue='';}});
+})();
