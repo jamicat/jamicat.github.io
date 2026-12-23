@@ -76,3 +76,14 @@ html:not(.mobile-site) #blogWindow .blog-scroll{padding-bottom:20px}
 #blogWindow #blogClose:hover{color:var(--desktop-accent2);background:transparent;border:0}
 #blogWindow #blogClose:focus-visible{outline:1px solid var(--desktop-accent);outline-offset:3px}
 html.mobile-site #blogWindow #blogClose{width:44px;height:44px;min-height:44px}
+
+
+/* Preset video widths are upper bounds. Narrow readers still get usable controls. */
+.blog-content .blog-video{box-sizing:border-box;width:var(--blog-video-width,480px);max-width:100%;margin:.75em auto;min-width:0}
+.blog-content .blog-video[data-blog-align="left"]{margin-left:0;margin-right:auto}
+.blog-content .blog-video[data-blog-align="right"]{margin-left:auto;margin-right:0}
+.blog-content .blog-video-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;background:#14161b;margin:0;overflow:hidden;border-radius:3px}
+.blog-content .blog-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.blog-content .blog-video-link{display:block;width:fit-content;font-size:.8em;margin-top:4px;opacity:.82}
+.blog-content .blog-video-frame img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0;border-radius:0}
+.blog-video-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:#24252bcf;border-radius:4px;padding:6px 10px;white-space:nowrap}
