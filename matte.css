@@ -651,12 +651,13 @@ html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: repeating-linear-gradient(135deg,
-      var(--desktop-pattern) 16px 52.7696px,
-      var(--desktop-heart-lilac) 52.7696px 89.5392px,
-      var(--desktop-heart-blue) 89.5392px 126.3088px,
-      var(--desktop-heart-mint) 126.3088px 163.0784px);
-    background-size: 208px 208px;
+    /* Shift the four-colour sequence two places per row: no adjacent matches. */
+    background-image: repeating-linear-gradient(153.434949deg,
+      var(--desktop-pattern) 23.255107px 46.510214px,
+      var(--desktop-heart-lilac) 46.510214px 69.765321px,
+      var(--desktop-heart-blue) 69.765321px 93.020428px,
+      var(--desktop-heart-mint) 93.020428px 116.275535px);
+    background-size: 208px 104px;
     mask-image:
       radial-gradient(circle 4.2px at 23.03px 22px, #000 95%, transparent 100%),
       radial-gradient(circle 4.2px at 28.97px 22px, #000 95%, transparent 100%),
