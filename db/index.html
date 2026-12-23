@@ -15,8 +15,8 @@
 <section class="login" id="login"><h2><span>log </span><span class="heading-second">in</span></h2><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="admin password" required><button type="submit">unlock</button></form><p id="loginStatus" role="status"></p></section>
 <section class="dashboard" id="dashboard" hidden>
 <nav class="tabs" aria-label="admin sections"><button class="tab active" type="button" data-panel="guestbook"><strong>guestbook</strong></button><button class="tab" type="button" data-panel="playlist"><strong>playlist</strong></button><button class="tab" type="button" data-panel="letters"><strong>letters</strong></button><button class="tab" type="button" data-panel="chat"><strong>chat</strong></button><button class="tab" type="button" data-panel="art"><strong>art comments</strong></button><button class="tab" type="button" data-panel="uploads"><strong>art uploads</strong></button><button class="tab" type="button" data-panel="appearance"><strong>site appearance</strong></button><button class="tab" type="button" data-panel="blog"><strong>blog</strong></button></nav>
-<section class="panel" id="panelGuestbook"><div class="panel-top"><h2><span>guest</span><span class="heading-second">book</span></h2><button type="button" data-reload="guestbook">refresh</button></div><p id="guestbookStatus" role="status" class="status"></p><div class="guestbook-grid"><section><h3><span>pend</span><span class="heading-second">ing</span> <span id="pendingCount"></span></h3><div id="guestPending" class="guest-list"></div></section><section><h3><span>appr</span><span class="heading-second">oved</span> <span id="approvedCount"></span></h3><div id="guestApproved" class="guest-list"></div></section></div></section>
-<section class="panel" id="panelPlaylist" hidden><div class="panel-top"><h2><span>play</span><span class="heading-second">list</span></h2><button type="button" data-reload="playlist">refresh</button></div><p id="playlistStatus" role="status" class="status"></p>
+<section class="panel" id="panelGuestbook"><div class="panel-top"><h2>guestbook</h2><button type="button" data-reload="guestbook">refresh</button></div><p id="guestbookStatus" role="status" class="status"></p><div class="guestbook-grid"><section><h3>pending <span id="pendingCount"></span></h3><div id="guestPending" class="guest-list"></div></section><section><h3>approved <span id="approvedCount"></span></h3><div id="guestApproved" class="guest-list"></div></section></div></section>
+<section class="panel" id="panelPlaylist" hidden><div class="panel-top"><h2>playlist</h2><button type="button" data-reload="playlist">refresh</button></div><p id="playlistStatus" role="status" class="status"></p>
 
 
 
@@ -53,7 +53,7 @@
 </div>
 
 </section>
-<section class="panel" id="panelLetters" hidden><div class="panel-top"><h2><span>lett</span><span class="heading-second">ers</span></h2></div>
+<section class="panel" id="panelLetters" hidden><div class="panel-top"><h2>letters</h2></div>
     <section id="mailboxLogin" class="mailbox-login"><div class="mailbox-login-card"><p id="mailboxLoginStatus" role="status">opening mailbox…</p><button id="mailboxLoginButton" type="button">retry mailbox</button></div></section>
 
     <section id="mailboxInbox" class="mailbox-inbox" hidden>
@@ -103,7 +103,7 @@
     </section>
 </section>
 <section class="panel" id="panelChat" hidden>
-<div class="panel-top"><h2><span>ch</span><span class="heading-second">at</span></h2><button id="chatAdminRefresh" type="button">refresh</button></div>
+<div class="panel-top"><h2>chat</h2><button id="chatAdminRefresh" type="button">refresh</button></div>
 <p class="status" id="chatAdminStatus" role="status"></p>
 <div class="chat-admin-grid">
 <section class="chat-admin-card">
@@ -127,7 +127,7 @@
 <div class="actions" id="chatPartyTransport"><button id="chatPartyPrev" type="button">previous</button><button id="chatPartyPlay" type="button">resume</button><button id="chatPartyNext" type="button">next</button></div>
 <form id="chatPartySeek"><label for="chatSeekSeconds">seek (seconds)</label><div class="chat-inline"><input id="chatSeekSeconds" type="number" min="0" step="1" placeholder="0" required><button type="submit">seek</button></div></form>
 <form id="chatPartyAdd"><label for="chatPartyUrl">youtube video / playlist</label><input id="chatPartyUrl" type="url" placeholder="https://www.youtube.com/…" required><label class="chat-checkbox"><input id="chatPartyPlaylist" type="checkbox"> import playlist</label><button type="submit">add to queue</button></form>
-<h3><span>qu</span><span class="heading-second">eue</span> <span id="chatPartyCount"></span></h3>
+<h3>queue <span id="chatPartyCount"></span></h3>
 <div id="chatAdminQueue" class="chat-admin-list"></div>
 </section>
 <section class="chat-admin-card chat-admin-wide">
