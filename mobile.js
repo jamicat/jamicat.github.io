@@ -176,6 +176,7 @@
     party = partyActive();
     syncPartyClass();
     if (lounge && (next !== "chat" && (next !== "music" || !party))) return;
+    if (next === "blog" && !root.classList.contains("site-blog-enabled")) return;
     const previous = view;
     if (next === previous && next === "home" && !galleryOpen()) return;
     if (previous === "music" && next !== "music") {
@@ -189,8 +190,11 @@
     view = next;
     root.dataset.mobileView = view;
     updateNav();
+    if (previous === "blog" && next !== "blog") window.closeJmeowBlog?.();
 
-    if (next === "home") {
+    if (next === "blog") {
+      window.openJmeowBlog?.();
+    } else if (next === "home") {
       if (galleryOpen()) window.resetTerminal?.();
       window.setTerminalMinimized?.(false);
     } else if (next === "gallery") {
@@ -289,6 +293,7 @@
     active = nextActive;
     if (active) {
       view = defaultView;
+      window.closeJmeowBlog?.();
       party = partyActive();
       syncPartyClass();
       touchedMembers = false;
@@ -329,6 +334,10 @@
       window.scrollTo(0, 0);
     }
   }
+
+  window.addEventListener("jmeow-blog-close", () => {
+    if (active && view === "blog") select(defaultView);
+  });
 
   nav.addEventListener("click", event => {
     const button = event.target.closest("[data-mobile-view]");
