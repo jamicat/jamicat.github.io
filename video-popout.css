@@ -19,6 +19,10 @@ body.video-popout-active #bgndVideo {
   border:1px solid var(--video-window-line); border-radius:4px;
   background:#101116!important; box-shadow:2px 2px 0 rgba(0,0,0,.18);
   pointer-events:auto!important; overflow:hidden; touch-action:none;
+  -webkit-user-select:none; user-select:none;
+}
+body.video-popout-active #bgndVideo :is(iframe,.site-video-popout-header,.site-video-popout-grip) {
+  -webkit-user-select:none; user-select:none;
 }
 body.video-popout-active #bgndVideo iframe {
   position:absolute!important; top:24px!important; left:0!important;

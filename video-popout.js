@@ -129,6 +129,24 @@
     grip.className = "site-video-popout-grip";
     grip.setAttribute("aria-hidden", "true");
     grip.hidden = true;
+    // Prevent native browser selection without intercepting Interact.js pointer events
+    // or the restore button's focus and click behaviour.
+    const preventHandleSelection = event => {
+      if (active && event.button === 0 && !event.target.closest?.("button")) {
+        event.preventDefault();
+        const selection = window.getSelection();
+        if (selection && Array.from({ length: selection.rangeCount }, (_, i) => selection.getRangeAt(i))
+          .some(range => range.intersectsNode(video))) selection.removeAllRanges();
+      }
+    };
+    header.addEventListener("mousedown", preventHandleSelection);
+    grip.addEventListener("mousedown", preventHandleSelection);
+    video.addEventListener("selectstart", event => {
+      if (active) event.preventDefault();
+    });
+    video.addEventListener("dragstart", event => {
+      if (active) event.preventDefault();
+    });
     ensureControls();
     document.addEventListener("click", event => {
       if (!event.target.closest?.("[data-site-video-popout]")) return;
