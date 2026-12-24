@@ -99,7 +99,7 @@
     const date=B.el('span',undefined,'blog-date-ticket');date.append(B.el('b',part('day')),B.el('span',part('month').toLowerCase()+' '+part('hour')+':'+part('minute')));meta.append(date);
     const title=B.el('strong',p.title,'blog-card-title'),stats=B.el('span',undefined,'blog-stats');
     if(p.votes_enabled)stats.append(voteControl(p,true));if(p.comments_enabled){const notes=reaction('comment',p.comment_count);notes.onclick=e=>{e.stopPropagation();showPost(p.id,true)};stats.append(notes)}
-    text.append(title,meta);
+    text.append(meta,title);
     if(p.custom_excerpt||p.excerpt)text.append(C.richText(B.el('span',undefined,'blog-excerpt'),p.custom_excerpt||p.excerpt));
     inner.append(text);card.append(inner);
     if(p.tags?.length||stats.childNodes.length){

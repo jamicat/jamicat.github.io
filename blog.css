@@ -148,14 +148,14 @@ html.mobile-site #blogWindow .blog-card-title-row .blog-card-title{min-height:0}
 #blogWindow .blog-card .blog-stat:disabled{cursor:wait;opacity:.75}
 html.mobile-site #blogWindow .blog-card .blog-stat{min-width:30px;min-height:32px}
 
-/* Scrapbook preview: title, date and excerpt beside a square thumbnail; one
+/* Scrapbook preview: date, title and excerpt beside a square thumbnail; one
    full-width interactive footer keeps tags and engagement separate. */
 #blogWindow .blog-card-inner{align-items:center;gap:12px}
 #blogWindow .blog-card-inner>img{width:75px;height:75px;flex:0 0 75px;align-self:center;object-fit:cover}
 #blogWindow .blog-card-copy{display:grid;gap:5px;min-width:0;flex:1}
 #blogWindow .blog-card-copy>.blog-card-title{display:block;font-size:17px;line-height:1.2;min-height:0;font-weight:600}
 #blogWindow .blog-card-copy>.blog-card-meta{gap:0}
-#blogWindow .blog-card-footer{position:relative;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;border-top:1px solid var(--desktop-divider);padding-top:7px;margin-top:9px;min-width:0}
+#blogWindow .blog-card-footer{position:relative;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;border-top:0;padding-top:0;margin-top:8px;min-width:0}
 #blogWindow .blog-card-footer .blog-tags{flex:1 1 auto;min-width:0;max-width:100%}
 #blogWindow .blog-card-footer .blog-tag{max-width:100%;overflow-wrap:anywhere}
 #blogWindow .blog-card-footer .blog-stats{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0 0 0 auto;white-space:nowrap}
