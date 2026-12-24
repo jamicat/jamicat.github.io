@@ -139,3 +139,11 @@ html.mobile-site #blogWindow .blog-card-title-row .blog-card-title{min-height:0}
    Do not wash the whole card in that same colour when the tag owns hover. */
 #blogWindow .blog-card:has(.blog-tag:is(:hover,:focus-visible)){background:var(--desktop-inset)}
 #blogWindow .blog-card .blog-tag:is(:hover,:focus-visible){background:var(--desktop-hover)!important}
+
+/* Interactive list reactions sit above the card's full-surface open button. */
+#blogWindow .blog-card .blog-stats{position:relative;z-index:4;pointer-events:none}
+#blogWindow .blog-card .blog-stat{pointer-events:auto;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:20px;min-height:22px;padding:2px 3px;border:0;background:transparent;box-shadow:none;border-radius:3px;font:inherit;font-size:11px;color:var(--desktop-muted);cursor:pointer;line-height:1}
+#blogWindow .blog-card .blog-stat:is(:hover,:focus-visible){background:var(--desktop-hover);outline:1px solid var(--desktop-accent)}
+#blogWindow .blog-card:has(.blog-stat:is(:hover,:focus-visible)){background:var(--desktop-inset)}
+#blogWindow .blog-card .blog-stat:disabled{cursor:wait;opacity:.75}
+html.mobile-site #blogWindow .blog-card .blog-stat{min-width:30px;min-height:32px}
