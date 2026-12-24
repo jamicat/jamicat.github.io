@@ -96,12 +96,19 @@
     const inner=B.el('div',undefined,'blog-card-inner');if(p.thumbnail){const img=B.el('img');img.alt='';img.loading='lazy';img.src=B.imageUrl(p.id,p.thumbnail);inner.append(img);}
     const text=B.el('div',undefined,'blog-card-copy'),meta=B.el('div',undefined,'blog-card-meta');
     const d=new Date(p.created_at),parts=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/London'}).formatToParts(d),part=k=>parts.find(x=>x.type===k)?.value||'';
-    const date=B.el('span',undefined,'blog-date-ticket');date.append(B.el('b',part('day')),B.el('span',part('month').toLowerCase()+' '+part('hour')+':'+part('minute')));meta.append(date);text.append(meta);
-    const line=B.el('div',undefined,'blog-card-title-row'),title=B.el('strong',p.title,'blog-card-title'),stats=B.el('span',undefined,'blog-stats');
+    const date=B.el('span',undefined,'blog-date-ticket');date.append(B.el('b',part('day')),B.el('span',part('month').toLowerCase()+' '+part('hour')+':'+part('minute')));meta.append(date);
+    const title=B.el('strong',p.title,'blog-card-title'),stats=B.el('span',undefined,'blog-stats');
     if(p.votes_enabled)stats.append(voteControl(p,true));if(p.comments_enabled){const notes=reaction('comment',p.comment_count);notes.onclick=e=>{e.stopPropagation();showPost(p.id,true)};stats.append(notes)}
-    line.append(title);if(stats.childNodes.length)line.append(stats);text.append(line);
+    text.append(title,meta);
     if(p.custom_excerpt||p.excerpt)text.append(C.richText(B.el('span',undefined,'blog-excerpt'),p.custom_excerpt||p.excerpt));
-    if(p.tags?.length)text.append(tagButtons(p.tags));inner.append(text);card.append(inner);return card;
+    inner.append(text);card.append(inner);
+    if(p.tags?.length||stats.childNodes.length){
+      const footer=B.el('div',undefined,'blog-card-footer');
+      if(p.tags?.length)footer.append(tagButtons(p.tags));
+      if(stats.childNodes.length)footer.append(stats);
+      card.append(footer);
+    }
+    return card;
   }
   async function postEngagement(p,seq){if(!C||(!p.comments_enabled&&!p.votes_enabled))return;
     const section=B.el('section',undefined,'blog-engagement'),bar=B.el('div',undefined,'blog-engagement-bar');section.append(bar);post.append(section);
