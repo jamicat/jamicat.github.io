@@ -80,7 +80,10 @@ function picker(box,choose,{avatars=false}={}){
    if(disposed||!box.isConnected)return;
    // Same options as chat, no restrictive categories array, and a fixed-height
    // native scroll area (no outer competing scrollbar).
-   host=new window.EmojiMart.Picker({data:()=>Promise.resolve(data),custom:groups,emojiSize:16,emojiButtonSize:26,perLine:Math.max(4,Math.min(10,Math.floor((box.clientWidth-26)/26))),theme:document.documentElement.classList.contains('theme-pastel')||document.documentElement.dataset.dashboardTheme==='pastel'?'light':'dark',previewPosition:'none',onEmojiSelect:e=>{const value=e.native||lookup.get(e.id);if(value)choose(value)}});
+   const innerWidth=Math.max(100,box.clientWidth-6),usableWidth=innerWidth-20;
+   const columns=Math.max(4,Math.min(10,Math.floor(usableWidth/26)));
+   const cellSize=Math.max(22,Math.floor(usableWidth/columns));
+   host=new window.EmojiMart.Picker({data:()=>Promise.resolve(data),custom:groups,emojiSize:Math.min(18,cellSize-6),emojiButtonSize:cellSize,perLine:columns,theme:document.documentElement.classList.contains('theme-pastel')||document.documentElement.dataset.dashboardTheme==='pastel'?'light':'dark',previewPosition:'none',onEmojiSelect:e=>{const value=e.native||lookup.get(e.id);if(value)choose(value)}});
    box.replaceChildren(host);schedule();
  }).catch(()=>{});
 }

@@ -64,14 +64,14 @@ html.mobile-site .site-comment-content-row>textarea{padding-right:50px!important
 html.mobile-site .site-comment-content-row>.site-comment-emoji-button,html.mobile-site #blogWindow .site-comment-content-row>.site-comment-emoji-button{width:44px;height:44px;top:3px;right:3px;min-height:44px}
 @media(pointer:coarse){:root[data-dashboard-theme] .site-comment-content-row>textarea{padding-right:50px!important}:root[data-dashboard-theme] .site-comment-content-row>.site-comment-emoji-button{width:44px;height:44px;top:3px;right:3px}}
 
-/* Artwork focus mode: only the full-size lightbox remains visible.
-   Other windows retain their open/minimized state and playback. */
-.jami-art-lightbox-host{position:fixed;inset:0;z-index:2147483646;width:100%;height:100%;background:#000}
-html:not(.jami-art-focus) .jami-art-lightbox-host{visibility:hidden;pointer-events:none}
-html.jami-art-focus body> :not(.jami-art-lightbox-host):not(script):not(style):not(link),
-html.jami-art-focus body> :not(.jami-art-lightbox-host):not(script):not(style):not(link) *{visibility:hidden!important;pointer-events:none!important}
-html.jami-art-focus .jami-art-lightbox-host{visibility:visible!important;pointer-events:auto}
-
+/* Keep LightGallery on its default body mount. Never change gallery geometry
+   or override its internal slide visibility/transition rules. */
+html.jami-art-focus body > :not(.lg-container):not(.lg-outer):not(.lg-backdrop):not(script):not(style):not(link),
+html.jami-art-focus body > :not(.lg-container):not(.lg-outer):not(.lg-backdrop):not(script):not(style):not(link) *{
+ visibility:hidden!important;pointer-events:none!important
+}
+html.jami-art-focus .lg-backdrop{z-index:2147483644!important}
+html.jami-art-focus .lg-outer.jami-art-lightgallery{z-index:2147483645!important}
 
 /* Match chat: Emoji Mart owns its category navigation, search and scroller. */
 .site-floating-picker .site-native-picker{display:flex;flex-direction:column;overflow:hidden;padding:3px;height:calc(var(--site-picker-height,410px) - 48px);max-height:calc(var(--site-picker-height,410px) - 48px);min-height:0}

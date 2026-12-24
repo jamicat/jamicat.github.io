@@ -7,7 +7,7 @@
 <title>dashboard</title>
 <link rel="stylesheet" href="dashboard.css?v=3">
 <link rel="stylesheet" href="/blog.css?v=10">
-<link rel="stylesheet" href="blog-admin.css?v=6"><link rel="stylesheet" href="/site-comments.css?v=10">
+<link rel="stylesheet" href="blog-admin.css?v=6"><link rel="stylesheet" href="/site-comments.css?v=11">
 </head>
 <body>
 <div class="shell">
@@ -550,7 +550,7 @@ document.getElementById('artFilter').addEventListener('change',refreshArt);
 </script>
 <script src="dashboard-tools.js?v=5"></script>
 <script src="chat-admin.js?v=2"></script>
-<script src="/comment-emojis.js?v=1"></script><script src="/site-comments.js?v=7"></script><script src="/blog-common.js?v=5"></script>
+<script src="/comment-emojis.js?v=1"></script><script src="/site-comments.js?v=8"></script><script src="/blog-common.js?v=5"></script>
 <script src="blog-admin.js?v=7"></script>
 <script>
 if(password){const credential=password;verify(credential).then(ok=>{if(password!==credential)return;if(ok)showDashboard();else{sessionStorage.removeItem(AUTH_KEY);password='';}}).catch(()=>{if(password===credential){sessionStorage.removeItem(AUTH_KEY);password='';}});}

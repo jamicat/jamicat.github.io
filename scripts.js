@@ -5084,10 +5084,8 @@ async function jamiArtOpenFullscreen(index) {
     trigger.className = 'jami-gallery-lightbox-trigger';
     trigger.hidden = true;
     document.body.appendChild(trigger);
-    const host=document.createElement('div');host.className='jami-art-lightbox-host';document.body.appendChild(host);
     trigger.addEventListener('lgBeforeOpen',()=>{window.JmeowComments?.closePicker();document.documentElement.classList.add('jami-art-focus')},{once:true});
     const instance = lightGallery(trigger, {
-      container: host,
       dynamic: true,
       plugins: [lgThumbnail, lgZoom],
       dynamicEl: entries.map(entry => ({
@@ -5112,12 +5110,13 @@ async function jamiArtOpenFullscreen(index) {
     trigger.addEventListener('lgAfterClose', () => {
       if (jamiArtLightbox === instance) {jamiArtLightbox = null;document.documentElement.classList.remove('jami-art-focus');}
       instance.destroy();
-      trigger.remove();host.remove();
+      trigger.remove();
     }, { once: true });
     instance.openGallery(Math.max(0, entries.findIndex(entry => entry.id === art.id)));
   } catch (error) {
     document.documentElement.classList.remove('jami-art-focus');
-    document.querySelectorAll('.jami-art-lightbox-host,.jami-gallery-lightbox-trigger').forEach(n=>n.remove());
+    try { jamiArtLightbox?.destroy(); } catch {}
+    document.querySelectorAll('.jami-gallery-lightbox-trigger').forEach(n=>n.remove());
     jamiArtLightbox=null;
     console.error('could not open art gallery', error);
   } finally {
