@@ -7,6 +7,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let video, header, grip, wallpaper, active = false, x = 0, y = 0, width = 0;
   let initialized = false, queued = false, resizeStart = 0;
+  let title, titleTimer = 0;
   const popIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><rect x="12" y="10" width="9" height="8" rx="1" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>';
   const backIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M8 21h8M9 13l6-6M9 7h6v6"/></svg>';
   const eligible = () => desktop.matches && !root.classList.contains("mobile-site");
@@ -72,6 +73,13 @@
     }
     document.querySelectorAll("[data-site-video-popout]").forEach(updateButton);
   }
+  function updateTitle() {
+    const name = window.watchPartyPlayer?.getVideoTitle?.() || "no video selected";
+    if (title && title.textContent !== name) {
+      title.textContent = name;
+      title.title = name;
+    }
+  }
   function setActive(next) {
     if (!initialized || (next && !eligible()) || active === next) return;
     active = next;
@@ -88,6 +96,13 @@
     header.hidden = !active;
     grip.hidden = !active;
     syncBackdrop();
+    if (active) {
+      updateTitle();
+      titleTimer = window.setInterval(updateTitle, 600);
+    } else {
+      window.clearInterval(titleTimer);
+      titleTimer = 0;
+    }
     ensureControls();
   }
   window.SiteVideoPopout = { isActive: () => active, toggle: () => setActive(!active) };
@@ -106,8 +121,9 @@
     header = document.createElement("div");
     header.className = "site-video-popout-header";
     header.hidden = true;
-    const title = document.createElement("span");
-    title.textContent = "video";
+    title = document.createElement("span");
+    title.className = "site-video-popout-title";
+    updateTitle();
     header.append(title, newButton("site-video-restore"));
     grip = document.createElement("div");
     grip.className = "site-video-popout-grip";

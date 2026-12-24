@@ -3633,6 +3633,20 @@ const watchPartyVisualizers = (() => {
 window.watchPartyVisualizers = watchPartyVisualizers;
 
 window.watchPartyPlayer = {
+  getVideoTitle() {
+    const id = getActiveVideoId();
+    if (!id) return "";
+    try {
+      const data = playerReady ? player?.getVideoData?.() : null;
+      if (data?.video_id === id && typeof data.title === "string" && data.title.trim()) {
+        return data.title.trim();
+      }
+    } catch (_) { /* Player may be rebuilding; use existing queue metadata. */ }
+    const item = playbackMode === "watch-party"
+      ? watchPartyState.queue.find(entry => entry?.videoId === id)
+      : getNormalPlaylistItem(id);
+    return typeof item?.title === "string" ? item.title.trim() : "";
+  },
   sampleClock: partyClockSample,
   resync: partyLocalResync,
   getSyncDiagnostics() {
