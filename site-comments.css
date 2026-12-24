@@ -70,8 +70,7 @@ html.jami-art-focus body > :not(.lg-container):not(.lg-outer):not(.lg-backdrop):
 html.jami-art-focus body > :not(.lg-container):not(.lg-outer):not(.lg-backdrop):not(script):not(style):not(link) *{
  visibility:hidden!important;pointer-events:none!important
 }
-html.jami-art-focus .lg-backdrop{z-index:2147483644!important}
-html.jami-art-focus .lg-outer.jami-art-lightgallery{z-index:2147483645!important}
+/* LightGallery manages its own backdrop (1040) and viewer (1050). Never raise only the backdrop. */
 
 /* Match chat: Emoji Mart owns its category navigation, search and scroller. */
 .site-floating-picker .site-native-picker{display:flex;flex-direction:column;overflow:hidden;padding:3px;height:calc(var(--site-picker-height,410px) - 48px);max-height:calc(var(--site-picker-height,410px) - 48px);min-height:0}
@@ -87,3 +86,13 @@ html.jami-art-focus .lg-outer.jami-art-lightgallery{z-index:2147483645!important
 .jami-gallery :is(.jami-gallery-stats .jami-gallery-heart,.jami-gallery-note-stat,.jami-gallery-viewer .jami-gallery-heart){display:inline-flex!important;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:24px;height:24px;padding:2px 3px!important;background:transparent;border:0;border-radius:3px;color:var(--desktop-muted);font:inherit;font-size:11px;box-shadow:none;cursor:pointer;transform:none!important}
 .jami-gallery :is(.jami-gallery-stats .jami-gallery-heart,.jami-gallery-note-stat,.jami-gallery-viewer .jami-gallery-heart):is(:hover,:focus-visible){background:var(--desktop-hover)!important;color:var(--desktop-accent)}
 html.mobile-site .jami-gallery .jami-gallery-stats button{min-height:32px;min-width:38px}
+
+/* Shared note count and author reply identity. */
+.jami-art-comments-head .jami-art-note-count{display:inline-flex;align-items:center;gap:4px;color:var(--jg-muted,var(--desktop-muted));font-size:11px;font-weight:500}
+.jami-art-comments-head .jami-art-note-count .site-icon{flex:none;width:13px;height:13px}
+.site-comment-reply-head{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.site-comment-reply-head .comment-avatar{width:23px;height:23px;font-size:18px}
+.site-admin-reply-editor{display:grid;gap:7px;margin:8px 0;min-width:0}
+.site-admin-reply-editor .site-comment-name-row{align-items:center}
+.site-admin-reply-editor .site-comment-name-row>strong{font-weight:500;color:var(--desktop-accent);font-size:12px}
+.site-admin-reply-editor textarea{min-height:60px}

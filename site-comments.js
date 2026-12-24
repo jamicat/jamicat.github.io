@@ -23,7 +23,7 @@ function card(c){
  if(c.avatar)head.append(glyph(c.avatar));
  head.append(el('strong',c.name||'anonymous'),el('time',date(c.created_at||c.timestamp)));
  item.append(head,richText(el('div',null,'site-comment-text'),c.comment));
- if(c.reply){const r=el('div',null,'site-comment-reply');r.append(el('strong','jamie replied:'),richText(el('div',null,'site-comment-text'),c.reply));if(c.reply_timestamp)r.append(el('time',date(c.reply_timestamp)));item.append(r)}
+ if(c.reply){const r=el('div',null,'site-comment-reply');const author=el('div',null,'site-comment-reply-head');if(c.reply_avatar)author.append(glyph(c.reply_avatar));author.append(el('strong','jamie replied:'));r.append(author,richText(el('div',null,'site-comment-text'),c.reply));if(c.reply_timestamp)r.append(el('time',date(c.reply_timestamp)));item.append(r)}
  return item;
 }
 let emojiLoader,emojiData;
@@ -117,7 +117,7 @@ function attach(form,field){
  const name=form.elements.name;if(name){name.maxLength=40;if(!name.value)name.value=get('site_comment_name')||get('chat_name');name.addEventListener('change',()=>set('site_comment_name',name.value.trim()))}
  if(field)field.maxLength=500;
  const wrap=el('div',null,'site-comment-name-row'),avatar=el('button');avatar.type='button';avatar.className='site-avatar-select';avatar.setAttribute('aria-label','choose avatar');avatar.setAttribute('aria-expanded','false');avatar.setAttribute('aria-haspopup','dialog');avatar.append(glyph(avatarValue));if(name){name.before(wrap);wrap.append(avatar,name)}else{form.prepend(wrap);wrap.append(avatar)}
- avatar.onclick=()=>openPicker(avatar,v=>{avatarValue=v;set('site_comment_avatar',v);document.querySelectorAll('.site-avatar-select').forEach(b=>b.replaceChildren(glyph(v)))},{avatars:true});
+ avatar.onclick=()=>openPicker(avatar,v=>{avatarValue=v;set('site_comment_avatar',v);document.querySelectorAll('.site-avatar-select:not([data-reply-avatar])').forEach(b=>b.replaceChildren(glyph(v)))},{avatars:true});
  if(field){const next=field.nextSibling;const holder=replyPicker(field);form.insertBefore(holder,next?.parentNode===form?next:null);}
  form.addEventListener('submit',()=>{if(name)set('site_comment_name',name.value.trim());closePicker()},true);
 }
@@ -129,6 +129,14 @@ function replyPicker(field){
  button.onclick=()=>openPicker(button,v=>{field.setRangeText(v,field.selectionStart??field.value.length,field.selectionEnd??field.value.length,'end');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()});
  wrap.append(field,button);return wrap;
 }
+function adminReplyEditor(field,existingAvatar){
+ const editor=el('div',null,'site-admin-reply-editor'),row=el('div',null,'site-comment-name-row'),button=el('button',null,'site-avatar-select');
+ let selected=existingAvatar||get('site_admin_reply_avatar')||'🐱';
+ button.type='button';button.dataset.replyAvatar='true';button.setAttribute('aria-label','choose reply avatar');button.setAttribute('aria-expanded','false');button.setAttribute('aria-haspopup','dialog');button.append(glyph(selected));
+ button.onclick=()=>openPicker(button,v=>{selected=v;set('site_admin_reply_avatar',v);button.replaceChildren(glyph(v))},{avatars:true});
+ row.append(button,el('strong','jamie'));editor.append(row,replyPicker(field));
+ editor.getAvatar=()=>selected;return editor;
+}
 let visitor=get('blog_visitor');if(!/^[a-f0-9-]{36}$/.test(visitor)){visitor=crypto.randomUUID();set('blog_visitor',visitor)}
-window.JmeowComments={el,glyph,richText,card,picker,openPicker,closePicker,icon,replyPicker,attach,avatar:()=>avatarValue,visitor,date};
+window.JmeowComments={el,glyph,richText,card,picker,openPicker,closePicker,icon,replyPicker,adminReplyEditor,attach,avatar:()=>avatarValue,visitor,date};
 })();
