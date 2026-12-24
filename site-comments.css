@@ -190,3 +190,39 @@ html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSa
 html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-grid{
   scrollbar-color:var(--desktop-line) var(--desktop-inset);
 }
+
+/* Saved remix metadata: Animal Crossing and Stars keep their own palettes,
+   but never use the low-opacity white text from the legacy glass layout. */
+html.theme-default[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-creator{
+  color:var(--desktop-ink)!important;font-size:11px!important;font-weight:600;opacity:1;text-shadow:none!important;
+}
+html.theme-default[data-chat-theme="original"] body #chatSavedRemixManager :is(.jami-saved-remix-status,.jami-saved-remix-date,.jami-saved-remix-saved-by){
+  color:var(--desktop-muted)!important;font-size:11px!important;line-height:1.4;opacity:1;text-shadow:none!important;
+}
+html.theme-default[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-action{
+  color:var(--desktop-ink)!important;font-size:10px!important;opacity:1;text-shadow:none!important;
+}
+html[data-chat-theme="stars"] body #chatSavedRemixManager{
+  --saved-stars-ink:#16182e;--saved-stars-muted:#1b203b;
+  background:linear-gradient(145deg,#c2b5f4,#a097e2,#798bc7)!important;
+  color:var(--saved-stars-ink)!important;
+}
+html[data-chat-theme="stars"] body #chatSavedRemixManager :is(.jami-saved-remix-title,.jami-saved-remix-creator){
+  color:var(--saved-stars-ink)!important;opacity:1;text-shadow:none!important;
+}
+html[data-chat-theme="stars"] body #chatSavedRemixManager .jami-saved-remix-creator{
+  font-size:11px!important;font-weight:600;
+}
+html[data-chat-theme="stars"] body #chatSavedRemixManager :is(.jami-saved-remix-status,.jami-saved-remix-date,.jami-saved-remix-saved-by){
+  color:var(--saved-stars-muted)!important;font-size:11px!important;line-height:1.4;opacity:1;text-shadow:none!important;
+}
+html[data-chat-theme="stars"] body #chatSavedRemixManager :is(.jami-saved-remix-action,.jami-saved-remix-close){
+  background:#c8c6f1!important;border-color:#7779ae!important;
+  color:var(--saved-stars-ink)!important;opacity:1;text-shadow:none!important;
+}
+html[data-chat-theme="stars"] body #chatSavedRemixManager .jami-saved-remix-action{font-size:10px!important}
+html[data-chat-theme="stars"] body #chatSavedRemixManager :is(.jami-saved-remix-action,.jami-saved-remix-close):is(:hover,:focus-visible){
+  background:#deddf8!important;border-color:#525783!important;color:var(--saved-stars-ink)!important;
+}
+
+html.theme-default[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-card:hover :is(.jami-saved-remix-date,.jami-saved-remix-saved-by){color:var(--desktop-ink)!important}
