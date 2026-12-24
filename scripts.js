@@ -480,7 +480,8 @@ if (terminalMinimizedLabel) {
   );
 }
 
-const pastelButtons = document.querySelectorAll('.terminal-button');
+// The gallery back control uses the current palette, not decorative title lettering.
+const pastelButtons = document.querySelectorAll('.terminal-button:not(.jami-gallery-back)');
 pastelButtons.forEach((btn, index) => {
   const navAction = btn.getAttribute('onclick') || '';
   const navLabel = navAction.includes('showArt(') ? 'gallery' : navAction.includes('showList(') ? 'music player' : navAction.includes('showGuestBook(') ? 'guestbook' : navAction.includes('toggleHomepageChat(') ? 'chat' : '';
@@ -5214,7 +5215,7 @@ function jamiRenderArtGallery() {
     const label = jamiUploadedFolders.find(folder => folder.id === jamiArtView)?.name || section?.title || '';
     content = `<p class="jami-gallery-subtitle">${jamiArtEscape(label)}</p><div class="jami-gallery-grid">${entries.map((art, i) => jamiArtCard(art, i)).join('')}</div>`;
   }
-  wrap.innerHTML = `<div class="jami-gallery-header"><div class="jami-gallery-heading"><span>artworks!!</span><span class="jami-gallery-count">${total} pieces</span></div><button class="jami-gallery-heart jami-gallery-filter-toggle${jamiArtFavouritesOnly ? ' is-favourite' : ''}" type="button" data-jami-filter="true" aria-pressed="${jamiArtFavouritesOnly}" aria-label="${jamiArtFavouritesOnly ? 'show all artworks' : 'show favourites'}" title="${jamiArtFavouritesOnly ? 'show all' : 'your favourites'}"><span class="site-icon site-icon-heart" aria-hidden="true"></span></button></div><div class="jami-gallery-scroll">${content}</div><div class="jami-gallery-footer"><button class="terminal-button jami-gallery-back" type="button" data-jami-back="true">back</button></div>`;
+  wrap.innerHTML = `<div class="jami-gallery-header"><div class="jami-gallery-heading"><span>artworks!!</span><span class="jami-gallery-count">${total} pieces</span></div><button class="jami-gallery-heart jami-gallery-filter-toggle${jamiArtFavouritesOnly ? ' is-favourite' : ''}" type="button" data-jami-filter="true" aria-pressed="${jamiArtFavouritesOnly}" aria-label="${jamiArtFavouritesOnly ? 'show all artworks' : 'show favourites'}" title="${jamiArtFavouritesOnly ? 'show all' : 'your favourites'}"><span class="site-icon site-icon-heart" aria-hidden="true"></span></button></div><div class="jami-gallery-scroll">${content}</div><div class="jami-gallery-footer"><button class="terminal-button theme-body jami-gallery-back" type="button" data-jami-back="true">back</button></div>`;
   wrap.querySelectorAll('[data-jami-folder]').forEach(button => button.addEventListener('click', () => {
     jamiArtView = button.dataset.jamiFolder;
     jamiRenderArtGallery();

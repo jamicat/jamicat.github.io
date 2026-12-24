@@ -127,3 +127,66 @@ html.mobile-site body :is(#guestBookWindow,#blogWindow) :is(#guestbookClose,#blo
   .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-3{top:19px}
   .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-4{top:15px}
 }
+
+/* Gallery navigation stays plain and readable through every theme switch. */
+html.theme-pastel #artGallery{--gallery-back-ink:#364e72}
+#artGallery .jami-gallery-back{
+  color:var(--gallery-back-ink,var(--desktop-accent,var(--jg-accent,#f4c2d3)))!important;
+  text-shadow:none!important;
+  background:transparent!important;
+}
+#artGallery .jami-gallery-back:is(:hover,:focus-visible){
+  color:var(--gallery-back-ink,var(--desktop-accent,var(--jg-accent,#f4c2d3)))!important;
+  background:var(--desktop-hover,var(--jg-frame,rgba(255,255,255,.08)))!important;
+}
+#artGallery .jami-gallery-back:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+
+html.theme-pastel[data-chat-theme="original"] #chatSavedRemixManager{--saved-remix-muted:#364e72;--saved-remix-title:#30445f}
+
+/* Original chat follows the desktop palette. Saved remixes must not fall back
+   to the legacy translucent glass panel or hard-coded translucent white text. */
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager{
+  background:var(--desktop-paper)!important;
+  color:var(--desktop-ink)!important;
+  border:1px solid var(--desktop-line)!important;
+  border-radius:4px!important;
+  box-shadow:2px 2px 0 rgba(0,0,0,.24)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  text-shadow:none!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-header{
+  background:var(--desktop-header)!important;
+  border-color:var(--desktop-divider)!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-title{
+  color:var(--saved-remix-title,var(--desktop-accent))!important;text-shadow:none!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-card{
+  background:var(--desktop-inset)!important;
+  border-color:var(--desktop-divider)!important;
+  border-radius:3px!important;
+  color:var(--desktop-ink)!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-creator{
+  color:var(--desktop-ink)!important;font-size:11px;opacity:1;text-shadow:none!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager :is(.jami-saved-remix-status,.jami-saved-remix-date,.jami-saved-remix-saved-by){
+  color:var(--saved-remix-muted,var(--desktop-muted))!important;font-size:10px;opacity:1;text-shadow:none!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager :is(.jami-saved-remix-action,.jami-saved-remix-close){
+  background:var(--desktop-inset)!important;
+  border-color:var(--desktop-divider)!important;
+  color:var(--desktop-ink)!important;
+  border-radius:3px!important;box-shadow:none!important;text-shadow:none!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager :is(.jami-saved-remix-action,.jami-saved-remix-close):is(:hover,:focus-visible){
+  background:var(--desktop-hover)!important;
+  border-color:var(--desktop-line)!important;
+  color:var(--desktop-accent)!important;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-delete:is(:hover,:focus-visible){
+  color:var(--desktop-ink)!important;text-decoration:underline;
+}
+html:is(.theme-pastel,.theme-halloween)[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-grid{
+  scrollbar-color:var(--desktop-line) var(--desktop-inset);
+}
