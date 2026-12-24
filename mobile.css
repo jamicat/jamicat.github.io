@@ -940,3 +940,139 @@ html.mobile-site.mobile-landscape.mobile-keyboard body #chatWindow#chatWindow[da
 html.mobile-site.mobile-landscape.mobile-keyboard body #chatWindow#chatWindow[data-chat-theme="original"] .jami-original-composer:has(#chatMessage:focus) .jami-original-name-row {
   display: none !important;
 }
+
+html.mobile-site body #letterMakerOverlay .letter-maker-stage {
+  grid-template-columns: 36px minmax(0,1fr) 36px;
+  gap: 6px;
+}
+html.mobile-site body #letterMakerOverlay :is(.letter-maker-nav,.letter-maker-close) {
+  width: 36px;
+  height: 36px;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-drag-handle {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  top: 2px;
+  right: 4px;
+}
+html.mobile-site body #letterMakerOverlay :is(.letter-maker-message,.letter-maker-signature) {
+  padding-right: 30px;
+}
+html.mobile-site body #letterMakerOverlay :is(#letterMakerFont,.letter-maker-size,.letter-maker-send) {
+  font-size: 12px;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-controls {
+  max-width: 100%;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-control {
+  min-width: 0;
+  max-width: 100%;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-colours {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-colour {
+  box-sizing: border-box;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-control:has(.letter-maker-colours) {
+  flex: 0 1 auto;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay {
+  inset: 0 0 auto;
+  height: var(--mobile-vh,100dvh);
+  grid-template-rows: minmax(0,1fr);
+  padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)) !important;
+  overflow: hidden;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-window {
+  min-width: 0;
+  min-height: 0;
+  max-width: 900px;
+  max-height: 100% !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-header {
+  position: sticky;
+  top: 0;
+  z-index: 7;
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  gap: 6px;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-status:empty {
+  display: none;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-paper {
+  width: min(100%,max(200px,calc((var(--mobile-vh,100dvh) - 112px) * 4 / 3)));
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-controls {
+  gap: 6px;
+  padding: 6px;
+  margin: 6px auto 0;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-templates {
+  min-width: 0;
+  margin-top: 4px;
+  padding: 4px 2px;
+  gap: 5px;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-template {
+  width: 60px;
+}
+html.mobile-site.mobile-landscape body #letterMakerOverlay #letterMakerEmojiPopover {
+  position: fixed;
+  left: 50% !important;
+  top: max(8px,env(safe-area-inset-top)) !important;
+  transform: translateX(-50%);
+  max-height: calc(var(--mobile-vh,100dvh) - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));
+  overflow-y: auto;
+}
+html.mobile-site.mobile-landscape body #letterMakerEmojiPopover em-emoji-picker {
+  height: min(360px,max(80px,calc(var(--mobile-vh,100dvh) - 36px))) !important;
+}
+@media (min-width: 600px) {
+  html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-window {
+    display: grid;
+    grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+    align-items: start;
+    gap: 6px 10px;
+  }
+  html.mobile-site.mobile-landscape body #letterMakerOverlay :is(.letter-maker-header,.letter-maker-status,.letter-maker-templates) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-stage {
+    grid-column: 1;
+    align-self: center;
+  }
+  html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-controls {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-control:has(.letter-maker-colours) {
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 600px) and (max-width: 740px) {
+  html.mobile-site.mobile-landscape body #letterMakerOverlay .letter-maker-colours {
+    display: grid;
+    grid-template-columns: repeat(3,36px);
+    justify-content: center;
+  }
+}

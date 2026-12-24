@@ -11416,49 +11416,30 @@ html[data-chat-theme="paws"] #chatEmojiPartyButton {
     background: rgba(28,28,28,.94);
 }
 
-html[data-chat-theme="stars"]
-.jami-disintegration-rescue-button,
-.jami-disintegration-alert[data-chat-theme="stars"] {
-    font-family:
-        "JamiFredoka",
-        "Fredoka",
-        "Nunito",
-        sans-serif !important;
+html[data-chat-theme="stars"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert) {
+    font-family: "JamiFredoka", "Fredoka", "Nunito", sans-serif !important;
+    border-color: #d4c8fc !important;
+    background: #6960b7 !important;
+    color: #fff !important;
+    text-shadow: none !important;
 }
 
-html[data-chat-theme="paws"]
-.jami-disintegration-rescue-button,
-.jami-disintegration-alert[data-chat-theme="paws"] {
-    font-family:
-        "nintendoh",
-        "Nunito",
-        sans-serif !important;
+html[data-chat-theme="stars"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert):is(:hover,:focus-visible) {
+    background: #51469c !important;
+    border-color: #e6e0ff !important;
 }
 
-html[data-chat-theme="stars"]
-.jami-disintegration-rescue-button {
-    border-color: rgba(255,255,255,.32);
-    background: rgba(105,96,183,.92);
-    color: #fff;
+html[data-chat-theme="paws"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert) {
+    font-family: "nintendoh", "Nunito", sans-serif !important;
+    border-color: #d99ab0 !important;
+    background: #fff4f2 !important;
+    color: #9d4a65 !important;
+    text-shadow: none !important;
 }
 
-html[data-chat-theme="paws"]
-.jami-disintegration-rescue-button {
-    border-color: rgba(238,157,173,.44);
-    background: rgba(255,244,242,.96);
-    color: #d76e82;
-}
-
-.jami-disintegration-alert[data-chat-theme="stars"] {
-    border-color: rgba(230,224,255,.48);
-    background: rgba(105,96,183,.96);
-    color: #fff;
-}
-
-.jami-disintegration-alert[data-chat-theme="paws"] {
-    border-color: rgba(238,157,173,.48);
-    background: rgba(255,244,242,.98);
-    color: #d76e82;
+html[data-chat-theme="paws"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert):is(:hover,:focus-visible) {
+    background: #ffe0ea !important;
+    border-color: #bb708b !important;
 }
 
 #chatTitle {
