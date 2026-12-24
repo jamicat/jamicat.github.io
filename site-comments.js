@@ -37,7 +37,7 @@ function loadEmoji(){
 function loadEmojiData(){return emojiData||=fetch('https://cdn.jsdelivr.net/npm/@emoji-mart/data@1.2.1').then(r=>{if(!r.ok)throw Error('emoji data unavailable');return r.json()}).catch(e=>{emojiData=null;throw e})}
 function icon(kind){const n=el('span',null,'site-icon site-icon-'+kind);n.setAttribute('aria-hidden','true');return n}
 function picker(box,choose,{avatars=false}={}){
- // Use the same native Emoji Mart picker and shadow-scroll custom section as chat.
+ // Native Emoji Mart picker; custom items are exposed through its star category.
  box._disposePicker?.();box.replaceChildren();box.classList.add('site-emoji-picker','site-native-picker');
  const entries=catalog.map(e=>({value:':'+e.id+':',id:e.id,name:e.name,src:e.src}));
  const pixels=avatars?cats.map((v,i)=>({value:v,id:'site_pixel_'+i,name:v.slice(4,-4)+' avatar',src:'/avatars/'+v.slice(4)})):[];
@@ -56,48 +56,20 @@ function picker(box,choose,{avatars=false}={}){
    }
    section.append(grid);return section
  }
- let disposed=false,frame=0,observer=null,host=null,section=null,root=null,searchInput=null;
- box._disposePicker=()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();searchInput?.removeEventListener('input',schedule)};
- function schedule(){if(!disposed&&!frame)frame=requestAnimationFrame(()=>{frame=0;inject()})}
- function inject(){
+ let disposed=false,frame=0,host=null,attempts=0;
+ box._disposePicker=()=>{disposed=true;cancelAnimationFrame(frame)};
+ function schedule(){if(!disposed&&!frame&&attempts++<120)frame=requestAnimationFrame(()=>{frame=0;styleNative()})}
+ function styleNative(){
    if(disposed||!box.isConnected)return;
-   root=host?.shadowRoot;
-   const scroll=root?.querySelector('.scroll.flex-grow.padding-lr')||root?.querySelector('.scroll');
-   if(!scroll){schedule();return}
-   if(!observer){observer=new MutationObserver(schedule);observer.observe(root,{childList:true,subtree:true})}
-   if(!root.querySelector('style[data-site-native-custom]')){
-     const style=el('style');style.dataset.siteNativeCustom='1';
-     style.textContent=`
-       #root{width:100%;height:100%;max-height:100%;box-sizing:border-box}
-       .scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(var(--rgb-color),.30) transparent}
-       .scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:rgba(var(--rgb-color),.30);border-radius:6px}
-       .site-native-custom-section{padding:8px 0 10px;border-top:1px solid rgba(var(--rgb-color),.15)}
-       .site-native-custom-heading{margin-bottom:6px;font-size:13px;font-weight:500;color:rgb(var(--rgb-color))}
-       .site-native-custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:2px}
-       .site-native-custom-grid button{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:2px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer;font-size:19px}
-       .site-native-custom-grid button:hover,.site-native-custom-grid button:focus-visible{background:rgba(var(--rgb-color),.12)}
-       .site-native-custom-grid img{width:22px;height:22px;object-fit:contain}
-     `;root.append(style);
-   }
-   const input=root.querySelector('input[type=search]')||root.querySelector('input');
-   if(searchInput!==input){searchInput?.removeEventListener('input',schedule);searchInput=input;searchInput?.addEventListener('input',schedule)}
-   const query=(input?.value||'').trim().toLowerCase(),match=e=>[e.name,e.id].some(v=>v.toLowerCase().includes(query));
-   // The chat picker supplies its custom list inside the native scroll area.
-   // Append it after the native categories (not above the Unicode emojis).
-   if(!section||section.dataset.query!==query){
-      section?.remove();section=el('div');section.dataset.siteNativeEntries='1';section.dataset.query=query;
-      const p=pixels.filter(match),c=entries.filter(match);
-      if(p.length)section.append(makeSection('pixel avatars',p));
-      if(c.length)section.append(makeSection('custom emojis',c));
-   }
-   // Native search/category rendering may replace the scroll contents. Restore
-   // the injected section only if it was actually removed.
-   if(section.parentNode!==scroll)scroll.append(section);
+   const root=host?.shadowRoot;
+   if(!root?.querySelector('#root')){schedule();return}
+   const style=el('style');style.dataset.siteNativeLayout='1';
+   style.textContent=`
+     #root{width:100%!important;height:100%;max-height:100%;box-sizing:border-box}
+     .scroll{width:100%;box-sizing:border-box;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(var(--rgb-color),.30) transparent}
+     .scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:rgba(var(--rgb-color),.30);border-radius:6px}
+   `;root.append(style);
  }
- box._jumpCustom=()=>{
-   if(!root)return;const input=root.querySelector('input[type=search]')||root.querySelector('input');if(input?.value){input.value='';input.dispatchEvent(new Event('input',{bubbles:true,composed:true}))}
-   requestAnimationFrame(()=>{inject();if(section?.parentNode){const scroll=section.parentNode;scroll.scrollTop+=section.getBoundingClientRect().top-scroll.getBoundingClientRect().top}});
- };
  const fallback=el('div',null,'site-picker-fallback');
  const fallbackGrid=el('div',null,'site-native-custom-grid');
  standard.forEach(v=>{const b=el('button',v);b.type='button';b.onclick=()=>choose(v);fallbackGrid.append(b)});
@@ -131,7 +103,7 @@ function openPicker(button,choose,{avatars=false}={}){
  const close=el('button','×','site-picker-close');close.type='button';close.setAttribute('aria-label','close emoji picker');close.onclick=()=>closePicker(true);
  function render(){picker(box,v=>{closePicker();choose(v);if(avatars&&button.isConnected)button.focus({preventScroll:true})},{avatars});positionPicker()}
  bar.append(el('strong',avatars?'choose avatar':'choose emoji'));
- const jump=el('button','custom','site-picker-custom-jump');jump.type='button';jump.title='jump to custom emojis';jump.onclick=()=>box._jumpCustom?.();bar.append(jump,close);p.append(bar,box);document.body.append(p);button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',p.id);try{p.showPopover()}catch{p.removeAttribute('popover')};
+ bar.append(close);p.append(bar,box);document.body.append(p);button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',p.id);try{p.showPopover()}catch{p.removeAttribute('popover')};
  render();positionPicker();if(window.ResizeObserver){sizeObserver=new ResizeObserver(positionPicker);sizeObserver.observe(p)}closeObserver=new MutationObserver(()=>{if(!anchor?.isConnected||!anchor.getClientRects().length)closePicker()});closeObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','style','class']});
 }
 document.addEventListener('pointerdown',e=>{const path=e.composedPath();if(floating&&!path.includes(floating)&&!path.includes(anchor))closePicker()},true);

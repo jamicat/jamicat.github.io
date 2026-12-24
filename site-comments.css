@@ -75,9 +75,15 @@ html.jami-art-focus .jami-art-lightbox-host{visibility:visible!important;pointer
 
 /* Match chat: Emoji Mart owns its category navigation, search and scroller. */
 .site-floating-picker .site-native-picker{display:flex;flex-direction:column;overflow:hidden;padding:3px;height:calc(var(--site-picker-height,410px) - 48px);max-height:calc(var(--site-picker-height,410px) - 48px);min-height:0}
-.site-floating-picker .site-picker-custom-jump{margin-left:auto;color:var(--desktop-accent);font-size:12px}
 .site-picker-fallback{min-height:0;overflow:auto}
 .site-picker-fallback .site-native-custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:2px}
 .site-picker-fallback .site-native-custom-grid button{display:grid;place-items:center;background:transparent;color:var(--desktop-ink);border:0;border-radius:6px;padding:2px;min-height:28px;font-size:19px;cursor:pointer}
 .site-picker-fallback .site-native-custom-grid button:hover{background:var(--desktop-hover)}
 .site-picker-fallback .site-native-custom-heading{font-weight:500;color:var(--desktop-accent);padding:7px 2px}
+
+/* Compact, theme-matched gallery engagement row. */
+.jami-gallery .jami-gallery-card{display:flex;flex-direction:column}
+.jami-gallery .jami-gallery-stats{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--desktop-muted);font-size:11px;line-height:1.2}
+.jami-gallery :is(.jami-gallery-stats .jami-gallery-heart,.jami-gallery-note-stat,.jami-gallery-viewer .jami-gallery-heart){display:inline-flex!important;align-items:center;justify-content:center;gap:4px;width:auto!important;min-width:24px;height:24px;padding:2px 3px!important;background:transparent;border:0;border-radius:3px;color:var(--desktop-muted);font:inherit;font-size:11px;box-shadow:none;cursor:pointer;transform:none!important}
+.jami-gallery :is(.jami-gallery-stats .jami-gallery-heart,.jami-gallery-note-stat,.jami-gallery-viewer .jami-gallery-heart):is(:hover,:focus-visible){background:var(--desktop-hover)!important;color:var(--desktop-accent)}
+html.mobile-site .jami-gallery .jami-gallery-stats button{min-height:32px;min-width:38px}

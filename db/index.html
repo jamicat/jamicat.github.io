@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>dashboard</title>
 <link rel="stylesheet" href="dashboard.css?v=3">
-<link rel="stylesheet" href="/blog.css?v=8">
-<link rel="stylesheet" href="blog-admin.css?v=6"><link rel="stylesheet" href="/site-comments.css?v=9">
+<link rel="stylesheet" href="/blog.css?v=10">
+<link rel="stylesheet" href="blog-admin.css?v=6"><link rel="stylesheet" href="/site-comments.css?v=10">
 </head>
 <body>
 <div class="shell">
@@ -141,7 +141,7 @@
 <details class="chat-danger"><summary>clear all chat data</summary><p>this permanently deletes chat messages, associated uploads, reactions and chat archives. this cannot be undone.</p><button id="chatAdminClear" type="button" class="danger-button">clear all chat data</button></details>
 </section>
 </div></section>
-<section class="panel" id="panelArt" hidden><div class="panel-top"><h2><span>art </span><span class="heading-second">comments</span></h2><button id="artRefresh" type="button">refresh</button></div><select id="artFilter" class="art-filter" aria-label="filter artworks"><option value="">all artworks</option><option value="sona-teph">jamie & teph</option><option value="sona-feara">jamie & feara</option><option value="kemono-jamie">jamie kemonomimi!!</option><option value="kemono-jp">pen sketch & colouring pencils</option></select><div id="artList" class="art-list" aria-live="polite"></div><p class="status" id="artStatus" role="status"></p></section>
+<section class="panel" id="panelArt" hidden><div class="panel-top"><h2><span>art </span><span class="heading-second">comments</span></h2><button id="artRefresh" type="button">refresh</button></div><select id="artFilter" class="art-filter" aria-label="filter artworks"><option value="">all artworks</option><option value="sona-teph">jamie & teph</option><option value="sona-feara">jamie & feara</option><option value="kemono-jamie">jamie kemonomimi!!</option><option value="kemono-jp">pen sketch & colouring pencils</option></select><div id="artList" class="art-list" aria-live="polite"></div><details id="artBanDetails"><summary>banned commenters</summary><div id="artBanList"></div></details><p class="status" id="artStatus" role="status"></p></section>
 <section class="panel" id="panelUploads" hidden><div class="panel-top"><h2><span>art </span><span class="heading-second">uploads</span></h2><button type="button" id="uploadRefresh">refresh</button></div>
 <form id="galleryFolderForm" class="folder-create"><label>new folder<input id="newFolderName" type="text" maxlength="48" placeholder="folder name" required></label><button type="submit">create folder</button><span id="folderStatus" class="upload-status" role="status"></span></form>
 <div id="galleryFolderList" class="folder-list"></div>
@@ -175,7 +175,7 @@
 </section>
 <section class="panel" id="panelBlog" hidden>
 <div class="panel-top"><h2>blog</h2><div class="blog-admin-top"><label class="blog-enabled"><input type="checkbox" id="blogEnabled" disabled> enable blog</label><button type="button" id="blogAdminRefresh">refresh</button></div></div>
-<div class="blog-admin-options"><label><input type="checkbox" id="blogGlobalComments" checked> enable comments</label><label><input type="checkbox" id="blogGlobalVotes" checked> enable upvotes</label><label><input type="checkbox" id="blogApproval" checked> require comment approval</label><button type="button" id="blogSaveSettings">save settings</button></div>
+<details class="blog-global-settings"><summary>blog-wide settings</summary><div class="blog-admin-options"><label><input type="checkbox" id="blogGlobalComments" checked> allow comments on blog</label><label><input type="checkbox" id="blogGlobalVotes" checked> allow upvotes on blog</label><label><input type="checkbox" id="blogApproval" checked> require comment approval</label><button type="button" id="blogSaveSettings">save settings</button></div></details>
 <details id="blogModeration"><summary>blog comments &amp; banned commenters</summary><button type="button" id="blogCommentsRefresh">refresh comments</button><div id="blogModerationList"></div></details>
 <p id="blogAdminStatus" class="status" role="status"></p>
 <div class="blog-admin-grid">
@@ -247,7 +247,7 @@ document.getElementById('loginForm').addEventListener('submit',async event=>{
   } catch(e){status.textContent=String(e.message||"").toLowerCase()||'could not log in';}
   finally{button.disabled=false;}
 });
-logout.addEventListener('click',()=>{sessionStorage.removeItem(AUTH_KEY);password='';dashboard.hidden=true;login.hidden=false;logout.hidden=true;window.dashboardGuestbook.reset();window.dashboardPlaylist.reset();window.dashboardMailbox.reset();window.dashboardChat.reset();window.dashboardBlog.reset();appearanceRequest++;artGeneration++;uploadGeneration++;appearanceSettings=null;for(const id of ['artList','uploadList','galleryFolderList','terminalOrder','chatOrder'])document.getElementById(id).replaceChildren();appearanceForm.reset();appearanceSave.disabled=true;});
+logout.addEventListener('click',()=>{sessionStorage.removeItem(AUTH_KEY);password='';dashboard.hidden=true;login.hidden=false;logout.hidden=true;window.dashboardGuestbook.reset();window.dashboardPlaylist.reset();window.dashboardMailbox.reset();window.dashboardChat.reset();window.dashboardBlog.reset();appearanceRequest++;artGeneration++;uploadGeneration++;appearanceSettings=null;for(const id of ['artList','artBanList','uploadList','galleryFolderList','terminalOrder','chatOrder'])document.getElementById(id).replaceChildren();appearanceForm.reset();appearanceSave.disabled=true;});
 document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel)));
 document.querySelectorAll('[data-reload]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.reload==='guestbook')window.dashboardGuestbook.refresh();else window.dashboardPlaylist.refresh();}));
 const appearanceForm=document.getElementById('appearanceForm');
@@ -329,7 +329,7 @@ async function refreshArt(){
     if(id!==artGeneration||credential!==password)return;
     const res=await fetch(`${API}/api/admin/art/comments`,{headers:{Authorization:`Bearer ${password}`},cache:'no-store'});
     if(!res.ok)throw new Error('could not load comments');
-    const comments=await res.json();if(id!==artGeneration||credential!==password)return;const selected=document.getElementById('artFilter').value;
+    const data=await res.json();if(id!==artGeneration||credential!==password)return;const comments=Array.isArray(data)?data:data.comments||[];const bans=Array.isArray(data)?[]:data.bans||[];const banList=document.getElementById("artBanList");banList.replaceChildren();for(const ban of bans){const row=make("div",undefined,"actions");row.append(make("span",ban.name+" · "+window.JmeowComments.date(ban.created_at)),actionButton("unban",ban,"unban"));banList.append(row)}if(!bans.length)banList.append(make("p","none"));const selected=document.getElementById('artFilter').value;
     const visible=comments.filter(c=>!selected||c.art_id===selected);
     if(!visible.length)artList.append(make('p','no notes here yet...'));
     for(const c of visible){
@@ -340,7 +340,7 @@ async function refreshArt(){
       const textarea=make('textarea');textarea.value=c.reply||'';textarea.maxLength=500;textarea.placeholder='write a reply...';card.append(window.JmeowComments.replyPicker(textarea));
       const actions=make('div',undefined,'actions');
       if(c.status==='pending')actions.append(actionButton('approve',c,'approve'));
-      actions.append(actionButton('save reply',c,'reply',()=>textarea.value),actionButton('delete',c,'delete'));
+      actions.append(actionButton('save reply',c,'reply',()=>textarea.value),actionButton('delete',c,'delete'));if(c.can_ban)actions.append(actionButton('ban commenter',c,'ban'));
       card.append(actions);artList.append(card);
     }
     artStatus.textContent=`${visible.length} ${visible.length===1?'note':'notes'}`;
@@ -349,10 +349,10 @@ async function refreshArt(){
 function actionButton(label,comment,action,getReply){
   const button=make('button',label);button.type='button';
   button.addEventListener('click',async()=>{
-    if(action==='delete'&&!confirm('delete this note?'))return;
+    if(action==='delete'&&!confirm('delete this note?'))return;if(action==='ban'&&!confirm('ban this commenter from gallery, blog and guestbook comments?'))return;
     button.disabled=true;artStatus.textContent='saving...';
     try{
-      const response=await fetch(`${API}/api/admin/art/comments`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${password}`},body:JSON.stringify({id:comment.id,action,reply:getReply?getReply():undefined})});
+      const response=await fetch(`${API}/api/admin/art/comments`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${password}`},body:JSON.stringify({id:comment.id,action,hash:comment.ip_hash,reply:getReply?getReply():undefined})});
       if(!response.ok)throw new Error('could not update note');await refreshArt();
     }catch(e){artStatus.textContent=String(e.message||"").toLowerCase()||'could not save';button.disabled=false;}
   });return button;
@@ -550,7 +550,7 @@ document.getElementById('artFilter').addEventListener('change',refreshArt);
 </script>
 <script src="dashboard-tools.js?v=5"></script>
 <script src="chat-admin.js?v=2"></script>
-<script src="/comment-emojis.js?v=1"></script><script src="/site-comments.js?v=6"></script><script src="/blog-common.js?v=5"></script>
+<script src="/comment-emojis.js?v=1"></script><script src="/site-comments.js?v=7"></script><script src="/blog-common.js?v=5"></script>
 <script src="blog-admin.js?v=7"></script>
 <script>
 if(password){const credential=password;verify(credential).then(ok=>{if(password!==credential)return;if(ok)showDashboard();else{sessionStorage.removeItem(AUTH_KEY);password='';}}).catch(()=>{if(password===credential){sessionStorage.removeItem(AUTH_KEY);password='';}});}

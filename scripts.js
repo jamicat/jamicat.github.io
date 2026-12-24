@@ -5009,18 +5009,46 @@ function jamiArtInView(art) {
   return true;
 }
 
-function jamiArtHeart(art) {
+const jamiArtEngagementApi='https://api.jmeow.co.uk/api/art/engagement';
+let jamiArtStats=new Map(),jamiArtStatsRequest=0;
+const jamiArtVotePending=new Set();
+const jamiArtVoteSyncKey='jmeow-art-vote-sync-v1';
+let jamiArtSynced=(()=>{try{return JSON.parse(localStorage.getItem(jamiArtVoteSyncKey)||'{}')||{}}catch{return {}}})();
+function jamiArtRememberSync(id,active){jamiArtSynced[id]=active;try{localStorage.setItem(jamiArtVoteSyncKey,JSON.stringify(jamiArtSynced))}catch{}}
+async function jamiArtSyncSavedVotes(){
+ for(const art of jamiArtEntries){const active=jamiArtFavourites.includes(art.id);if((active||jamiArtSynced[art.id]!==undefined)&&jamiArtSynced[art.id]!==active)await jamiArtSetVote(art.id,active);}
+}
+function jamiArtCount(id,key){return jamiArtStats.has(id)?String(jamiArtStats.get(id)[key]||0):'…'}
+function jamiArtPaintStats(){
+ document.querySelectorAll('[data-art-vote-count]').forEach(n=>n.textContent=jamiArtCount(n.dataset.artVoteCount,'votes'));
+ document.querySelectorAll('[data-art-note-count]').forEach(n=>n.textContent=jamiArtCount(n.dataset.artNoteCount,'notes'));
+}
+async function jamiArtRefreshStats(){
+ const seq=++jamiArtStatsRequest;
+ try{const r=await fetch(jamiArtEngagementApi,{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(seq!==jamiArtStatsRequest)return;
+ jamiArtStats=new Map(jamiArtEntries.map(a=>[a.id,data.counts?.[a.id]||{votes:0,notes:0}]));jamiArtPaintStats();
+ }catch{}
+}
+async function jamiArtSetVote(id,active){
+ if(jamiArtVotePending.has(id))return;
+ jamiArtVotePending.add(id);++jamiArtStatsRequest;document.querySelectorAll("[data-jami-favourite]").forEach(b=>{if(b.dataset.jamiFavourite===id)b.disabled=true});
+ try{const r=await fetch(jamiArtEngagementApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art_id:id,visitor:window.JmeowComments.visitor,active})});if(!r.ok)throw Error('vote unavailable');const data=await r.json();jamiArtStats.set(id,data);jamiArtRememberSync(id,active);jamiArtPaintStats();}
+ catch{jamiArtStats.delete(id);jamiArtPaintStats();}
+ finally{jamiArtVotePending.delete(id);document.querySelectorAll('[data-jami-favourite]').forEach(b=>{if(b.dataset.jamiFavourite===id)b.disabled=false});}
+}
+function jamiArtHeart(art,withCount=false) {
   const active = jamiArtFavourites.includes(art.id);
-  return `<button class="jami-gallery-heart${active ? ' is-favourite' : ''}" type="button" data-jami-favourite="${art.id}" aria-label="${active ? 'remove' : 'add'} ${jamiArtEscape(art.title)} ${active ? 'from' : 'to'} favourites" aria-pressed="${active}" title="${active ? 'remove favourite' : 'favourite'}"><span class="site-icon site-icon-heart" aria-hidden="true"></span></button>`;
+  return `<button class="jami-gallery-heart${active ? ' is-favourite' : ''}" type="button" data-jami-favourite="${art.id}" aria-label="${active ? 'remove' : 'add'} ${jamiArtEscape(art.title)} ${active ? 'from' : 'to'} favourites" aria-pressed="${active}" title="${active ? 'remove favourite' : 'favourite'}" ${jamiArtVotePending.has(art.id)?'disabled':''}><span class="site-icon site-icon-heart" aria-hidden="true"></span>${withCount?'<span data-art-vote-count="'+jamiArtEscape(art.id)+'">'+jamiArtCount(art.id,'votes')+'</span>':''}</button>`;
 }
 
 function jamiArtCard(art, index) {
   return `<article class="jami-gallery-card" data-paw-tone="${jamiArtEntries.indexOf(art) % 3}" style="--photo-turn:${index % 2 ? '2.4deg' : '-2.4deg'}">
     <div class="jami-gallery-photo"><button class="jami-gallery-image-button" type="button" data-jami-open="${art.id}" aria-label="view ${jamiArtEscape(art.title)}"><img src="${art.thumb}" alt="${jamiArtEscape(art.title)}" loading="lazy"></button><span class="jami-gallery-paw" aria-hidden="true">${jamiArtPaw()}</span></div>
-    <div class="jami-gallery-caption"><div class="jami-gallery-name">${jamiArtEscape(art.title)}</div>${jamiArtHeart(art)}</div>
+    <div class="jami-gallery-caption"><div class="jami-gallery-name">${jamiArtEscape(art.title)}</div></div>
     ${art.caption ? `<p class="jami-gallery-detail">${jamiArtEscape(art.caption)}</p>` : ''}
     ${art.artist ? `<p class="jami-gallery-credit">${art.group.startsWith('kemono-') ? 'drawn by' : 'art by'} ${jamiArtEscape(art.artist)}</p>` : ''}
-  </article>`;
+    <div class="jami-gallery-stats">${jamiArtHeart(art,true)}<button type="button" class="jami-gallery-note-stat" data-jami-open="${jamiArtEscape(art.id)}" data-jami-notes="true" aria-label="view notes for ${jamiArtEscape(art.title)}"><span class="site-icon site-icon-comment" aria-hidden="true"></span><span data-art-note-count="${jamiArtEscape(art.id)}">${jamiArtCount(art.id,'notes')}</span></button></div>
+  </article>` ;
 }
 
 function jamiArtFolder(id, label, entries, index) {
@@ -5046,7 +5074,7 @@ async function jamiArtOpenFullscreen(index) {
       jamiArtLightbox.destroy();
       jamiArtLightbox = null;
     }
-    const visibleIds = [...(document.getElementById('artGallery')?.querySelectorAll('[data-jami-open]') || [])]
+    const visibleIds = [...(document.getElementById('artGallery')?.querySelectorAll('.jami-gallery-image-button[data-jami-open]') || [])]
       .map(button => button.dataset.jamiOpen);
     const entries = visibleIds.length
       ? visibleIds.map(id => jamiArtEntries.find(entry => entry.id === id)).filter(Boolean)
@@ -5173,7 +5201,7 @@ function jamiRenderArtGallery() {
     const art = jamiArtEntries[jamiArtSelected];
     const siblings = jamiArtEntries.filter(entry => entry.group === art.group);
     const at = siblings.findIndex(entry => entry.id === art.id);
-    content = `<div class="jami-gallery-viewer"><button class="jami-gallery-viewer-frame" type="button" data-jami-enlarge="true" aria-label="view ${jamiArtEscape(art.title)} fullscreen"><img src="${art.url}" alt="${jamiArtEscape(art.title)}"></button><div class="jami-gallery-caption"><strong class="jami-gallery-name">${jamiArtEscape(art.title)}</strong>${jamiArtHeart(art)}</div>${art.caption ? `<p class="jami-gallery-detail">${jamiArtEscape(art.caption)}</p>` : ''}${art.artist ? `<p class="jami-gallery-credit">${art.group.startsWith('kemono-') ? 'drawn by' : 'art by'} ${jamiArtEscape(art.artist)}</p>` : ''}<div class="jami-gallery-viewer-actions"><button type="button" data-jami-step="-1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="previous artwork">‹</button><span>${at + 1} / ${siblings.length}</span><button type="button" data-jami-step="1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="next artwork">›</button><a href="${art.url}" target="_blank" rel="noopener noreferrer">original ↗</a></div><section class="jami-art-comments" data-jami-comments="${jamiArtEscape(art.id)}" aria-label="artwork comments"><div class="jami-art-comments-head"><span>little notes</span><span data-jami-comment-count></span></div><div class="jami-art-comment-list" aria-live="polite">loading notes...</div><form class="jami-art-comment-form" data-jami-comment-form><input name="name" type="text" required maxlength="40" placeholder="your name" aria-label="your name"><textarea name="comment" required minlength="2" maxlength="500" rows="2" placeholder="leave a note..." aria-label="your comment"></textarea><input class="jami-art-honey" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">submit</button><span class="jami-art-comment-status" role="status"></span></form></section></div>`;
+    content = `<div class="jami-gallery-viewer"><button class="jami-gallery-viewer-frame" type="button" data-jami-enlarge="true" aria-label="view ${jamiArtEscape(art.title)} fullscreen"><img src="${art.url}" alt="${jamiArtEscape(art.title)}"></button><div class="jami-gallery-caption"><strong class="jami-gallery-name">${jamiArtEscape(art.title)}</strong>${jamiArtHeart(art,true)}</div>${art.caption ? `<p class="jami-gallery-detail">${jamiArtEscape(art.caption)}</p>` : ''}${art.artist ? `<p class="jami-gallery-credit">${art.group.startsWith('kemono-') ? 'drawn by' : 'art by'} ${jamiArtEscape(art.artist)}</p>` : ''}<div class="jami-gallery-viewer-actions"><button type="button" data-jami-step="-1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="previous artwork">‹</button><span>${at + 1} / ${siblings.length}</span><button type="button" data-jami-step="1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="next artwork">›</button><a href="${art.url}" target="_blank" rel="noopener noreferrer">original ↗</a></div><section class="jami-art-comments" data-jami-comments="${jamiArtEscape(art.id)}" aria-label="artwork comments"><div class="jami-art-comments-head"><span>little notes</span><span data-jami-comment-count></span></div><div class="jami-art-comment-list" aria-live="polite">loading notes...</div><form class="jami-art-comment-form" data-jami-comment-form><input name="name" type="text" required maxlength="40" placeholder="your name" aria-label="your name"><textarea name="comment" required minlength="2" maxlength="500" rows="2" placeholder="leave a note..." aria-label="your comment"></textarea><input class="jami-art-honey" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">submit</button><span class="jami-art-comment-status" role="status"></span></form></section></div>`;
   } else {
     const entries = jamiArtEntries.filter(jamiArtInView);
     const label = jamiUploadedFolders.find(folder => folder.id === jamiArtView)?.name || section?.title || '';
@@ -5192,13 +5220,15 @@ function jamiRenderArtGallery() {
     jamiArtSelected = index;
     jamiArtView = 'viewer';
     jamiRenderArtGallery();
+    if(button.dataset.jamiNotes)wrap.querySelector('.jami-art-comments')?.scrollIntoView({block:'nearest'});
   }));
   wrap.querySelector('[data-jami-enlarge]')?.addEventListener('click', () => jamiArtOpenFullscreen(jamiArtSelected));
   jamiArtBindComments(wrap);
   wrap.querySelectorAll('[data-jami-favourite]').forEach(button => button.addEventListener('click', () => {
-    const id = button.dataset.jamiFavourite;
+    const id = button.dataset.jamiFavourite;if(jamiArtVotePending.has(id))return;
     jamiArtFavourites = jamiArtFavourites.includes(id) ? jamiArtFavourites.filter(saved => saved !== id) : [...jamiArtFavourites, id];
     try { localStorage.setItem(jamiArtStorageKey, JSON.stringify(jamiArtFavourites)); } catch {}
+    jamiArtSetVote(id,jamiArtFavourites.includes(id));
     jamiRenderArtGallery();
   }));
   wrap.querySelector('[data-jami-filter]')?.addEventListener('click', () => {
@@ -5223,7 +5253,7 @@ function showArt() {
   jamiArtFavouritesOnly = false;
   setTerminalContent('<section id="artGallery" class="jami-gallery" aria-label="art gallery"></section>');
   jamiRenderArtGallery();
-  jamiLoadUploadedArt();
+  jamiLoadUploadedArt().then(async()=>{await jamiArtRefreshStats();await jamiArtSyncSavedVotes()});
   applyTheme(getSiteTheme());
 }
 
