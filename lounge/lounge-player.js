@@ -1396,17 +1396,19 @@ function setVideoBackdropPlaying(playing) {
   const active = playing === true;
   const background = document.getElementById("bgndVideo");
   if (!background) return;
-  const changed = background.classList.contains("is-video-playing") !== active;
+  const popout = window.SiteVideoPopout?.isActive() === true;
+  const backdropActive = active && !popout;
+  const changed = document.body.classList.contains("video-backdrop-active") !== backdropActive;
   background.classList.toggle("is-video-playing", active);
-  document.body.classList.toggle("video-backdrop-active", active);
+  document.body.classList.toggle("video-backdrop-active", backdropActive);
   const iframe = background.querySelector("iframe");
   if (iframe) {
-    iframe.style.setProperty("opacity", active ? "1" : "0", "important");
-    iframe.style.setProperty("visibility", active ? "visible" : "hidden", "important");
+    iframe.style.setProperty("opacity", active || popout ? "1" : "0", "important");
+    iframe.style.setProperty("visibility", active || popout ? "visible" : "hidden", "important");
   }
   if (changed) {
     window.dispatchEvent(new CustomEvent("site-video-backdrop-state", {
-      detail: { playing: active }
+      detail: { playing: backdropActive, videoPlaying: active }
     }));
   }
 }

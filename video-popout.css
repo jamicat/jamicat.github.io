@@ -1,0 +1,65 @@
+/* Shared desktop video window; existing fullscreen video rules are untouched. */
+:root {
+  --video-window-line: var(--desktop-line, #8097b4);
+  --video-window-header: var(--desktop-header, #263348);
+  --video-window-ink: var(--desktop-accent, #e0e9f3);
+}
+html[data-lounge-chat-theme="original"] { --video-window-line:#64748b; --video-window-header:#272a35; --video-window-ink:#e3e7ef; }
+html[data-lounge-chat-theme="stars"] { --video-window-line:#b5afe4; --video-window-header:#a39bd8; --video-window-ink:#332952; }
+html[data-lounge-chat-theme="paws"] { --video-window-line:#c98ba8; --video-window-header:#e4adc7; --video-window-ink:#65405a; }
+html[data-lounge-chat-theme="vaporwave"] { --video-window-line:#9873b5; --video-window-header:#39234e; --video-window-ink:#f0d4fa; }
+#siteVideoWallpaper { display:none; position:fixed; inset:0; z-index:0; pointer-events:none; background:#0d1421; }
+body.video-popout-active #siteVideoWallpaper { display:block; }
+body.lounge-only[data-lounge-background="none"] #siteVideoWallpaper { background:#000!important; }
+body.video-popout-active #bgndVideo {
+  position:fixed!important; inset:0 auto auto 0!important;
+  width:var(--site-video-w)!important; height:var(--site-video-h)!important;
+  transform:translate(var(--site-video-x),var(--site-video-y))!important;
+  box-sizing:border-box; z-index:80!important;
+  border:1px solid var(--video-window-line); border-radius:4px;
+  background:#101116!important; box-shadow:2px 2px 0 rgba(0,0,0,.18);
+  pointer-events:auto!important; overflow:hidden; touch-action:none;
+}
+body.video-popout-active #bgndVideo iframe {
+  position:absolute!important; top:24px!important; left:0!important;
+  width:100%!important; height:calc(100% - 24px)!important;
+  min-width:0!important; min-height:0!important;
+  max-width:none!important; max-height:none!important;
+  transform:none!important; transition:none!important; border:0;
+  opacity:1!important; visibility:visible!important; pointer-events:none;
+}
+.site-video-popout-header {
+  position:absolute; inset:0 0 auto; height:24px;
+  display:flex; align-items:center; justify-content:space-between; padding:0 6px 0 9px;
+  box-sizing:border-box; color:var(--video-window-ink); background:var(--video-window-header);
+  font-size:10px; border-bottom:1px solid var(--video-window-line);
+  cursor:grab; user-select:none; touch-action:none; z-index:2;
+}
+.site-video-popout-header:active { cursor:grabbing; }
+.site-video-popout-grip {
+  position:absolute; right:0; bottom:0; width:16px; height:16px; z-index:3;
+  cursor:nwse-resize; touch-action:none;
+  background:linear-gradient(135deg,transparent 51%,var(--video-window-line) 52% 58%,transparent 59% 68%,var(--video-window-line) 69% 75%,transparent 76%);
+}
+.site-video-popout-header[hidden],.site-video-popout-grip[hidden] { display:none!important; }
+.site-video-popout-toggle { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; padding:2px; color:inherit; background:transparent; border:0; cursor:pointer; }
+.site-video-popout-toggle svg { display:block; width:15px; height:15px; fill:none; }
+.site-video-popout-toggle:hover,.site-video-popout-toggle[aria-pressed="true"] { background:rgba(127,127,127,.15); }
+.site-video-popout-toggle:focus-visible { outline:1px solid currentColor; outline-offset:1px; }
+.site-video-restore { color:inherit; width:20px; height:20px; }
+.homepage-media-controls .site-video-top-toggle { width:20px; height:20px; }
+.local-playlist-transport .site-video-popout-toggle svg { width:13px; height:13px; }
+#loungeVideoPopoutControls {
+  position:fixed; top:16px; left:16px; z-index:200; padding:4px;
+  color:var(--video-window-ink); background:var(--video-window-header);
+  border:1px solid var(--video-window-line); border-radius:4px;
+}
+#loungeVideoPopoutControls .site-video-popout-toggle { width:24px; height:24px; }
+body.video-popout-active [data-watch-party-video-mode] { display:none!important; }
+/* Match the existing art-viewer isolation without disrupting the iframe. */
+body.video-popout-active:has(.lg-outer.lg-visible) #bgndVideo,body.video-popout-active:has(.lg-backdrop.in) #bgndVideo,
+body:has(.lg-outer.lg-visible) #loungeVideoPopoutControls,body:has(.lg-backdrop.in) #loungeVideoPopoutControls { visibility:hidden; opacity:0; pointer-events:none!important; }
+html.mobile-site .site-video-popout-toggle,html.mobile-site #loungeVideoPopoutControls { display:none!important; }
+@media (hover:none),(pointer:coarse) {
+  .site-video-popout-toggle,#loungeVideoPopoutControls { display:none!important; }
+}

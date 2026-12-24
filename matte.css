@@ -76,13 +76,13 @@ html.theme-default {
     radial-gradient(circle 1px at 2px 2px, #526958 90%, transparent 100%),
     conic-gradient(from 90deg at 50% 50%, rgba(100,137,95,.15) 0 25%, rgba(0,0,0,.06) 25% 50%, rgba(100,137,95,.15) 50% 75%, rgba(0,0,0,.06) 75%);
 }
-html[data-site-background="theme"] #bgndVideo:not(.is-video-playing) {
+html[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
   background-color: var(--desktop-bg, #0d1421);
   background-image: var(--desktop-tile, none);
   background-size: var(--desktop-tile-size, 34px 34px);
 }
-html[data-site-background="stars"] #bgndVideo:not(.is-video-playing) { background: #0d1421; }
-html[data-site-background="blank"] #bgndVideo:not(.is-video-playing) { background: #15171c; }
+html[data-site-background="stars"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #0d1421; }
+html[data-site-background="blank"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #15171c; }
 html:not([data-site-background="stars"]) #jamiStarfield,
 body.video-backdrop-active #jamiStarfield { display: none !important; }
 
@@ -643,10 +643,10 @@ html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami
 }
 
 @supports (mask-composite: intersect) {
-  html.theme-pastel[data-site-background="theme"] #bgndVideo:not(.is-video-playing) {
+  html.theme-pastel[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
     background-image: none;
   }
-  html.theme-pastel[data-site-background="theme"] #bgndVideo:not(.is-video-playing)::before {
+  html.theme-pastel[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout)::before {
     content: "";
     position: absolute;
     inset: 0;
