@@ -1,0 +1,57 @@
+:is(.letter-maker-paper,.mailbox-paper) :is(.letter-maker-message,.letter-maker-signature,.mailbox-message,.mailbox-signature) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 8cqw 0 0;
+  border: 0;
+  color: var(--letter-text-colour);
+  font-weight: 400;
+  font-style: normal;
+  text-shadow: 0 1px 0 rgba(255,255,255,.32);
+  overflow: hidden;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+:is(.letter-maker-paper,.mailbox-paper) :is(.letter-maker-message,.mailbox-message) {
+  line-height: 1.9;
+  letter-spacing: .01em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+:is(.letter-maker-paper,.mailbox-paper) :is(.letter-maker-signature,.mailbox-signature) {
+  display: block;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  text-align: right;
+  letter-spacing: normal;
+}
+:is(.letter-maker-paper,.mailbox-paper) :is(.letter-maker-message,.letter-maker-signature,.mailbox-message,.mailbox-signature) :is(b,strong) {
+  font-weight: 700;
+}
+:is(.letter-maker-paper,.mailbox-paper) :is(.letter-maker-message,.letter-maker-signature,.mailbox-message,.mailbox-signature) :is(i,em) {
+  font-style: italic;
+}
+:is(.letter-maker-paper,.mailbox-paper)[data-letter-font="fredoka"] :is(.letter-maker-message,.letter-maker-signature,.mailbox-message,.mailbox-signature) {
+  font-family: "Site Fredoka", Fredoka, sans-serif;
+}
+:is(.letter-maker-paper,.mailbox-paper)[data-letter-font="storybook"] :is(.letter-maker-message,.letter-maker-signature,.mailbox-message,.mailbox-signature) {
+  font-family: "spirits", serif;
+}
+:is(.letter-maker-paper,.mailbox-paper)[data-letter-font="fink"] :is(.letter-maker-message,.letter-maker-signature,.mailbox-message,.mailbox-signature) {
+  font-family: "Fink", serif;
+}
+html body #letterMakerOverlay .letter-maker-paper .letter-maker-drag-handle {
+  width: min(24px,7cqw);
+  height: min(24px,7cqw);
+  min-height: 0;
+  right: .5cqw;
+}
+html.mobile-site body #letterMakerOverlay .letter-maker-drag-handle::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}

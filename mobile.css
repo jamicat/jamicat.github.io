@@ -907,7 +907,7 @@ html.mobile-site.mobile-landscape:not(.mobile-keyboard) body > :is(#chatThemeMen
     grid-row: 1;
     min-width: 0 !important;
   }
-  html.mobile-site.mobile-landscape[data-mobile-view="music"] body:has(#bgndVideo.is-video-playing) #bgndVideo.is-video-playing {
+  html.mobile-site.mobile-landscape:not(.mobile-video-expanded)[data-mobile-view="music"] body:has(#bgndVideo.is-video-playing) #bgndVideo.is-video-playing {
     grid-column: 1;
     grid-row: 1;
     position: sticky !important;
@@ -920,7 +920,7 @@ html.mobile-site.mobile-landscape:not(.mobile-keyboard) body > :is(#chatThemeMen
     min-width: 0 !important;
   }
 }
-html.mobile-site.mobile-landscape[data-mobile-view="music"] body #bgndVideo.is-video-playing {
+html.mobile-site.mobile-landscape:not(.mobile-video-expanded)[data-mobile-view="music"] body #bgndVideo.is-video-playing {
   width: min(100%,calc((var(--mobile-vh) - var(--landscape-pad-top) - var(--landscape-pad-bottom)) * 16 / 9)) !important;
   justify-self: center;
 }
@@ -955,9 +955,6 @@ html.mobile-site body #letterMakerOverlay .letter-maker-drag-handle {
   min-height: 24px;
   top: 2px;
   right: 4px;
-}
-html.mobile-site body #letterMakerOverlay :is(.letter-maker-message,.letter-maker-signature) {
-  padding-right: 30px;
 }
 html.mobile-site body #letterMakerOverlay :is(#letterMakerFont,.letter-maker-size,.letter-maker-send) {
   font-size: 12px;
@@ -1075,4 +1072,107 @@ html.mobile-site.mobile-landscape body #letterMakerEmojiPopover em-emoji-picker 
     grid-template-columns: repeat(3,36px);
     justify-content: center;
   }
+}
+
+html.mobile-site.mobile-landscape body .jami-saved-remix-overlay:not([hidden]) {
+  inset: 0 !important;
+  height: var(--mobile-vh) !important;
+  padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)) !important;
+  overflow: hidden !important;
+}
+html.mobile-site.mobile-landscape body .jami-saved-remix-manager {
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+html.mobile-site.mobile-landscape body .jami-saved-remix-grid {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  grid-template-columns: repeat(auto-fill,minmax(min(240px,100%),1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  overscroll-behavior: contain;
+  overflow-y: auto !important;
+}
+html.mobile-site.mobile-landscape body .jami-saved-remix-card {
+  display: grid;
+  grid-template-columns: minmax(72px,35%) minmax(0,1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  min-height: min-content;
+}
+html.mobile-site.mobile-landscape body .jami-saved-remix-thumb {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  height: auto;
+  align-self: center;
+}
+html.mobile-site.mobile-landscape body .jami-saved-remix-meta {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+html.mobile-site.mobile-landscape body .jami-saved-remix-actions {
+  grid-column: 2;
+  grid-row: 2;
+  flex-wrap: wrap;
+}
+html.mobile-site.mobile-landscape body .jami-saved-remix-action {
+  min-height: 32px;
+}
+html.mobile-site body #localPlaylistSeekWrap {
+  height: 30px;
+}
+html.mobile-site body #localPlaybackControls {
+  flex-shrink: 0;
+}
+html.mobile-site body .homepage-media-controls .normal-progress-wrap:not(.hidden) {
+  min-width: 48px;
+}
+html.mobile-site:not(.site-watch-party-active)[data-mobile-view="music"] body:not(.lounge-only) #bgndVideo.is-video-playing #mobileVideoExpand,
+html.mobile-site.mobile-video-expanded[data-mobile-view="music"] body:not(.lounge-only) #mobileVideoExpand {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: auto;
+  touch-action: manipulation;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+html.mobile-site.mobile-video-expanded {
+  overflow: hidden !important;
+}
+html.mobile-site.mobile-video-expanded[data-mobile-view="music"] body:not(.lounge-only) #bgndVideo {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: var(--mobile-vh,100dvh) !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  z-index: 100040 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+html.mobile-site.mobile-video-expanded[data-mobile-view="music"] body:not(.lounge-only) #bgndVideo :is(#background-video-iframe,iframe) {
+  position: absolute !important;
+  inset: 50% auto auto 50% !important;
+  width: min(100%,calc(var(--mobile-vh,100dvh) * 16 / 9)) !important;
+  height: min(100%,calc(100vw * 9 / 16)) !important;
+  transform: translate(-50%,-50%) !important;
+  max-width: none !important;
+  max-height: none !important;
+  transition: none !important;
+}
+html.mobile-site.mobile-video-expanded #bgndVideo:fullscreen {
+  width: 100vw !important;
+  height: 100dvh !important;
 }

@@ -1149,6 +1149,9 @@ const toggleBtn =
 const nextTrackBtn =
   document.getElementById("nextTrack");
 
+const previousTrackBtn =
+  document.getElementById("previousTrack");
+
 const playIcon =
   document.getElementById("playIcon");
 
@@ -3940,6 +3943,7 @@ window.setTerminalPlaybackControlsVisible =
       "hidden",
       !visible
     );
+    previousTrackBtn?.classList.toggle("hidden", !visible);
 
     if (!visible) {
       normalProgressWrap?.classList.add(
@@ -4009,6 +4013,8 @@ nextTrackBtn?.addEventListener(
     playNextNormalVideo();
   }
 );
+
+previousTrackBtn?.addEventListener("click", localPlaylistPreviousVideo);
 
 function setNormalProgressFromPointer(
   event
@@ -4565,10 +4571,15 @@ function updateLocalPlaylistWindowVisibility() {
   }
 }
 
+function localPlaylistSeekLeft(ratio) {
+  const clamped = Math.max(0, Math.min(1, ratio));
+  return `calc(${clamped * 100}% + ${7 - clamped * 14}px)`;
+}
+
 function updateLocalPlaylistTimeTip(tip, ratio, time) {
   if (!tip || !localPlaylistSeek) return;
   tip.textContent = localPlaylistTime(time);
-  tip.style.left = `${Math.max(0, Math.min(100, ratio * 100))}%`;
+  tip.style.left = localPlaylistSeekLeft(ratio);
 }
 
 function updateLocalPlaylistHoverTip(event) {
@@ -4577,7 +4588,7 @@ function updateLocalPlaylistHoverTip(event) {
   if (duration <= 0) return;
   const rect = localPlaylistSeek.getBoundingClientRect();
   if (!rect.width) return;
-  const ratio = getRangePointerRatio(localPlaylistSeek, event.clientX, 11);
+  const ratio = getRangePointerRatio(localPlaylistSeek, event.clientX, 14);
   updateLocalPlaylistTimeTip(localPlaylistHoverTooltip, ratio, ratio * duration);
   localPlaylistHoverTooltip.classList.add("visible");
   const currentRatio = Math.max(0, Math.min(1, (player && playerReady ? Number(player.getCurrentTime?.()) || 0 : 0) / duration));
@@ -4619,20 +4630,24 @@ function updateLocalPlaylistCat() {
   }
 }
 
+function renderLocalPlaylistSeek(ratio, elapsed) {
+  ratio = Math.max(0, Math.min(1, ratio));
+  document.getElementById("localPlaylistElapsed").textContent = localPlaylistTime(elapsed);
+  if (!localPlaylistSeek) return;
+  localPlaylistSeek.value = String(Math.round(ratio * Number(localPlaylistSeek.max)));
+  localPlaylistSeek.style.setProperty("--playlist-progress", `${ratio * 100}%`);
+  if (localPlaylistNoteThumb) localPlaylistNoteThumb.style.left = localPlaylistSeekLeft(ratio);
+  updateLocalPlaylistTimeTip(localPlaylistCurrentTooltip, ratio, elapsed);
+}
+
 function updateLocalPlaylistProgress() {
   if (!localPlaylistWindow || localPlaylistWindow.hidden || playbackMode !== "normal") return;
   const duration = player && playerReady ? Number(player.getDuration?.()) || 0 : 0;
   const elapsed = player && playerReady ? Number(player.getCurrentTime?.()) || 0 : 0;
-  document.getElementById("localPlaylistElapsed").textContent = localPlaylistTime(elapsed);
   document.getElementById("localPlaylistDuration").textContent = localPlaylistTime(duration);
-  if (localPlaylistCurrentTooltip && duration > 0) {
-    updateLocalPlaylistTimeTip(localPlaylistCurrentTooltip, Math.min(1, elapsed / duration), elapsed);
-  }
-  if (!localPlaylistSeekBusy && localPlaylistSeek) {
-    localPlaylistSeek.value = duration > 0 ? String(Math.round(Math.min(1, elapsed / duration) * 1000)) : "0";
-    localPlaylistSeek.style.setProperty("--playlist-progress", `${duration > 0 ? Math.min(100, elapsed / duration * 100) : 0}%`);
-    if (localPlaylistNoteThumb) localPlaylistNoteThumb.style.left = `${duration > 0 ? Math.min(100, elapsed / duration * 100) : 0}%`;
-  }
+  if (localPlaylistSeekBusy) return;
+  renderLocalPlaylistSeek(duration > 0 ? elapsed / duration : 0, elapsed);
+
 }
 
 function updateLocalPlaylistWindow() {
@@ -4831,17 +4846,60 @@ if (localPlaylistWindow) {
     heart.classList.add("is-popping");
     updateLocalPlaylistWindow();
   });
-  localPlaylistSeek.addEventListener("pointerdown", () => {
-    localPlaylistSeekBusy = true;
+  let localPlaylistSeekPointer = null;
+  let localPlaylistPendingTime = null;
+  let localPlaylistSeekVideo = null;
+  const canSeekLocalPlaylist = () => playbackMode === "normal" && playerReady && getNormalProgressDuration() > 0;
+  const previewLocalPlaylistPointer = event => {
+    const duration = getNormalProgressDuration();
+    const ratio = getRangePointerRatio(localPlaylistSeek, event.clientX, 14);
+    localPlaylistPendingTime = ratio * duration;
+    renderLocalPlaylistSeek(ratio, localPlaylistPendingTime);
     localPlaylistCurrentTooltip?.classList.add("visible");
-  });
-  localPlaylistSeek.addEventListener("pointerenter", () => {
-    localPlaylistCurrentTooltip?.classList.add("visible");
-  });
-  localPlaylistSeek.addEventListener("pointermove", updateLocalPlaylistHoverTip);
-  localPlaylistSeek.addEventListener("pointerleave", () => {
     localPlaylistHoverTooltip?.classList.remove("visible");
-    if (!localPlaylistSeekBusy) localPlaylistCurrentTooltip?.classList.remove("visible");
+  };
+  const finishLocalPlaylistPointer = (event, commit) => {
+    if (localPlaylistSeekPointer === null || event?.pointerId !== localPlaylistSeekPointer) return;
+    if (commit && canSeekLocalPlaylist() && loadedVideoId === localPlaylistSeekVideo) previewLocalPlaylistPointer(event);
+    const pointerId = localPlaylistSeekPointer;
+    const targetTime = localPlaylistPendingTime;
+    localPlaylistSeekPointer = null;
+    localPlaylistPendingTime = null;
+    localPlaylistSeekBusy = false;
+    if (localPlaylistSeek.hasPointerCapture(pointerId)) localPlaylistSeek.releasePointerCapture(pointerId);
+    if (commit && canSeekLocalPlaylist() && loadedVideoId === localPlaylistSeekVideo && Number.isFinite(targetTime)) seekYouTubePrecisely(targetTime);
+    else updateLocalPlaylistProgress();
+    localPlaylistCurrentTooltip?.classList.remove("visible");
+    localPlaylistHoverTooltip?.classList.remove("visible");
+  };
+  localPlaylistSeek.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || localPlaylistSeekPointer !== null || !canSeekLocalPlaylist()) return;
+    event.preventDefault();
+    localPlaylistSeekPointer = event.pointerId;
+    localPlaylistSeekVideo = loadedVideoId;
+    localPlaylistSeekBusy = true;
+    localPlaylistSeek.focus({preventScroll:true});
+    try { localPlaylistSeek.setPointerCapture(event.pointerId); }
+    catch { finishLocalPlaylistPointer(event, false); return; }
+    previewLocalPlaylistPointer(event);
+  });
+  localPlaylistSeek.addEventListener("pointerenter", event => {
+    if (!localPlaylistSeekBusy) updateLocalPlaylistHoverTip(event);
+  });
+  localPlaylistSeek.addEventListener("pointermove", event => {
+    if (event.pointerId === localPlaylistSeekPointer) {
+      event.preventDefault();
+      if (canSeekLocalPlaylist() && loadedVideoId === localPlaylistSeekVideo) previewLocalPlaylistPointer(event);
+    } else if (!localPlaylistSeekBusy) updateLocalPlaylistHoverTip(event);
+  });
+  localPlaylistSeek.addEventListener("pointerup", event => finishLocalPlaylistPointer(event, true));
+  localPlaylistSeek.addEventListener("pointercancel", event => finishLocalPlaylistPointer(event, false));
+  localPlaylistSeek.addEventListener("lostpointercapture", event => finishLocalPlaylistPointer(event, false));
+  localPlaylistSeek.addEventListener("pointerleave", () => {
+    if (!localPlaylistSeekBusy) {
+      localPlaylistCurrentTooltip?.classList.remove("visible");
+      localPlaylistHoverTooltip?.classList.remove("visible");
+    }
   });
   localPlaylistSeek.addEventListener("focus", () => localPlaylistCurrentTooltip?.classList.add("visible"));
   localPlaylistSeek.addEventListener("blur", () => {
@@ -4849,25 +4907,11 @@ if (localPlaylistWindow) {
     localPlaylistHoverTooltip?.classList.remove("visible");
   });
   localPlaylistSeek.addEventListener("input", () => {
-    const duration = getNormalProgressDuration();
-    document.getElementById("localPlaylistElapsed").textContent = localPlaylistTime(duration * Number(localPlaylistSeek.value) / 1000);
-    localPlaylistSeek.style.setProperty("--playlist-progress", `${Number(localPlaylistSeek.value) / 10}%`);
-    if (localPlaylistNoteThumb) localPlaylistNoteThumb.style.left = `${Number(localPlaylistSeek.value) / 10}%`;
-    updateLocalPlaylistTimeTip(localPlaylistCurrentTooltip, Number(localPlaylistSeek.value) / 1000, duration * Number(localPlaylistSeek.value) / 1000);
-  });
-  localPlaylistSeek.addEventListener("change", () => {
-    const duration = getNormalProgressDuration();
-    if (playbackMode === "normal" && playerReady && duration > 0) player.seekTo(duration * Number(localPlaylistSeek.value) / 1000, true);
-    localPlaylistSeekBusy = false;
-  });
-  localPlaylistSeek.addEventListener("pointerup", () => {
-    localPlaylistSeekBusy = false;
-    if (!localPlaylistSeek.matches(":hover")) localPlaylistCurrentTooltip?.classList.remove("visible");
-  });
-  localPlaylistSeek.addEventListener("pointercancel", () => {
-    localPlaylistSeekBusy = false;
-    localPlaylistCurrentTooltip?.classList.remove("visible");
-    localPlaylistHoverTooltip?.classList.remove("visible");
+    if (localPlaylistSeekBusy || !canSeekLocalPlaylist()) return;
+    const ratio = Number(localPlaylistSeek.value) / Number(localPlaylistSeek.max);
+    const targetTime = ratio * getNormalProgressDuration();
+    renderLocalPlaylistSeek(ratio, targetTime);
+    seekYouTubePrecisely(targetTime);
   });
   window.addEventListener("site-player-state", () => { updateLocalPlaylistWindow(); syncLocalPlaylistPixelCat(); });
   if (window.interact) {

@@ -15,7 +15,7 @@ if (window.location.hostname === "jamicat.github.io") {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description"
 content="jamie's personal website with a live chat, guest wall, furry art, music player and interactive themes.">
-<link rel="stylesheet" href="stylish.css?v=23"/>
+<link rel="stylesheet" href="stylish.css?v=24"/>
 <link
     rel="stylesheet"
     href="./image-transfer.css?v=2"
@@ -42,7 +42,7 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 <link rel="stylesheet" href="tailwind.generated.css">
 <script src="site-background.js?v=6"></script>
 <link rel="stylesheet" href="matte.css?v=48">
-<link rel="stylesheet" href="mobile.css?v=19">
+<link rel="stylesheet" href="mobile.css?v=20">
 <link rel="stylesheet" href="blog.css?v=14">
 <link rel="stylesheet" href="watch-party-theme.css?v=3">
 <script type="application/ld+json">
@@ -57,6 +57,7 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 
 <link rel="stylesheet" href="site-comments.css?v=16">
 <link rel="stylesheet" href="video-popout.css?v=5">
+<link rel="stylesheet" href="/letter-layout.css?v=1">
 </head>
 <body class="bg-black h-screen w-screen overflow-hidden">
 <canvas id="canvas"></canvas>
@@ -66,6 +67,7 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 >
 <div id="videoPoster" class="absolute inset-0 bg-black z-0 bg-cover bg-center"></div>
 <div id="background-video-iframe" style="opacity: 0; transition: opacity 0.5s;"></div>
+<button id="mobileVideoExpand" type="button" aria-label="expand video" aria-pressed="false"></button>
 </div>
 <canvas id="jamiStarfield" aria-hidden="true"></canvas>
 <time id="siteClock" aria-label="local time" hidden></time>
@@ -445,7 +447,7 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
     <div class="local-playlist-seek-row">
       <span id="localPlaylistElapsed">0:00</span>
       <div id="localPlaylistSeekWrap" class="local-playlist-seek-wrap">
-        <input id="localPlaylistSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="seek local video">
+        <input id="localPlaylistSeek" type="range" min="0" max="100000" step="1" value="0" aria-label="seek local video">
         <span id="localPlaylistNoteThumb" class="local-playlist-note-thumb" aria-hidden="true">♫</span>
         <span id="localPlaylistCurrentTooltip" class="local-playlist-time-tip" aria-hidden="true">0:00</span>
         <span id="localPlaylistHoverTooltip" class="local-playlist-time-tip local-playlist-hover-tip" aria-hidden="true">0:00</span>
@@ -525,6 +527,7 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 </div>
 
 <div id="localPlaybackControls" class="local-playback-controls" role="group" aria-label="local playlist controls">
+  <button id="previousTrack" type="button" aria-label="skip to previous track" title="previous track" class="flex h-4 w-4 items-center justify-center text-red-300 hover:text-cyan-400 transition-colors duration-200 text-lg leading-none"><svg class="block h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12L8.5 12 17 6zM6 6h2v12H6z"/></svg></button>
   <button
     id="videoToggle"
     type="button"
@@ -674,7 +677,7 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
 <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
 <script src="site-stars.js?v=2" defer></script>
-<script src="comment-emojis.js?v=1"></script><script src="site-comments.js?v=9"></script><script src="scripts.js?v=47"></script>
+<script src="comment-emojis.js?v=1"></script><script src="site-comments.js?v=9"></script><script src="scripts.js?v=48"></script>
 <script src="discscripts.js?v=7"></script>
 <script
     src="https://cdn.jsdelivr.net/npm/emoji-mart@5.6.0/dist/browser.js"
@@ -693,7 +696,7 @@ content="jamie's personal website with a live chat, guest wall, furry art, music
   <button type="button" data-mobile-view="chat" aria-label="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="8" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="16" cy="12" r="1.15"/></g></svg><span>chat</span></button>
   <button type="button" id="blogMobileButton" data-mobile-view="blog" aria-label="blog" aria-controls="blogWindow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>blog</span></button>
 </nav>
-<script src="mobile.js?v=9" defer></script>
+<script src="mobile.js?v=10" defer></script>
 <script src="blog-common.js?v=5" defer></script>
 <script src="blog.js?v=11" defer></script>
 <script src="video-popout.js?v=5" defer></script>

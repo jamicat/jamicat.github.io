@@ -4741,3 +4741,15 @@ body:has(.lg-backdrop.in) .homepage-social-links {
     content: none;
     display: none;
 }
+
+#mobileVideoExpand { display: none; }
+#localPlaylistSeekWrap { height: 18px; }
+#localPlaylistSeek {
+  height: 100%;
+  touch-action: none;
+  background: linear-gradient(to right,var(--lp-accent) var(--playlist-progress,0%),var(--desktop-divider,rgba(248,214,219,.35)) var(--playlist-progress,0%)) center / 100% 3px no-repeat !important;
+}
+#localPlaylistSeek::-webkit-slider-runnable-track { height: 3px; }
+#localPlaylistSeek::-webkit-slider-thumb { width: 14px; height: 15px; margin-top: -6px; }
+#localPlaylistSeek::-moz-range-track { height: 3px; }
+#localPlaylistSeek::-moz-range-thumb { width: 14px; height: 15px; }

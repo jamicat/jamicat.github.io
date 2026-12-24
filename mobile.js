@@ -113,6 +113,48 @@
     menuStyles.clear();
   }
   const galleryOpen = () => Boolean(byId("artGallery"));
+  const videoExpand = byId("mobileVideoExpand");
+  const videoFrame = byId("bgndVideo");
+  let nativeVideoFullscreen = false;
+  function setVideoExpanded(expanded) {
+    root.classList.toggle("mobile-video-expanded", expanded);
+    videoExpand?.setAttribute("aria-pressed", String(expanded));
+    videoExpand?.setAttribute("aria-label", expanded ? "return to music player" : "expand video");
+  }
+  function closeVideoExpanded() {
+    setVideoExpanded(false);
+    if (videoFrame && document.fullscreenElement === videoFrame) {
+      Promise.resolve(document.exitFullscreen?.()).catch(() => {});
+    }
+  }
+  videoExpand?.addEventListener("click", () => {
+    if (!active || lounge || view !== "music" || partyActive()) return;
+    if (root.classList.contains("mobile-video-expanded")) {
+      closeVideoExpanded();
+      select("music");
+      return;
+    }
+    if (!videoFrame?.classList.contains("is-video-playing")) return;
+    setVideoExpanded(true);
+    if (typeof videoFrame.requestFullscreen === "function" && document.fullscreenEnabled) {
+      try { Promise.resolve(videoFrame.requestFullscreen()).catch(() => {}); } catch {}
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const videoIsFullscreen = Boolean(videoFrame && document.fullscreenElement === videoFrame);
+    if (nativeVideoFullscreen && !videoIsFullscreen && root.classList.contains("mobile-video-expanded")) {
+      setVideoExpanded(false);
+      if (active && view === "music") select("music");
+    }
+    nativeVideoFullscreen = videoIsFullscreen;
+    if (videoIsFullscreen && !root.classList.contains("mobile-video-expanded")) closeVideoExpanded();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && root.classList.contains("mobile-video-expanded")) {
+      closeVideoExpanded();
+      if (active && view === "music") select("music");
+    }
+  });
 
   function disableDrag(target) {
     if (!target || typeof window.interact !== "function" || disabledDrags.has(target)) return;
@@ -180,6 +222,7 @@
     const previous = view;
     if (next === previous && next === "home" && !galleryOpen()) return;
     if (previous === "music" && next !== "music") {
+      if (root.classList.contains("mobile-video-expanded")) closeVideoExpanded();
       closePartyPanel();
       if (!lounge && !party && byId("localPlaylistWindow") && !byId("localPlaylistWindow").hidden) window.showList?.();
     }
@@ -263,6 +306,7 @@
     party = partyActive();
     syncPartyClass();
     if (wasParty !== party) {
+      if (party && root.classList.contains("mobile-video-expanded")) closeVideoExpanded();
       updateNav();
       if (party) select("music");
       else if (view === "music") select(defaultView);
@@ -322,6 +366,7 @@
       restoreDrags();
       restoreThemeMenu();
       restoreManagers();
+      if (root.classList.contains("mobile-video-expanded")) closeVideoExpanded();
       root.classList.remove("mobile-site", "mobile-keyboard", "mobile-landscape");
       if (lounge) root.classList.remove("site-watch-party-active");
       else if (partyActive()) window.setTerminalMinimized?.(true);
@@ -348,13 +393,12 @@
     if (!active) return;
     const button = event.target.closest("button");
     if (!button) return;
-    // A deliberate Play or Skip tap on Home opens normal music's mobile video/player.
-    // Pausing or an automatic track change must not navigate away from Home.
-    const opensMusic = button.id === "nextTrack" ||
+    const opensMusic = button.id === "nextTrack" || button.id === "previousTrack" ||
       (button.id === "videoToggle" && byId("pauseIcon")?.classList.contains("hidden"));
-    if (!lounge && view === "home" && !partyActive() && opensMusic) {
+    if (!lounge && view !== "music" && !partyActive() && opensMusic) {
+      const previousView = view;
       requestAnimationFrame(() => {
-        if (active && view === "home" && !partyActive()) select("music");
+        if (active && view === previousView && !partyActive()) select("music");
       });
     }
     const action = button.getAttribute("onclick") || "";
