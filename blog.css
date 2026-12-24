@@ -135,3 +135,7 @@ html.mobile-site #blogWindow .blog-card-title-row .blog-card-title{min-height:0}
 #blogWindow .blog-card .blog-tags{position:relative;z-index:3;pointer-events:none}#blogWindow .blog-card .blog-tag{pointer-events:auto;position:relative;z-index:4}#blogWindow .blog-tag:is(:hover,:focus-visible){background:var(--desktop-hover);outline:1px solid var(--desktop-accent)}
 
 #blogWindow .blog-card-inner{position:relative;z-index:2;pointer-events:none}#blogWindow .blog-card .blog-tag{pointer-events:auto}
+/* A tag retains the same lighter hover fill as inside the article.
+   Do not wash the whole card in that same colour when the tag owns hover. */
+#blogWindow .blog-card:has(.blog-tag:is(:hover,:focus-visible)){background:var(--desktop-inset)}
+#blogWindow .blog-card .blog-tag:is(:hover,:focus-visible){background:var(--desktop-hover)!important}
