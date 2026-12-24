@@ -5000,6 +5000,12 @@ function jamiArtPaw() {
   return `<svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><ellipse cx="18.9" cy="29.1" rx="3.45" ry="5.25" transform="rotate(-17 18.9 29.1)"/><ellipse cx="27.8" cy="21.7" rx="3.55" ry="5.35" transform="rotate(-6 27.8 21.7)"/><ellipse cx="36.2" cy="21.7" rx="3.55" ry="5.35" transform="rotate(6 36.2 21.7)"/><ellipse cx="45.1" cy="29.1" rx="3.45" ry="5.25" transform="rotate(17 45.1 29.1)"/><path d="M18.0 44.3C18.0 40.8 20.8 38.3 24.8 36.0C27.2 34.6 29.2 33.3 30.5 32.5C31.0 32.2 31.5 32.0 32 32.0C32.5 32.0 33.0 32.2 33.5 32.5C34.8 33.3 36.8 34.6 39.2 36.0C43.2 38.3 46.0 40.8 46.0 44.3C46.0 47.8 43.2 50.1 39.6 50.1C36.9 50.1 34.6 49.2 33.1 48.2C32.6 47.8 32.3 47.6 32 47.6C31.7 47.6 31.4 47.8 30.9 48.2C29.4 49.2 27.1 50.1 24.4 50.1C20.8 50.1 18.0 47.8 18.0 44.3Z"/></svg>`;
 }
 
+// Keep the underlying entries chronological for folder stacks, but show
+// the newest artwork first in galleries and their next/previous navigation.
+function jamiArtNewestFirst(predicate) {
+  return jamiArtEntries.filter(predicate).reverse();
+}
+
 function jamiArtInView(art) {
   if (jamiArtFavouritesOnly) return jamiArtFavourites.includes(art.id);
   if (jamiArtView === 'sona') return art.group === 'sona';
@@ -5080,7 +5086,7 @@ async function jamiArtOpenFullscreen(index) {
       .map(button => button.dataset.jamiOpen);
     const entries = visibleIds.length
       ? visibleIds.map(id => jamiArtEntries.find(entry => entry.id === id)).filter(Boolean)
-      : jamiArtEntries.filter(entry => entry.group === art.group);
+      : jamiArtNewestFirst(entry => entry.group === art.group);
     if (!entries.some(entry => entry.id === art.id)) entries.push(art);
     const trigger = document.createElement('div');
     trigger.className = 'jami-gallery-lightbox-trigger';
@@ -5186,7 +5192,7 @@ function jamiRenderArtGallery() {
   if (!wrap) return;
   const total = jamiArtEntries.length;
   const section = jamiArtGroups[jamiArtView];
-  const filtered = jamiArtEntries.filter(art => jamiArtFavourites.includes(art.id));
+  const filtered = jamiArtNewestFirst(art => jamiArtFavourites.includes(art.id));
   let content = '';
   if (jamiArtFavouritesOnly && jamiArtView !== 'viewer') {
     content = `<h3 class="jami-gallery-section-title">your favourites</h3>${filtered.length ? `<div class="jami-gallery-grid">${filtered.map((art, i) => jamiArtCard(art, i)).join('')}</div>` : `<div class="jami-gallery-empty">no favourites yet...</div>`}`;
@@ -5196,15 +5202,15 @@ function jamiRenderArtGallery() {
     const custom = jamiUploadedFolders.map((folder, i) => jamiArtFolder(folder.id, jamiArtEscape(folder.name), jamiArtEntries.filter(art => art.group === folder.id), i + 2)).join('');
     content = `<div class="jami-gallery-folders">${jamiArtFolder('sona', 'fursona', sona, 0)}${jamiArtFolder('kemono', 'kemonomimi', kemono, 1)}${custom}</div>`;
   } else if (jamiArtView === 'kemono') {
-    const commissions = jamiArtEntries.filter(art => art.group === 'kemono-commissions');
+    const commissions = jamiArtNewestFirst(art => art.group === 'kemono-commissions');
     content = `<p class="jami-gallery-subtitle">kemonomimi</p><div class="jami-gallery-grid">${commissions.map((art, i) => jamiArtCard(art, i)).join('')}</div>`;
   } else if (jamiArtView === 'viewer') {
     const art = jamiArtEntries[jamiArtSelected];
-    const siblings = jamiArtEntries.filter(entry => entry.group === art.group);
+    const siblings = jamiArtNewestFirst(entry => entry.group === art.group);
     const at = siblings.findIndex(entry => entry.id === art.id);
     content = `<div class="jami-gallery-viewer"><button class="jami-gallery-viewer-frame" type="button" data-jami-enlarge="true" aria-label="view ${jamiArtEscape(art.title)} fullscreen"><img src="${art.url}" alt="${jamiArtEscape(art.title)}"></button><div class="jami-gallery-caption"><strong class="jami-gallery-name">${jamiArtEscape(art.title)}</strong>${jamiArtHeart(art,true)}</div>${art.caption ? `<p class="jami-gallery-detail">${jamiArtEscape(art.caption)}</p>` : ''}${art.artist ? `<p class="jami-gallery-credit">${art.group.startsWith('kemono-') ? 'drawn by' : 'art by'} ${jamiArtEscape(art.artist)}</p>` : ''}<div class="jami-gallery-viewer-actions"><button type="button" data-jami-step="-1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="previous artwork">‹</button><span>${at + 1} / ${siblings.length}</span><button type="button" data-jami-step="1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="next artwork">›</button><a href="${art.url}" target="_blank" rel="noopener noreferrer">original ↗</a></div><section class="jami-art-comments" data-jami-comments="${jamiArtEscape(art.id)}" aria-label="artwork comments"><div class="jami-art-comments-head"><span>little notes</span><span class="jami-art-note-count"><span class="site-icon site-icon-comment" aria-hidden="true"></span><span data-jami-comment-count></span></span></div><div class="jami-art-comment-list" aria-live="polite">loading notes...</div><form class="jami-art-comment-form" data-jami-comment-form><input name="name" type="text" required maxlength="40" placeholder="your name" aria-label="your name"><textarea name="comment" required minlength="2" maxlength="500" rows="2" placeholder="leave a note..." aria-label="your comment"></textarea><input class="jami-art-honey" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">submit</button><span class="jami-art-comment-status" role="status"></span></form></section></div>`;
   } else {
-    const entries = jamiArtEntries.filter(jamiArtInView);
+    const entries = jamiArtNewestFirst(jamiArtInView);
     const label = jamiUploadedFolders.find(folder => folder.id === jamiArtView)?.name || section?.title || '';
     content = `<p class="jami-gallery-subtitle">${jamiArtEscape(label)}</p><div class="jami-gallery-grid">${entries.map((art, i) => jamiArtCard(art, i)).join('')}</div>`;
   }
@@ -5239,7 +5245,7 @@ function jamiRenderArtGallery() {
   wrap.querySelector('[data-jami-back]')?.addEventListener('click', jamiArtBack);
   wrap.querySelectorAll('[data-jami-step]').forEach(button => button.addEventListener('click', () => {
     const art = jamiArtEntries[jamiArtSelected];
-    const siblings = jamiArtEntries.filter(entry => entry.group === art.group);
+    const siblings = jamiArtNewestFirst(entry => entry.group === art.group);
     const at = siblings.findIndex(entry => entry.id === art.id);
     if (!siblings.length) return;
     const next = siblings[(at + Number(button.dataset.jamiStep) + siblings.length) % siblings.length];

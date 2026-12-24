@@ -147,7 +147,7 @@
 <div id="galleryFolderList" class="folder-list"></div>
 <form id="galleryUploadForm" class="upload-form">
 <div class="upload-fields"><label>image<input name="original" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required></label><label>folder<select name="group" required><option value="sona">fursona</option><option value="kemono-commissions">kemonomimi</option></select></label></div>
-<div class="thumb-tool"><span>thumbnail · 300 × 282</span><div class="thumb-options"><label><input type="radio" name="thumbMode" value="fit" checked> whole image</label><label><input type="radio" name="thumbMode" value="crop"> crop & position</label><label><input type="radio" name="thumbMode" value="manual"> my own thumbnail</label></div>
+<div class="thumb-tool"><span>automatic thumbnail · 300 × 282 · PNG</span><div class="thumb-options"><label><input type="radio" name="thumbMode" value="fit" checked> whole image</label><label><input type="radio" name="thumbMode" value="crop"> crop & position</label><label><input type="radio" name="thumbMode" value="manual"> my own thumbnail</label></div>
 <div id="cropControls" class="crop-controls" hidden><label>left / right<input type="range" id="cropX" min="0" max="100" value="50"></label><label>up / down<input type="range" id="cropY" min="0" max="100" value="50"></label><label>zoom<input type="range" id="cropZoom" min="1" max="2.5" step="0.05" value="1"></label></div><label id="manualThumbLabel" hidden>your thumbnail<input id="manualThumb" type="file" accept="image/jpeg,image/png,image/webp"></label><canvas id="thumbnailPreview" width="300" height="282" aria-label="thumbnail preview"></canvas></div>
 <div class="upload-fields"><label>name<input name="title" type="text" maxlength="100" required placeholder="artwork name"></label><label>artist<input name="artist" type="text" maxlength="100" placeholder="artist name"></label></div>
 <label>description<textarea name="caption" rows="3" maxlength="800" placeholder="write a description..."></textarea></label>
@@ -435,43 +435,52 @@ async function loadThumbImage(file) {
   thumbCache.set(file,promise);
   return promise;
 }
-async function drawThumbnail() {
-  const mode=thumbMode();
-  document.getElementById('cropControls').hidden=mode!=='crop';
-  document.getElementById('manualThumbLabel').hidden=mode!=='manual';
-  const original=uploadForm.elements.original.files?.[0];
-  const file=mode==='manual'?manualThumb.files?.[0]:original;
-  const context=thumbCanvas.getContext('2d');
-  context.fillStyle='#fffaf2';context.fillRect(0,0,300,282);
-  if (!file) return;
-  const image=await loadThumbImage(file);
+const thumbnailSettings = () => ({mode:thumbMode(),x:Number(cropX.value),y:Number(cropY.value),zoom:Number(cropZoom.value)});
+function paintArtworkThumbnail(canvas,image,settings) {
+  const width=canvas.width,height=canvas.height;
+  const context=canvas.getContext('2d');
+  context.imageSmoothingEnabled=true;
+  context.imageSmoothingQuality='high';
+  context.fillStyle='#fffaf2';context.fillRect(0,0,width,height);
+  if(!image)return;
   const w=image.naturalWidth,h=image.naturalHeight;
-  if (!w || !h) throw new Error('invalid image dimensions');
-  if (mode==='crop') {
-    const aspect=300/282;
-    const baseW=Math.min(w,h*aspect);
-    const cropW=baseW/Number(cropZoom.value);
-    const cropH=cropW/aspect;
-    const x=(w-cropW)*Number(cropX.value)/100;
-    const y=(h-cropH)*Number(cropY.value)/100;
-    context.drawImage(image,x,y,cropW,cropH,0,0,300,282);
-  } else {
-    const scale=Math.min(300/w,282/h);
-    const drawW=w*scale,drawH=h*scale;
-    context.drawImage(image,(300-drawW)/2,(282-drawH)/2,drawW,drawH);
+  if(!w||!h)throw new Error('invalid image dimensions');
+  if(settings.mode==='crop'){
+    const aspect=width/height,baseW=Math.min(w,h*aspect);
+    const cropW=baseW/settings.zoom,cropH=cropW/aspect;
+    const x=(w-cropW)*settings.x/100,y=(h-cropH)*settings.y/100;
+    context.drawImage(image,x,y,cropW,cropH,0,0,width,height);
+  }else{
+    const scale=Math.min(width/w,height/h),drawW=w*scale,drawH=h*scale;
+    context.drawImage(image,(width-drawW)/2,(height-drawH)/2,drawW,drawH);
   }
 }
+let thumbnailPreviewGeneration=0;
+async function drawThumbnail() {
+  const generation=++thumbnailPreviewGeneration,settings=thumbnailSettings();
+  document.getElementById('cropControls').hidden=settings.mode!=='crop';
+  document.getElementById('manualThumbLabel').hidden=settings.mode!=='manual';
+  const file=settings.mode==='manual'?manualThumb.files?.[0]:uploadForm.elements.original.files?.[0];
+  paintArtworkThumbnail(thumbCanvas,null,settings);
+  if(!file)return;
+  const image=await loadThumbImage(file);
+  if(generation===thumbnailPreviewGeneration)paintArtworkThumbnail(thumbCanvas,image,settings);
+}
 async function makeArtworkThumbnail(file) {
-  if (thumbMode()==='manual') {
+  const settings=thumbnailSettings();
+  if(settings.mode==='manual'){
     const manual=manualThumb.files?.[0];
-    if (!manual) throw new Error('select your thumbnail image');
-    if (manual.size>500000) throw new Error('custom thumbnail must be under 500 kb');
+    if(!manual)throw new Error('select your thumbnail image');
+    if(manual.size>500000)throw new Error('custom thumbnail must be under 500 kb');
     return manual;
   }
-  await drawThumbnail();
-  const blob=await new Promise(resolve=>thumbCanvas.toBlob(resolve,'image/jpeg',0.82));
-  if (!blob||blob.size>500000) throw new Error('could not make thumbnail');
-  return new File([blob],'thumbnail.jpg',{type:'image/jpeg'});
+  // Export independently of the interactive canvas, so a pending preview
+  // render cannot replace the image being uploaded.
+  const canvas=document.createElement('canvas');canvas.width=300;canvas.height=282;
+  paintArtworkThumbnail(canvas,await loadThumbImage(file),settings);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob||blob.type!=='image/png'||blob.size>500000)throw new Error('could not make lossless thumbnail under 500 kb');
+  return new File([blob],'thumbnail.png',{type:'image/png'});
 }
 for(const input of [uploadForm.elements.original,manualThumb,cropX,cropY,cropZoom,...uploadForm.querySelectorAll('[name=thumbMode]')]) {
   input.addEventListener('input',()=>drawThumbnail().catch(error=>{uploadStatus.textContent=String(error.message||"").toLowerCase();}));
@@ -489,7 +498,7 @@ async function refreshUploads() {
     if (!response.ok) throw new Error('could not load uploads');
     const entries = await response.json();if(id!==uploadGeneration||credential!==password)return;
     if (!entries.length) uploadList.append(make('p','no uploads yet...'));
-    for (const art of entries) {
+    for (const art of [...entries].reverse()) {
       const card = make('article',undefined,'upload-card');
       const image = document.createElement('img');
       image.src = art.thumb; image.alt = art.title; image.loading = 'lazy';
