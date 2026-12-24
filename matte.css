@@ -913,13 +913,15 @@ html.theme-pastel[data-chat-theme="original"] body :is(#chatWindow[data-chat-the
 
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
   position: fixed;
-  right: max(29px, calc(env(safe-area-inset-right) + 11px));
+  right: max(3px, env(safe-area-inset-right));
   bottom: max(43px, calc(env(safe-area-inset-bottom) + 25px));
-  width: 48px;
-  height: 48px;
+  width: 100px;
+  height: auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -929,6 +931,26 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigge
   filter: drop-shadow(2px 2px 0 rgba(0,0,0,.24));
   transition: transform 140ms ease;
   animation: none;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-caption {
+  display: block;
+  max-width: 100%;
+  color: var(--desktop-accent);
+  font-family: var(--site-body-family, "Site Fredoka", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px #13191e, 0 0 2px #13191e;
+}
+html.theme-pastel body .letter-maker-caption {
+  color: #fff7fc;
+  text-shadow: -1px 0 #39465a, 1px 0 #39465a, 0 -1px #39465a, 0 1px #39465a;
+}
+html.theme-pastel[data-site-background="theme"] body:not(.video-backdrop-active) .letter-maker-caption {
+  color: #30243b;
+  text-shadow: 0 1px 1px rgba(255,247,252,.65);
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger img {
   width: 48px;
@@ -942,7 +964,7 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigge
 }
 @media (max-width: 640px) {
   html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
-    right: max(24px, calc(env(safe-area-inset-right) + 11px));
+    right: max(3px, env(safe-area-inset-right));
     bottom: max(36px, calc(env(safe-area-inset-bottom) + 23px));
   }
 }

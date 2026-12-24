@@ -265,19 +265,24 @@ html.mobile-site body #letterMakerTrigger {
   order: 4;
   justify-self: end;
   align-self: center;
-  width: 48px !important;
+  width: auto !important;
+  min-width: 48px;
+  max-width: 100%;
   min-height: 48px;
-  height: 48px !important;
+  height: auto !important;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 3px;
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   padding: 0 !important;
   filter: drop-shadow(1px 1px 0 rgba(0,0,0,.24)) !important;
 }
-html.mobile-site body #letterMakerTrigger img { margin: auto; }
+html.mobile-site body #letterMakerTrigger img { margin: 0 auto; }
+html.mobile-site body #letterMakerTrigger .letter-maker-caption { font-size: clamp(12px, 3.5vw, 14px); }
 html.mobile-site body #siteBackgroundSelector { order: 5; justify-self: start; max-width: 100%; }
 html.mobile-site body #siteBackgroundSelector button { min-height: 36px; font-size: 12px; padding: 4px 6px; }
 html.mobile-site body #homepageViewCounter { order: 5; justify-self: end; font-size: 13px; }
