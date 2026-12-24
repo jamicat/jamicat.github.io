@@ -193,3 +193,80 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
 })();
+
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const selector = "#terminal,#guestBookWindow,#guestbookComments,#localPlaylistWindow,#blogWindow,#chatWindow,#chatWatchPartyPanel,.watch-party-visualizer-window,body.video-popout-active #bgndVideo";
+  const eligible = () => !root.classList.contains("mobile-site");
+  const byId = id => document.getElementById(id);
+  const order = [];
+  const keyFor = element => element.id === "guestbookComments" ? byId("guestBookWindow") || element : element;
+  function group(element) {
+    if (element.id !== "guestBookWindow") return [element];
+    return [byId("guestbookComments"), element].filter(Boolean);
+  }
+  function raise(element) {
+    if (!eligible() || !element?.isConnected || !element.matches(selector)) return;
+    const key = keyFor(element);
+    for (let i = order.length - 1; i >= 0; i--) {
+      if (!order[i].isConnected || order[i] === key) order.splice(i, 1);
+    }
+    order.push(key);
+    order.forEach((panel, i) => {
+      group(panel).forEach((member, j) => {
+        const value = String(120 + i * 2 + j);
+        if (member.style.getPropertyValue("--desktop-window-layer") !== value) {
+          member.style.setProperty("--desktop-window-layer", value);
+        }
+      });
+    });
+  }
+  function visible(element) {
+    if (!element || element.hidden || element.classList.contains("invisible") || element.classList.contains("jami-chat-hidden-by-visitor")) return false;
+    if (element.id === "blogWindow" && !element.open) return false;
+    const style = getComputedStyle(element);
+    return style.display !== "none" && style.visibility !== "hidden";
+  }
+  function activate(event) {
+    if (!eligible() || (event.type === "pointerdown" && event.button !== 0)) return;
+    const panel = event.target.closest?.(selector);
+    if (panel) raise(panel);
+  }
+  function launch(event) {
+    if (!eligible()) return;
+    if (event.detail === 0) activate(event);
+    const button = event.target.closest?.("button");
+    if (!button) return;
+    const action = button.getAttribute("onclick");
+    const id = {
+      "showList()": "localPlaylistWindow",
+      "showGuestBook()": "guestBookWindow",
+      "toggleHomepageChat()": "chatWindow"
+    }[action] || {
+      blogTerminalButton: "blogWindow",
+      chatWatchPartyButton: "chatWatchPartyPanel"
+    }[button.id] || (button.hasAttribute("data-site-video-popout") ? "bgndVideo" : null);
+    if (id) {
+      requestAnimationFrame(() => {
+        const panel = byId(id);
+        if (panel?.matches(selector) && visible(panel)) raise(panel);
+      });
+    }
+    if (button.matches("[data-watch-party-visualizer-add],[data-watch-party-visualizer-toggle]")) {
+      const existing = new Set(document.querySelectorAll(".watch-party-visualizer-window"));
+      requestAnimationFrame(() => {
+        for (const panel of document.querySelectorAll(".watch-party-visualizer-window")) {
+          if (!existing.has(panel) && visible(panel)) raise(panel);
+        }
+      });
+    }
+  }
+  function init() {
+    root.classList.add("desktop-window-focus");
+    document.addEventListener("pointerdown", activate, {capture:true, passive:true});
+    document.addEventListener("click", launch, true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
+})();

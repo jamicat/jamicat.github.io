@@ -78,3 +78,17 @@ html.mobile-site .site-video-popout-toggle,html.mobile-site #loungeVideoPopoutCo
 @media (hover:none),(pointer:coarse) {
   .site-video-popout-toggle,#loungeVideoPopoutControls { display:none!important; }
 }
+
+html.desktop-window-focus:not(.mobile-site) body #terminal { z-index:var(--desktop-window-layer,100)!important; }
+html.desktop-window-focus:not(.mobile-site) body #guestbookComments { z-index:var(--desktop-window-layer,101)!important; }
+html.desktop-window-focus:not(.mobile-site) body #guestBookWindow { z-index:var(--desktop-window-layer,102)!important; }
+html.desktop-window-focus:not(.mobile-site) body.video-popout-active #bgndVideo { z-index:var(--desktop-window-layer,103)!important; }
+html.desktop-window-focus:not(.mobile-site) body #localPlaylistWindow { z-index:var(--desktop-window-layer,104)!important; }
+html.desktop-window-focus:not(.mobile-site) body #blogWindow { z-index:var(--desktop-window-layer,105)!important; }
+html.desktop-window-focus:not(.mobile-site) body #chatWindow { z-index:var(--desktop-window-layer,106)!important; }
+html.desktop-window-focus:not(.mobile-site) body #chatWatchPartyPanel { z-index:var(--desktop-window-layer,107)!important; }
+html.desktop-window-focus:not(.mobile-site) body .watch-party-visualizer-window { z-index:var(--desktop-window-layer,108)!important; }
+html.desktop-window-focus:not(.mobile-site) body #chatWatchPartyVisualizerMenu { z-index:180!important; }
+html.desktop-window-focus:not(.mobile-site) body #chatWindow:has(#chatAvatarPicker.opacity-100) { z-index:190!important; }
+
+html:is(.theme-halloween,.theme-default) body:not(.lounge-only).video-popout-active #bgndVideo { border-radius:2px!important; }
