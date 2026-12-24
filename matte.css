@@ -1482,3 +1482,14 @@ html[data-chat-theme="paws"] body #chatWatchPartyPanel#chatWatchPartyPanel:is(:n
   accent-color:#d76e82 !important;
 }
 
+
+/* Keep the YouTube link legible against the pastel default party card. */
+html.theme-pastel[data-chat-theme="original"] body #chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) :is([data-watch-party-video-link],[data-watch-party-video-link]:hover,[data-watch-party-video-link]:focus-visible) {
+  color: #314a69 !important;
+  text-decoration-color: currentColor !important;
+  font-weight: 500;
+  text-shadow: none !important;
+}
+html.theme-pastel[data-chat-theme="original"] body #chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) [data-watch-party-video-link] span {
+  color: inherit !important;
+}
