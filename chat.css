@@ -11416,32 +11416,6 @@ html[data-chat-theme="paws"] #chatEmojiPartyButton {
     background: rgba(28,28,28,.94);
 }
 
-html[data-chat-theme="stars"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert) {
-    font-family: "JamiFredoka", "Fredoka", "Nunito", sans-serif !important;
-    border-color: #d4c8fc !important;
-    background: #6960b7 !important;
-    color: #fff !important;
-    text-shadow: none !important;
-}
-
-html[data-chat-theme="stars"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert):is(:hover,:focus-visible) {
-    background: #51469c !important;
-    border-color: #e6e0ff !important;
-}
-
-html[data-chat-theme="paws"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert) {
-    font-family: "nintendoh", "Nunito", sans-serif !important;
-    border-color: #d99ab0 !important;
-    background: #fff4f2 !important;
-    color: #9d4a65 !important;
-    text-shadow: none !important;
-}
-
-html[data-chat-theme="paws"] body :is(#chatWindow .jami-disintegration-rescue-button,.jami-disintegration-alert):is(:hover,:focus-visible) {
-    background: #ffe0ea !important;
-    border-color: #bb708b !important;
-}
-
 #chatTitle {
     text-transform: none !important;
 }
@@ -12589,4 +12563,44 @@ html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatW
 html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMotd,
 html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatMotd > span {
     font-family: "Nunito", sans-serif !important;
+}
+
+html {
+    --jami-disintegration-surface: #24252c;
+    --jami-disintegration-ink: #f2f2f5;
+    --jami-disintegration-line: #777b87;
+    --jami-disintegration-hover: #353842;
+    --jami-disintegration-font: var(--body-font, "Nunito"), sans-serif;
+    --jami-disintegration-radius: 12px;
+}
+
+html[data-chat-theme="stars"] {
+    --jami-disintegration-surface: #6960b7;
+    --jami-disintegration-ink: #ffffff;
+    --jami-disintegration-line: #d4c8fc;
+    --jami-disintegration-hover: #51469c;
+    --jami-disintegration-font: "JamiFredoka", "Fredoka", "Nunito", sans-serif;
+}
+
+html[data-chat-theme="paws"] {
+    --jami-disintegration-surface: #fff4f2;
+    --jami-disintegration-ink: #9d4a65;
+    --jami-disintegration-line: #d99ab0;
+    --jami-disintegration-hover: #ffe0ea;
+    --jami-disintegration-font: "nintendoh", "Nunito", sans-serif;
+}
+
+:is(html[data-chat-theme="stars"] body,html[data-chat-theme="paws"] body,html body:not(.lounge-only)) :is(#chatWindow#chatWindow button.jami-disintegration-rescue-button,button.jami-disintegration-rescue-button,button.jami-disintegration-alert) {
+    background: var(--jami-disintegration-surface) !important;
+    color: var(--jami-disintegration-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border: 1px solid var(--jami-disintegration-line) !important;
+    border-radius: var(--jami-disintegration-radius) !important;
+    font-family: var(--jami-disintegration-font) !important;
+    font-weight: 500 !important;
+    text-shadow: none !important;
+}
+
+:is(html[data-chat-theme="stars"] body,html[data-chat-theme="paws"] body,html body:not(.lounge-only)) :is(#chatWindow#chatWindow button.jami-disintegration-rescue-button,button.jami-disintegration-rescue-button,button.jami-disintegration-alert):is(:hover,:focus-visible) {
+    background: var(--jami-disintegration-hover) !important;
 }
