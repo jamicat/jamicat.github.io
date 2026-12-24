@@ -103,3 +103,27 @@ html body :is(#guestBookWindow,#blogWindow) :is(#guestbookClose,#blogClose) svg{
 html body :is(#guestBookWindow,#blogWindow) :is(#guestbookClose,#blogClose):hover{color:var(--desktop-accent2)!important}
 html body :is(#guestBookWindow,#blogWindow) :is(#guestbookClose,#blogClose):focus-visible{outline:1px solid var(--desktop-accent);outline-offset:3px}
 html.mobile-site body :is(#guestBookWindow,#blogWindow) :is(#guestbookClose,#blogClose){width:44px!important;height:44px!important;min-height:44px!important}
+
+/* Gallery folders: a staggered Polaroid fan, with recent pieces on top. */
+.jami-gallery-folder-stack[data-preview-count="3"] .jami-gallery-folder-photo-1{left:5%;top:8px;transform:rotate(-13deg)}
+.jami-gallery-folder-stack[data-preview-count="3"] .jami-gallery-folder-photo-2{left:35%;top:6px;transform:rotate(12deg)}
+.jami-gallery-folder-stack[data-preview-count="3"] .jami-gallery-folder-photo-3{left:20%;top:17px;transform:rotate(-2deg)}
+.jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo{width:54%;height:66px}
+.jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-1{left:3%;top:6px;transform:rotate(-13deg);z-index:1}
+.jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-2{left:43%;top:5px;transform:rotate(12deg);z-index:2}
+.jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-3{left:9%;top:23px;transform:rotate(-7deg);z-index:3}
+.jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-4{left:36%;top:19px;transform:rotate(7deg);z-index:4}
+@media(prefers-reduced-motion:no-preference){
+  .jami-gallery-folder:is(:hover,:focus-visible) .jami-gallery-folder-stack[data-preview-count="3"] .jami-gallery-folder-photo-1{transform:translate(-3px,-4px) rotate(-16deg)}
+  .jami-gallery-folder:is(:hover,:focus-visible) .jami-gallery-folder-stack[data-preview-count="3"] .jami-gallery-folder-photo-2{transform:translate(3px,-4px) rotate(15deg)}
+  .jami-gallery-folder:is(:hover,:focus-visible) .jami-gallery-folder-stack[data-preview-count="3"] .jami-gallery-folder-photo-3{transform:translateY(-5px) rotate(-2deg)}
+  .jami-gallery-folder:is(:hover,:focus-visible) .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-1{transform:translate(-3px,-4px) rotate(-16deg)}
+  .jami-gallery-folder:is(:hover,:focus-visible) .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-2{transform:translate(3px,-4px) rotate(15deg)}
+  .jami-gallery-folder:is(:hover,:focus-visible) .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-3{transform:translate(-2px,-3px) rotate(-10deg)}
+  .jami-gallery-folder:is(:hover,:focus-visible) .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-4{transform:translate(2px,-4px) rotate(10deg)}
+}
+@media(max-width:950px) and (pointer:coarse){
+  .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo{height:58px}
+  .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-3{top:19px}
+  .jami-gallery-folder-stack[data-preview-count="4"] .jami-gallery-folder-photo-4{top:15px}
+}

@@ -5052,9 +5052,11 @@ function jamiArtCard(art, index) {
 }
 
 function jamiArtFolder(id, label, entries, index) {
-  const previews = entries.slice(0, 3);
+  // The original artwork and upload API are ordered oldest to newest.
+  // Keep the four newest images in that order so the last card is on top.
+  const previews = entries.slice(-4);
   return `<button class="jami-gallery-folder" type="button" data-jami-folder="${id}" aria-label="open ${label}">
-    <span class="jami-gallery-folder-stack" aria-hidden="true">${previews.map((art, i) => `<span class="jami-gallery-folder-photo jami-gallery-folder-photo-${i + 1}"><img src="${art.thumb}" alt="" loading="lazy"></span>`).join('')}<span class="jami-gallery-folder-base"></span></span>
+    <span class="jami-gallery-folder-stack" data-preview-count="${previews.length}" aria-hidden="true">${previews.map((art, i) => `<span class="jami-gallery-folder-photo jami-gallery-folder-photo-${i + 1}"><img src="${art.thumb}" alt="" loading="lazy"></span>`).join('')}<span class="jami-gallery-folder-base"></span></span>
     <span class="jami-gallery-folder-name">${label}</span><span class="jami-gallery-folder-count">${entries.length} ${entries.length === 1 ? 'piece' : 'pieces'}</span>
   </button>`;
 }
