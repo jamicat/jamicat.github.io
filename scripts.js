@@ -5547,8 +5547,8 @@ guestBookWindow.id = 'guestBookWindow';
  </span> 
  </span> 
  <div class="flex items-center space-x-2 mr-3 -mt-12"> 
- <button onclick="closeGuestBook()" class="text-pink-200 hover:text-pink-100 transition-colors duration-200 text-lg leading-none"> 
- <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pink-200 hover:text-pink-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> 
+ <button type="button" id="guestbookClose" onclick="closeGuestBook()" aria-label="close guestbook"> 
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"> 
  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /> 
  </svg> 
  </button> 
