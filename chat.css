@@ -3629,14 +3629,14 @@ top: -0.2px;
         both;
 }
 
-.jami-confetti-colour-1 { background: #ff453a; }
-.jami-confetti-colour-2 { background: #ff9f0a; }
-.jami-confetti-colour-3 { background: #ffd60a; }
-.jami-confetti-colour-4 { background: #30d158; }
-.jami-confetti-colour-5 { background: #64d2ff; }
-.jami-confetti-colour-6 { background: #0a84ff; }
-.jami-confetti-colour-7 { background: #bf5af2; }
-.jami-confetti-colour-8 { background: #ff375f; }
+.jami-confetti-colour-1 { background: var(--jami-confetti-colour-1, #ff453a); }
+.jami-confetti-colour-2 { background: var(--jami-confetti-colour-2, #ff9f0a); }
+.jami-confetti-colour-3 { background: var(--jami-confetti-colour-3, #ffd60a); }
+.jami-confetti-colour-4 { background: var(--jami-confetti-colour-4, #30d158); }
+.jami-confetti-colour-5 { background: var(--jami-confetti-colour-5, #64d2ff); }
+.jami-confetti-colour-6 { background: var(--jami-confetti-colour-6, #0a84ff); }
+.jami-confetti-colour-7 { background: var(--jami-confetti-colour-7, #bf5af2); }
+.jami-confetti-colour-8 { background: var(--jami-confetti-colour-8, #ff375f); }
 
 .jami-confetti-effect-message {
     position: relative;
@@ -12603,4 +12603,193 @@ html[data-chat-theme="paws"] {
 
 :is(html[data-chat-theme="stars"] body,html[data-chat-theme="paws"] body,html body:not(.lounge-only)) :is(#chatWindow#chatWindow button.jami-disintegration-rescue-button,button.jami-disintegration-rescue-button,button.jami-disintegration-alert):is(:hover,:focus-visible) {
     background: var(--jami-disintegration-hover) !important;
+}
+
+html body #chatWindow {
+    --jami-confetti-surface: rgba(16,22,32,.94);
+    --jami-confetti-ink: #e4e7ed;
+    --jami-confetti-line: #586373;
+    --jami-confetti-hover: rgba(255,255,255,.09);
+    --jami-confetti-haze: 255,255,255;
+    --jami-confetti-font: "Nunito", sans-serif;
+    --jami-confetti-weight: 600;
+    --jami-confetti-radius: 14px;
+    --jami-confetti-inline-radius: 7px;
+    --jami-confetti-shadow: 0 12px 30px rgba(0,0,0,.28);
+    --jami-confetti-filter: blur(12px);
+    --jami-confetti-colour-1: #ff453a;
+    --jami-confetti-colour-2: #ff9f0a;
+    --jami-confetti-colour-3: #ffd60a;
+    --jami-confetti-colour-4: #30d158;
+    --jami-confetti-colour-5: #64d2ff;
+    --jami-confetti-colour-6: #0a84ff;
+    --jami-confetti-colour-7: #bf5af2;
+    --jami-confetti-colour-8: #ff375f;
+}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original"] body:not(.lounge-only) #chatWindow {
+    --jami-confetti-surface: var(--desktop-paper);
+    --jami-confetti-ink: var(--desktop-ink);
+    --jami-confetti-line: var(--desktop-line);
+    --jami-confetti-hover: var(--desktop-hover);
+    --jami-confetti-font: var(--site-body-family, "Site Fredoka", sans-serif);
+    --jami-confetti-weight: var(--site-heading-weight, 500);
+    --jami-confetti-radius: 4px;
+    --jami-confetti-inline-radius: 3px;
+    --jami-confetti-shadow: 2px 2px 0 rgba(0,0,0,.24);
+    --jami-confetti-filter: none;
+}
+
+html.theme-pastel[data-chat-theme="original"] body:not(.lounge-only) #chatWindow {
+    --jami-confetti-ink: #414c60;
+    --jami-confetti-haze: 72,107,153;
+    --jami-confetti-colour-1: #d978a6;
+    --jami-confetti-colour-2: #e8b16e;
+    --jami-confetti-colour-3: #e7c57c;
+    --jami-confetti-colour-4: #6da889;
+    --jami-confetti-colour-5: #8bbad5;
+    --jami-confetti-colour-6: #688ac0;
+    --jami-confetti-colour-7: #a88aca;
+    --jami-confetti-colour-8: #b7759e;
+}
+
+html.theme-halloween[data-chat-theme="original"] body #chatWindow {
+    --jami-confetti-haze: 220,222,230;
+    --jami-confetti-colour-1: #c0a7b5;
+    --jami-confetti-colour-2: #b4a58d;
+    --jami-confetti-colour-3: #d9cc9f;
+    --jami-confetti-colour-4: #9eada1;
+    --jami-confetti-colour-5: #b6cbd1;
+    --jami-confetti-colour-6: #869bad;
+    --jami-confetti-colour-7: #b7b4c8;
+    --jami-confetti-colour-8: #d3b6bd;
+}
+
+html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindow {
+    --jami-confetti-haze: 205,225,182;
+    --jami-confetti-colour-1: #e0b1a2;
+    --jami-confetti-colour-2: #efd3a2;
+    --jami-confetti-colour-3: #f5f0e1;
+    --jami-confetti-colour-4: #9ab98b;
+    --jami-confetti-colour-5: #a8c9bf;
+    --jami-confetti-colour-6: #cde1b6;
+    --jami-confetti-colour-7: #c4a980;
+    --jami-confetti-colour-8: #c0d4a5;
+}
+
+html[data-chat-theme="stars"] body #chatWindow {
+    --jami-confetti-surface: #6960b7;
+    --jami-confetti-ink: #fff7ff;
+    --jami-confetti-line: #d7cdfb;
+    --jami-confetti-hover: rgba(255,255,255,.19);
+    --jami-confetti-haze: 230,220,255;
+    --jami-confetti-font: "JamiFredoka", "Fredoka", "Nunito", sans-serif;
+    --jami-confetti-shadow: 0 8px 24px rgba(60,47,110,.3);
+    --jami-confetti-colour-1: #f8b9e0;
+    --jami-confetti-colour-2: #ffedb5;
+    --jami-confetti-colour-3: #e8dfff;
+    --jami-confetti-colour-4: #c6e2d9;
+    --jami-confetti-colour-5: #a4caff;
+    --jami-confetti-colour-6: #d1e2ff;
+    --jami-confetti-colour-7: #b49ef0;
+    --jami-confetti-colour-8: #f2d2f9;
+}
+
+html[data-chat-theme="paws"] body #chatWindow {
+    --jami-confetti-surface: #fff4f2;
+    --jami-confetti-ink: #9d4a65;
+    --jami-confetti-line: #d99ab0;
+    --jami-confetti-hover: rgba(215,110,130,.14);
+    --jami-confetti-haze: 187,112,139;
+    --jami-confetti-font: "nintendoh", "Nunito", sans-serif;
+    --jami-confetti-shadow: 0 8px 24px rgba(150,91,114,.22);
+    --jami-confetti-colour-1: #d97898;
+    --jami-confetti-colour-2: #daa086;
+    --jami-confetti-colour-3: #e7bb75;
+    --jami-confetti-colour-4: #82b393;
+    --jami-confetti-colour-5: #85b7c8;
+    --jami-confetti-colour-6: #a5b0db;
+    --jami-confetti-colour-7: #b7a4df;
+    --jami-confetti-colour-8: #ee9dad;
+}
+
+html[data-lounge-chat-theme="halloween"] body.lounge-only #chatWindow {
+    --jami-confetti-surface: #292b32;
+    --jami-confetti-ink: #f2f2f5;
+    --jami-confetti-line: #6a6d78;
+    --jami-confetti-hover: rgba(255,255,255,.09);
+}
+
+html[data-lounge-chat-theme="vaporwave"] body.lounge-only #chatWindow,
+html body.lounge-only #chatWindow#chatWindow.lounge-console-mode {
+    --jami-confetti-surface: linear-gradient(110deg,#351d46,#1c1c35,#173043);
+    --jami-confetti-ink: #efe9f7;
+    --jami-confetti-line: #a99ac7;
+    --jami-confetti-hover: rgba(185,103,255,.20);
+    --jami-confetti-haze: 185,103,255;
+    --jami-confetti-font: "Nunito", sans-serif;
+    --jami-confetti-shadow: 0 8px 24px rgba(11,8,25,.30);
+    --jami-confetti-colour-1: #ff71ce;
+    --jami-confetti-colour-2: #ffa5c8;
+    --jami-confetti-colour-3: #fffb96;
+    --jami-confetti-colour-4: #92f8d8;
+    --jami-confetti-colour-5: #01cdfe;
+    --jami-confetti-colour-6: #65a2ff;
+    --jami-confetti-colour-7: #b967ff;
+    --jami-confetti-colour-8: #f5a1ff;
+}
+
+html body #chatWindow#chatWindow#chatWindow .jami-confetti-message,
+html body #chatWindow#chatWindow#chatWindow .jami-confetti-message :is(.jami-confetti-message-content,.jami-confetti-message-icon) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    text-shadow: none !important;
+}
+
+html body #chatWindow#chatWindow#chatWindow .jami-confetti-message {
+    border-radius: var(--jami-confetti-inline-radius);
+    background: transparent !important;
+}
+
+html body #chatWindow#chatWindow#chatWindow .jami-confetti-message:is(:hover,:focus-visible) {
+    background: var(--jami-confetti-hover) !important;
+}
+
+html body #chatWindow#chatWindow#chatWindow .jami-confetti-message:focus-visible {
+    outline-color: var(--jami-confetti-line);
+}
+
+html body #chatWindow .jami-confetti-message:not(.is-revealed) .jami-confetti-message-content {
+    background: radial-gradient(ellipse at center,rgba(var(--jami-confetti-haze),.22) 0%,rgba(var(--jami-confetti-haze),.14) 46%,rgba(var(--jami-confetti-haze),.055) 72%,transparent 100%);
+    box-shadow: 0 0 7px rgba(var(--jami-confetti-haze),.08),0 0 14px rgba(var(--jami-confetti-haze),.04);
+}
+
+html body #chatWindow .jami-confetti-message:not(.is-revealed) .jami-confetti-message-content::before {
+    background: radial-gradient(ellipse at center,rgba(var(--jami-confetti-haze),.15) 0%,rgba(var(--jami-confetti-haze),.085) 48%,rgba(var(--jami-confetti-haze),.025) 74%,transparent 100%);
+}
+
+html body #chatWindow#chatWindow#chatWindow .jami-confetti-effect-message {
+    box-sizing: border-box;
+    background: var(--jami-confetti-surface) !important;
+    color: var(--jami-confetti-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    border: 1px solid var(--jami-confetti-line) !important;
+    border-radius: var(--jami-confetti-radius) !important;
+    box-shadow: var(--jami-confetti-shadow) !important;
+    backdrop-filter: var(--jami-confetti-filter) !important;
+    -webkit-backdrop-filter: var(--jami-confetti-filter) !important;
+    font-family: var(--jami-confetti-font) !important;
+    font-weight: var(--jami-confetti-weight) !important;
+    text-shadow: none !important;
+    letter-spacing: normal !important;
+}
+
+html body #chatWindow#chatWindow#chatWindow .jami-confetti-effect-message :is(.jami-confetti-effect-text,.jami-confetti-effect-icon) {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    text-shadow: none !important;
 }

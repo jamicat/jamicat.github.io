@@ -18841,14 +18841,14 @@ setupNameSaving() {
             "jami-confetti-spoiler-overlay";
 
         const colours = [
-            "#ff9f0a",
-            "#ff375f",
-            "#ffd60a",
-            "#0a84ff",
-            "#64d2ff",
-            "#bf5af2",
-            "#30d158",
-            "#ff453a"
+            "var(--jami-confetti-colour-2, #ff9f0a)",
+            "var(--jami-confetti-colour-8, #ff375f)",
+            "var(--jami-confetti-colour-3, #ffd60a)",
+            "var(--jami-confetti-colour-6, #0a84ff)",
+            "var(--jami-confetti-colour-5, #64d2ff)",
+            "var(--jami-confetti-colour-7, #bf5af2)",
+            "var(--jami-confetti-colour-4, #30d158)",
+            "var(--jami-confetti-colour-1, #ff453a)"
         ];
 
         let seed = 2166136261;
