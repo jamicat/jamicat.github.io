@@ -90,13 +90,6 @@ html.theme-halloween:is([data-site-background="theme"],[data-site-background="tw
     repeating-linear-gradient(45deg, #1d171c 0px 15px, #171519 15px 30px);
   background-size: 100% 100%;
 }
-html.theme-halloween[data-site-background="inkfold"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
-  background-color: #171519;
-  background-image:
-    linear-gradient(rgba(17,17,19,.3), rgba(17,17,19,.3)),
-    conic-gradient(from 45deg at 50% 50%, #1b171b 0deg 90deg, #2b1c24 90deg 180deg, #20191e 180deg 270deg, #18161a 270deg 360deg);
-  background-size: 100% 100%, 28px 28px;
-}
 html[data-site-background="stars"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #0d1421; }
 html[data-site-background="blank"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #15171c; }
 html:not([data-site-background="stars"]) #jamiStarfield,

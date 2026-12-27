@@ -3,7 +3,7 @@
   const storageKey = 'jami-site-background';
   const darkStorageKey = storageKey + ':Halloween';
   const valid = ['theme', 'stars', 'blank'];
-  const darkValid = ['twill', 'inkfold', 'diamonds', 'stars', 'blank'];
+  const darkValid = ['twill', 'diamonds', 'stars', 'blank'];
   let theme = root.dataset.theme;
   let choice = 'theme';
   let darkChoice = 'twill';
