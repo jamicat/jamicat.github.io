@@ -131,6 +131,12 @@ html.mobile-site.theme-halloween body #siteBackgroundSelector {
   }
   html.mobile-site.theme-halloween body #homepageViewCounter { grid-column: 2; }
 }
+@media (orientation: portrait) {
+  html.mobile-site.theme-halloween body #siteBackgroundSelector {
+    justify-self: start;
+    justify-content: flex-start;
+  }
+}
 #siteBackgroundSelector button[aria-pressed="true"] {
   background: var(--desktop-header, #485367);
   color: var(--desktop-ink, #fff);
