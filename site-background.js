@@ -1,32 +1,51 @@
 (() => {
-  const storageKey = 'jami-site-background';
-  const valid = ['theme', 'stars', 'blank'];
   const root = document.documentElement;
+  const storageKey = 'jami-site-background';
+  const darkStorageKey = storageKey + ':Halloween';
+  const valid = ['theme', 'stars', 'blank'];
+  const darkValid = ['twill', 'inkfold', 'diamonds', 'stars', 'blank'];
+  let theme = root.dataset.theme;
   let choice = 'theme';
+  let darkChoice = 'twill';
   try {
+    theme ||= localStorage.getItem('theme');
     const stored = localStorage.getItem(storageKey);
+    const darkStored = localStorage.getItem(darkStorageKey);
     if (valid.includes(stored)) choice = stored;
+    if (darkValid.includes(darkStored)) darkChoice = darkStored;
   } catch {}
-  function select(value, persist = true) {
-    if (!valid.includes(value)) return;
-    choice = value;
-    root.dataset.siteBackground = value;
+  function refresh() {
+    const dark = theme === 'Halloween';
+    const active = dark ? darkChoice : choice;
+    root.dataset.siteBackground = active;
     document.querySelectorAll('#siteBackgroundSelector [data-background-choice]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.backgroundChoice === value));
+      const value = button.dataset.backgroundChoice;
+      button.hidden = !(dark ? darkValid : valid).includes(value);
+      button.setAttribute('aria-pressed', String(value === active));
     });
-    if (persist) {
-      try { localStorage.setItem(storageKey, value); } catch {}
-    }
-    window.dispatchEvent(new CustomEvent('site-background-change', { detail: { choice: value } }));
+    window.dispatchEvent(new CustomEvent('site-background-change', { detail: { choice: active } }));
   }
-  select(choice, false);
+  function select(value) {
+    const dark = theme === 'Halloween';
+    if (!(dark ? darkValid : valid).includes(value)) return;
+    if (dark) darkChoice = value;
+    else choice = value;
+    try { localStorage.setItem(dark ? darkStorageKey : storageKey, value); } catch {}
+    refresh();
+  }
+  window.addEventListener('site-theme-change', event => {
+    theme = event.detail?.themeName || root.dataset.theme;
+    refresh();
+  });
+  refresh();
   function init() {
     const selector = document.getElementById('siteBackgroundSelector');
     if (!selector) return;
-    select(choice, false);
+    theme = root.dataset.theme || theme;
+    refresh();
     selector.addEventListener('click', e => {
       const button = e.target.closest('button[data-background-choice]');
-      if (button && selector.contains(button)) select(button.dataset.backgroundChoice);
+      if (button && selector.contains(button) && !button.hidden) select(button.dataset.backgroundChoice);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

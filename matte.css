@@ -76,10 +76,26 @@ html.theme-default {
     radial-gradient(circle 1px at 2px 2px, #526958 90%, transparent 100%),
     conic-gradient(from 90deg at 50% 50%, rgba(100,137,95,.15) 0 25%, rgba(0,0,0,.06) 25% 50%, rgba(100,137,95,.15) 50% 75%, rgba(0,0,0,.06) 75%);
 }
-html[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
+html[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout),
+html.theme-halloween[data-site-background="diamonds"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
   background-color: var(--desktop-bg, #0d1421);
   background-image: var(--desktop-tile, none);
   background-size: var(--desktop-tile-size, 34px 34px);
+}
+html.theme-halloween:is([data-site-background="theme"],[data-site-background="twill"]) :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
+  background-color: #191619;
+  background-image:
+    linear-gradient(rgba(17,17,19,.3), rgba(17,17,19,.3)),
+    repeating-linear-gradient(135deg, transparent 0px 5px, #59313e45 5px 6px, transparent 6px 9px),
+    repeating-linear-gradient(45deg, #1d171c 0px 15px, #171519 15px 30px);
+  background-size: 100% 100%;
+}
+html.theme-halloween[data-site-background="inkfold"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
+  background-color: #171519;
+  background-image:
+    linear-gradient(rgba(17,17,19,.3), rgba(17,17,19,.3)),
+    conic-gradient(from 45deg at 50% 50%, #1b171b 0deg 90deg, #2b1c24 90deg 180deg, #20191e 180deg 270deg, #18161a 270deg 360deg);
+  background-size: 100% 100%, 28px 28px;
 }
 html[data-site-background="stars"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #0d1421; }
 html[data-site-background="blank"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #15171c; }
@@ -109,6 +125,18 @@ body.video-backdrop-active #jamiStarfield { display: none !important; }
   color: inherit;
   background: transparent;
   cursor: pointer;
+}
+#siteBackgroundSelector button[hidden] { display: none !important; }
+html.mobile-site.theme-halloween body #siteBackgroundSelector {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 560px) {
+  html.mobile-site.theme-halloween body #siteBackgroundSelector {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  html.mobile-site.theme-halloween body #homepageViewCounter { grid-column: 2; }
 }
 #siteBackgroundSelector button[aria-pressed="true"] {
   background: var(--desktop-header, #485367);
