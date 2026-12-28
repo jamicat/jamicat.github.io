@@ -82,14 +82,6 @@ html.theme-halloween[data-site-background="diamonds"] :is(#bgndVideo,#siteVideoW
   background-image: var(--desktop-tile, none);
   background-size: var(--desktop-tile-size, 34px 34px);
 }
-html.theme-halloween:is([data-site-background="theme"],[data-site-background="twill"]) :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
-  background-color: #191619;
-  background-image:
-    linear-gradient(rgba(17,17,19,.3), rgba(17,17,19,.3)),
-    repeating-linear-gradient(135deg, transparent 0px 5px, #59313e45 5px 6px, transparent 6px 9px),
-    repeating-linear-gradient(45deg, #1d171c 0px 15px, #171519 15px 30px);
-  background-size: 100% 100%;
-}
 html[data-site-background="stars"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #0d1421; }
 html[data-site-background="blank"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #15171c; }
 html:not([data-site-background="stars"]) #jamiStarfield,
@@ -122,20 +114,7 @@ body.video-backdrop-active #jamiStarfield { display: none !important; }
 #siteBackgroundSelector button[hidden] { display: none !important; }
 html.mobile-site.theme-halloween body #siteBackgroundSelector {
   flex-wrap: wrap;
-  justify-content: center;
-}
-@media (max-width: 560px) {
-  html.mobile-site.theme-halloween body #siteBackgroundSelector {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-  html.mobile-site.theme-halloween body #homepageViewCounter { grid-column: 2; }
-}
-@media (orientation: portrait) {
-  html.mobile-site.theme-halloween body #siteBackgroundSelector {
-    justify-self: start;
-    justify-content: flex-start;
-  }
+  justify-content: flex-start;
 }
 #siteBackgroundSelector button[aria-pressed="true"] {
   background: var(--desktop-header, #485367);
