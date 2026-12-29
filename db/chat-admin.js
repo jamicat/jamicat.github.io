@@ -38,6 +38,19 @@
     if(!confirm('permanently ban '+String(name||'this member')+' from chat?'))return;
     mutate('/api/admin/chat/ban',{clientId,name,reason:reason.slice(0,250)},'member banned.');
   }
+  function syncPartyAddMode(disabled) {
+    const listMode=$('chatPartyListMode').checked;
+    const single=$('chatPartyUrl'), list=$('chatPartyListInput');
+    $('chatPartyUrlLabel').hidden=single.hidden=listMode;
+    $('chatPartyListLabel').hidden=list.hidden=!listMode;
+    single.required=!listMode;single.disabled=disabled||listMode;
+    list.required=listMode;list.disabled=disabled||!listMode;
+    $('chatPartyPlaylist').disabled=disabled;
+    $('chatPartyListMode').disabled=disabled;
+    const submit=$('chatPartyAdd').querySelector('button');
+    submit.disabled=disabled;
+    submit.textContent=listMode?'add list to queue':'add to queue';
+  }
   function updateAvailability() {
     const unavailable=busy||!snapshot||snapshot.locked;
     panel.querySelectorAll('button:not(#chatAdminRefresh),input,textarea').forEach(e=>e.disabled=unavailable);
@@ -51,7 +64,7 @@
     $('chatPartyNext').disabled=disabled||!current().currentVideoId;
     $('chatSeekSeconds').disabled=disabled||!current().currentVideoId;
     $('chatPartySeek').querySelector('button').disabled=disabled||!current().currentVideoId;
-    $('chatPartyUrl').disabled=disabled;$('chatPartyPlaylist').disabled=disabled;$('chatPartyAdd').querySelector('button').disabled=disabled;
+    syncPartyAddMode(disabled);
     $('chatTreeToggle').disabled=unavailable||!tree;
     $('chatAdminQueue').querySelectorAll('button').forEach(e=>e.disabled=disabled);
   }
@@ -124,6 +137,70 @@
     }catch(e){if(id===generation)status.textContent=String(e.message||"").toLowerCase();}
     finally{if(id===generation){busy=false;updateAvailability();}}
   }
+  function videoListUrl(value) {
+    try {
+      const url=new URL(value);
+      if(!['https:','http:'].includes(url.protocol)||url.username||url.password||url.port)return null;
+      const host=url.hostname.toLowerCase();
+      let id='';
+      if(host==='youtu.be')id=url.pathname.match(/^\/([\w-]{11})\/?$/)?.[1]||'';
+      else if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(host)){
+        if(url.pathname==='/watch')id=url.searchParams.get('v')||'';
+        else id=url.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})\/?$/)?.[1]||'';
+      }
+      return /^[a-zA-Z0-9_-]{11}$/.test(id)?'https://www.youtube.com/watch?v='+id:null;
+    }catch{return null;}
+  }
+  async function importVideoList() {
+    if(!password||busy||!snapshot||snapshot.locked||!party||!current().enabled)return;
+    const input=$('chatPartyListInput'), progress=$('chatPartyAddStatus');
+    const entries=input.value.split(/\r?\n/).map((value,i)=>({value:value.trim(),line:i+1})).filter(entry=>entry.value);
+    if(!entries.length){progress.textContent='paste at least one youtube video link.';return;}
+    entries.forEach(entry=>entry.url=videoListUrl(entry.value));
+    const invalid=entries.filter(entry=>!entry.url);
+    if(invalid.length){
+      progress.textContent='invalid video '+(invalid.length===1?'link on line ':'links on lines ')+invalid.map(entry=>entry.line).join(', ')+'. enter one youtube video link per line.';
+      return;
+    }
+    const credential=password,id=++generation;
+    busy=true;updateAvailability();status.textContent='';
+    let added=0,error=null;
+    const active=()=>id===generation&&credential===password;
+    try{
+      for(const entry of entries){
+        if(!active())return;
+        progress.textContent='adding video '+(added+1)+' of '+entries.length+'…';
+        try{
+          await request('/api/watchparty/add',{clientId,name:'dashboard',url:entry.url,addPlaylist:false},credential);
+        }catch(e){
+          if(!active())return;
+          error=String(e.message||'request failed').toLowerCase();
+          break;
+        }
+        if(!active())return;
+        added++;
+        input.value=entries.slice(added).map(item=>item.value).join('\n');
+      }
+      if(!active())return;
+      const message=error
+        ? 'added '+added+' of '+entries.length+' videos. stopped at video '+(added+1)+': '+error+'. remaining links kept; check the queue before retrying.'
+        : 'added '+added+' '+(added===1?'video':'videos')+' to the watch party.';
+      progress.textContent=message;
+      try{await load(id,credential);}
+      catch(e){if(active()){snapshot=null;progress.textContent=message+' refresh failed: '+String(e.message||'').toLowerCase();}}
+    }finally{if(active()){busy=false;updateAvailability();}}
+  }
+  $('chatPartyListMode').addEventListener('change',()=>{
+    if($('chatPartyListMode').checked)$('chatPartyPlaylist').checked=false;
+    $('chatPartyAddStatus').textContent='';
+    updateAvailability();
+    if($('chatPartyListMode').checked&&!$('chatPartyListInput').disabled)$('chatPartyListInput').focus();
+  });
+  $('chatPartyPlaylist').addEventListener('change',()=>{
+    if($('chatPartyPlaylist').checked)$('chatPartyListMode').checked=false;
+    $('chatPartyAddStatus').textContent='';
+    updateAvailability();
+  });
   $('chatAdminRefresh').addEventListener('click',refresh);
   $('chatMotdInput').addEventListener('input',()=>{motdEdited=true;});
   $('chatMotdForm').addEventListener('submit',e=>{e.preventDefault();mutate('/api/admin/chat/motd',{message:$('chatMotdInput').value},'message of the day saved.',()=>{motdEdited=false;});});
@@ -133,9 +210,14 @@
   $('chatPartyPrev').addEventListener('click',()=>mutate('/api/watchparty/previous',{clientId},'previous video requested.'));
   $('chatPartyNext').addEventListener('click',()=>mutate('/api/watchparty/next',{clientId,expectedVideoId:current().currentVideoId,expectedIndex:current().currentIndex},'next video requested.'));
   $('chatPartySeek').addEventListener('submit',e=>{e.preventDefault();const currentTime=Number($('chatSeekSeconds').value);if(Number.isFinite(currentTime)&&currentTime>=0)mutate('/api/watchparty/seek',{clientId,currentTime},'playback position updated.');});
-  $('chatPartyAdd').addEventListener('submit',e=>{e.preventDefault();mutate('/api/watchparty/add',{clientId,name:'dashboard',url:$('chatPartyUrl').value,addPlaylist:$('chatPartyPlaylist').checked},'added to watch party.',()=>{$('chatPartyUrl').value='';});});
+  $('chatPartyAdd').addEventListener('submit',e=>{
+    e.preventDefault();
+    if($('chatPartyListMode').checked){importVideoList();return;}
+    $('chatPartyAddStatus').textContent='';
+    mutate('/api/watchparty/add',{clientId,name:'dashboard',url:$('chatPartyUrl').value,addPlaylist:$('chatPartyPlaylist').checked},'added to watch party.',()=>{$('chatPartyUrl').value='';});
+  });
   $('chatTreeToggle').addEventListener('click',()=>{if(tree?.active&&!confirm('finish the active chat tree?'))return;mutate('/api/admin/chat/tree/'+(tree?.active?'finish':'start'),{},'chat tree updated.');});
   $('chatAdminClear').addEventListener('click',()=>{if(!confirm('permanently delete all chat messages, uploaded images, reactions and archives?'))return;if((prompt('type clear chat to confirm this permanent deletion.')||'').trim().toLowerCase()!=='clear chat')return;mutate('/api/admin/chat/clear',{},'chat cleared.');});
-  window.dashboardChat={refresh,reset(){generation++;busy=false;snapshot=party=tree=null;motdEdited=false;status.textContent='';for(const id of ['chatAdminMembers','chatAdminBans','chatAdminMessages','chatAdminQueue','chatAdminLock','chatPartyState','chatPartyCurrent','chatTreeState','chatMemberCount','chatBanCount','chatPartyCount'])$(id).replaceChildren(); $('chatMotdForm').reset();$('chatPartyAdd').reset();$('chatPartySeek').reset();updateAvailability();}};
+  window.dashboardChat={refresh,reset(){generation++;busy=false;snapshot=party=tree=null;motdEdited=false;status.textContent='';for(const id of ['chatAdminMembers','chatAdminBans','chatAdminMessages','chatAdminQueue','chatAdminLock','chatPartyState','chatPartyCurrent','chatTreeState','chatMemberCount','chatBanCount','chatPartyCount'])$(id).replaceChildren(); $('chatMotdForm').reset();$('chatPartyAdd').reset();$('chatPartyAddStatus').textContent='';$('chatPartySeek').reset();updateAvailability();}};
   updateAvailability();
 })();
