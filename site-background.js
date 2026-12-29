@@ -3,10 +3,10 @@
   const storageKey = 'jami-site-background';
   const darkStorageKey = storageKey + ':Halloween';
   const valid = ['theme', 'stars', 'blank'];
-  const darkValid = ['diamonds', 'stars', 'blank'];
+  const darkValid = ['crimson', 'diamonds', 'stars', 'blank'];
   let theme = root.dataset.theme;
   let choice = 'theme';
-  let darkChoice = 'diamonds';
+  let darkChoice = 'crimson';
   try {
     theme ||= localStorage.getItem('theme');
     const stored = localStorage.getItem(storageKey);

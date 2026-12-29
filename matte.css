@@ -77,10 +77,88 @@ html.theme-default {
     conic-gradient(from 90deg at 50% 50%, rgba(100,137,95,.15) 0 25%, rgba(0,0,0,.06) 25% 50%, rgba(100,137,95,.15) 50% 75%, rgba(0,0,0,.06) 75%);
 }
 html[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout),
-html.theme-halloween[data-site-background="diamonds"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
+html.theme-halloween:is([data-site-background="diamonds"],[data-site-background="crimson"]) :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
   background-color: var(--desktop-bg, #0d1421);
   background-image: var(--desktop-tile, none);
   background-size: var(--desktop-tile-size, 34px 34px);
+}
+@supports (mask-image: radial-gradient(#000, transparent)) or (-webkit-mask-image: radial-gradient(#000, transparent)) {
+  html.theme-halloween[data-site-background="crimson"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(45deg, transparent 49.2%, #60343f 49.5% 50.5%, transparent 50.8%),
+      linear-gradient(-45deg, transparent 49.2%, #60343f 49.5% 50.5%, transparent 50.8%);
+    background-size: 56px 56px;
+    --crimson-mask:
+      radial-gradient(circle at 84px 0px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 84px 448px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 308px 0px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 308px 448px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 532px 0px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 532px 448px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 168px 28px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 168px 476px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 392px 28px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 392px 476px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 28px 56px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 700px 56px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 252px 56px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 588px 56px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 112px 84px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 336px 84px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 448px 84px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 196px 112px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 532px 112px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 56px 140px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 280px 140px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 392px 140px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 140px 168px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 476px 168px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 0px 196px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 672px 196px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 224px 196px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 336px 196px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 616px 196px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 84px 224px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 420px 224px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 168px 252px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 280px 252px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 560px 252px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 28px 280px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 700px 280px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 364px 280px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 476px 280px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 112px 308px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 224px 308px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 616px 308px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 28px 336px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 700px 336px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 308px 336px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 532px 336px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 168px 364px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 392px 364px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 616px 364px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 84px 392px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 252px 392px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 476px 392px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 0px -28px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 0px 420px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 672px -28px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 672px 420px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 168px -28px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 168px 420px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 392px -28px, #000 0 28px, transparent 28.5px),
+      radial-gradient(circle at 392px 420px, #000 0 28px, transparent 28.5px);
+    -webkit-mask-image: var(--crimson-mask);
+    mask-image: var(--crimson-mask);
+    -webkit-mask-size: 672px 448px;
+    mask-size: 672px 448px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+  }
 }
 html[data-site-background="stars"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #0d1421; }
 html[data-site-background="blank"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #15171c; }
