@@ -128,3 +128,73 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initClock, { once: true });
   else initClock();
 })();
+
+
+(() => {
+  const root = document.documentElement;
+  const colors = ['var(--desktop-pattern)', 'var(--desktop-sparkle-lilac)', 'var(--desktop-sparkle-blue)', 'var(--desktop-sparkle-mint)'];
+  const sequence = [0,1,2,3,1,3,0,2,3,2,1,0,2,0,3,1];
+  const surfaces = new Map();
+  let frame = 0;
+
+  function draw() {
+    frame = 0;
+    if (!root.classList.contains('theme-pastel') || root.dataset.siteBackground !== 'theme') return;
+    for (const [surface, state] of surfaces) {
+      if (surface.classList.contains('is-video-playing') || surface.classList.contains('is-video-popout')) continue;
+      const cols = Math.ceil(surface.clientWidth / 52) + 1;
+      const rows = Math.ceil(surface.clientHeight / 46) + 1;
+      if (!surface.clientWidth || !surface.clientHeight || (state.cols === cols && state.rows === rows)) continue;
+      state.cols = cols;
+      state.rows = rows;
+      const fragment = document.createDocumentFragment();
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const motif = document.createElement('span');
+          const phase = (x + 5 * y) % sequence.length;
+          const color = sequence[phase];
+          motif.style.left = (26 + 52 * x + (y % 2 ? 26 : 0)) + 'px';
+          motif.style.top = (24 + 46 * y) + 'px';
+          motif.style.setProperty('--stardust-large', colors[color]);
+          motif.style.setProperty('--stardust-small', colors[(color + 1 + phase % 2) % colors.length]);
+          fragment.appendChild(motif);
+        }
+      }
+      state.layer.replaceChildren(fragment);
+    }
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  function init() {
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
+    const changes = new MutationObserver(schedule);
+    const bind = () => {
+      for (const id of ['bgndVideo', 'siteVideoWallpaper']) {
+        const surface = document.getElementById(id);
+        if (!surface || surfaces.has(surface)) continue;
+        const layer = document.createElement('div');
+        layer.className = 'site-pastel-stardust';
+        layer.setAttribute('aria-hidden', 'true');
+        surface.prepend(layer);
+        surfaces.set(surface, { layer, cols: 0, rows: 0 });
+        resize?.observe(surface);
+        changes.observe(surface, { attributes: true, attributeFilter: ['class'] });
+      }
+      schedule();
+    };
+    changes.observe(root, { attributes: true, attributeFilter: ['class', 'data-site-background'] });
+    const wallpaperObserver = new MutationObserver(() => {
+      bind();
+      if (document.getElementById('siteVideoWallpaper')) wallpaperObserver.disconnect();
+    });
+    if (!document.getElementById('siteVideoWallpaper')) wallpaperObserver.observe(document.body, { childList: true });
+    bind();
+    window.addEventListener('resize', schedule, { passive: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
