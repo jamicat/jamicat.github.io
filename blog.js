@@ -98,7 +98,7 @@
     const d=new Date(p.created_at),parts=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/London'}).formatToParts(d),part=k=>parts.find(x=>x.type===k)?.value||'';
     const date=B.el('span',undefined,'blog-date-ticket');date.append(B.el('b',part('day')),B.el('span',part('month').toLowerCase()+' '+part('hour')+':'+part('minute')));meta.append(date);
     const title=B.el('strong',p.title,'blog-card-title'),stats=B.el('span',undefined,'blog-stats');
-    if(p.votes_enabled)stats.append(voteControl(p,true));if(window.JmeowContentCommentsEnabled&&p.comments_enabled){const notes=reaction('comment',p.comment_count);notes.onclick=e=>{e.stopPropagation();showPost(p.id,true)};stats.append(notes)}
+    if(window.JmeowContentVotesEnabled&&p.votes_enabled)stats.append(voteControl(p,true));if(window.JmeowContentCommentsEnabled&&p.comments_enabled){const notes=reaction('comment',p.comment_count);notes.onclick=e=>{e.stopPropagation();showPost(p.id,true)};stats.append(notes)}
     text.append(meta,title);
     if(p.custom_excerpt||p.excerpt)text.append(C.richText(B.el('span',undefined,'blog-excerpt'),p.custom_excerpt||p.excerpt));
     inner.append(text);card.append(inner);
@@ -110,10 +110,10 @@
     }
     return card;
   }
-  async function postEngagement(p,seq){if(!C||(!(window.JmeowContentCommentsEnabled&&p.comments_enabled)&&!p.votes_enabled))return;
+  async function postEngagement(p,seq){if(!C||(!(window.JmeowContentCommentsEnabled&&p.comments_enabled)&&!(window.JmeowContentVotesEnabled&&p.votes_enabled)))return;
     const section=B.el('section',undefined,'blog-engagement'),bar=B.el('div',undefined,'blog-engagement-bar');section.append(bar);post.append(section);
     const endpoint='/api/blog/post/'+p.id,send=(path,data)=>B.request(endpoint+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    if(p.votes_enabled)bar.append(voteControl(p));
+    if(window.JmeowContentVotesEnabled&&p.votes_enabled)bar.append(voteControl(p));
     if(!window.JmeowContentCommentsEnabled||!p.comments_enabled)return;
     const heading=B.el('strong','comments','blog-comments-title'),comments=B.el('div',undefined,'blog-comments-list'),form=B.el('form',undefined,'blog-comment-form'),name=B.el('input'),message=B.el('textarea'),submit=B.el('button','post comment'),note=B.el('p',undefined,'blog-comment-note'),honey=B.el('input');name.name='name';name.placeholder='your name';name.required=true;name.maxLength=40;message.name='comment';message.placeholder='leave a comment...';message.required=true;message.minLength=2;message.maxLength=500;honey.name='website';honey.hidden=true;honey.tabIndex=-1;submit.type='submit';note.setAttribute('role','status');form.append(name,message,honey,submit,note);C.attach(form,message);section.append(heading,comments,form);
     async function refresh(){try{const data=await B.request(endpoint+'/comments');if(seq!==sequence)return;heading.textContent='comments';comments.replaceChildren(...data.comments.map(C.card));}catch{comments.textContent='could not load comments';}}
