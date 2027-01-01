@@ -150,7 +150,7 @@ html:not(.theme-halloween)[data-chat-theme="original"] body.lounge-only #chatSav
 
 
 
-html body.lounge-only #chatWindow[data-lounge-theme="original"]:not(.lounge-console-mode) .jami-message-hover-actions {
+html body.lounge-only #chatWindow[data-lounge-theme="original"] .jami-message-hover-actions {
     background:rgba(16,22,32,.94)!important;
     border:1px solid rgba(255,255,255,.16)!important;
     box-shadow:0 5px 14px rgba(0,0,0,.24)!important;
@@ -159,18 +159,18 @@ html body.lounge-only #chatWindow[data-lounge-theme="original"]:not(.lounge-cons
     color:#d5dbe5!important;
     text-shadow:none!important;
 }
-html body.lounge-only #chatWindow[data-lounge-theme="original"]:not(.lounge-console-mode) .jami-message-hover-actions .jami-message-hover-action {
+html body.lounge-only #chatWindow[data-lounge-theme="original"] .jami-message-hover-actions .jami-message-hover-action {
     background:transparent!important;
     color:#d5dbe5!important;
     border-right-color:rgba(255,255,255,.16)!important;
     text-shadow:none!important;
 }
-html body.lounge-only #chatWindow[data-lounge-theme="original"]:not(.lounge-console-mode) .jami-message-hover-actions .jami-message-hover-action:is(:hover,:focus-visible) {
+html body.lounge-only #chatWindow[data-lounge-theme="original"] .jami-message-hover-actions .jami-message-hover-action:is(:hover,:focus-visible) {
     background:rgba(255,255,255,.09)!important;
     color:#fff!important;
 }
 
-html body.lounge-only #chatWindow[data-lounge-theme="paws"]:not(.lounge-console-mode) .jami-message-hover-actions {
+html body.lounge-only #chatWindow[data-lounge-theme="paws"] .jami-message-hover-actions {
     background:linear-gradient(135deg,rgba(255,231,237,.97),rgba(249,222,229,.96))!important;
     border:1px solid rgba(185,128,148,.32)!important;
     box-shadow:0 5px 14px rgba(150,91,114,.15)!important;
@@ -179,18 +179,18 @@ html body.lounge-only #chatWindow[data-lounge-theme="paws"]:not(.lounge-console-
     color:#a95772!important;
     text-shadow:none!important;
 }
-html body.lounge-only #chatWindow[data-lounge-theme="paws"]:not(.lounge-console-mode) .jami-message-hover-actions .jami-message-hover-action {
+html body.lounge-only #chatWindow[data-lounge-theme="paws"] .jami-message-hover-actions .jami-message-hover-action {
     background:transparent!important;
     color:#a95772!important;
     border-right-color:rgba(185,128,148,.32)!important;
     text-shadow:none!important;
 }
-html body.lounge-only #chatWindow[data-lounge-theme="paws"]:not(.lounge-console-mode) .jami-message-hover-actions .jami-message-hover-action:is(:hover,:focus-visible) {
+html body.lounge-only #chatWindow[data-lounge-theme="paws"] .jami-message-hover-actions .jami-message-hover-action:is(:hover,:focus-visible) {
     background:rgba(215,110,130,.14)!important;
     color:#91425e!important;
 }
 
-html body.lounge-only #chatWindow[data-lounge-theme="stars"]:not(.lounge-console-mode) .jami-message-hover-actions {
+html body.lounge-only #chatWindow[data-lounge-theme="stars"] .jami-message-hover-actions {
     background:linear-gradient(135deg,rgba(158,145,218,.96),rgba(127,129,199,.96))!important;
     border:1px solid rgba(238,232,255,.42)!important;
     box-shadow:0 5px 14px rgba(60,47,110,.22)!important;
@@ -199,13 +199,13 @@ html body.lounge-only #chatWindow[data-lounge-theme="stars"]:not(.lounge-console
     color:#faf5ff!important;
     text-shadow:none!important;
 }
-html body.lounge-only #chatWindow[data-lounge-theme="stars"]:not(.lounge-console-mode) .jami-message-hover-actions .jami-message-hover-action {
+html body.lounge-only #chatWindow[data-lounge-theme="stars"] .jami-message-hover-actions .jami-message-hover-action {
     background:transparent!important;
     color:#faf5ff!important;
     border-right-color:rgba(238,232,255,.42)!important;
     text-shadow:none!important;
 }
-html body.lounge-only #chatWindow[data-lounge-theme="stars"]:not(.lounge-console-mode) .jami-message-hover-actions .jami-message-hover-action:is(:hover,:focus-visible) {
+html body.lounge-only #chatWindow[data-lounge-theme="stars"] .jami-message-hover-actions .jami-message-hover-action:is(:hover,:focus-visible) {
     background:rgba(255,255,255,.19)!important;
     color:#fff!important;
 }
@@ -213,40 +213,40 @@ html body.lounge-only #chatWindow[data-lounge-theme="stars"]:not(.lounge-console
 
 
 @media (min-width: 951px) and (pointer: fine) {
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode):not(.h-10) {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.h-10) {
     width: 480px !important;
     height: 500px !important;
     max-width: calc(100vw - 2rem) !important;
     scale: .9 !important;
   }
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) #chatTitle.theme-heading {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatTitle.theme-heading {
     font-size: 14px !important;
   }
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) #chatTitleBar :is(#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatConnectionStatus,.jami-lounge-emoji-button) {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] #chatTitleBar :is(#chatMembersToggle,#chatThemeButton,#chatBanManagerButton,#chatPartyManagerButton,#chatConnectionStatus,.jami-lounge-emoji-button) {
     font-size: 11px !important;
   }
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(#chatMotd,#chatMotd span,#chatMembersPanel .theme-heading,#chatMembers > div > span:not(.jami-member-presence),#chatTyping) {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] :is(#chatMotd,#chatMotd span,#chatMembersPanel .theme-heading,#chatMembers > div > span:not(.jami-member-presence),#chatTyping) {
     font-size: 11px !important;
     line-height: 1.4 !important;
   }
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.chatMessage,.chatText,.chatMessageName) {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] :is(.chatMessage,.chatText,.chatMessageName) {
     font-size: 13px !important;
     line-height: 1.45 !important;
   }
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.chatTime,.chatContinuationTime) {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] :is(.chatTime,.chatContinuationTime) {
     font-size: 10px !important;
   }
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.jami-original-name-input,.jami-original-message-input,.jami-original-send-button) {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input,.jami-original-send-button) {
     font-size: 12px !important;
   }
-  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"]:not(.lounge-console-mode) :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
+  html[data-chat-theme="original"][data-lounge-chat-theme] body.lounge-only #chatWindow[data-chat-theme="original"] :is(.jami-original-name-input,.jami-original-message-input)::placeholder {
     font-size: 12px !important;
   }
 }
 
 
 /* Lounge: the default visualizer follows Transparent, Paws and Stars chat. */
-html[data-lounge-chat-theme="stars"] body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+html[data-lounge-chat-theme="stars"] body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
   --viz-bg: linear-gradient(145deg, rgba(194,181,244,.97), rgba(160,151,226,.95), rgba(121,139,199,.92));
   --viz-ink: #342b59;
   --viz-header: rgba(255,255,255,.10);
@@ -257,7 +257,7 @@ html[data-lounge-chat-theme="stars"] body.lounge-only:not(.lounge-console-active
   --viz-accent: #65548e;
   --viz-accent-rgb: 101,84,142;
 }
-html[data-lounge-chat-theme="paws"] body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+html[data-lounge-chat-theme="paws"] body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
   --viz-bg: linear-gradient(145deg,rgba(255,224,234,.98),rgba(255,233,226,.97),rgba(224,242,225,.95));
   --viz-ink: #9d4a65;
   --viz-header: rgba(255,255,255,.14);
@@ -269,7 +269,7 @@ html[data-lounge-chat-theme="paws"] body.lounge-only:not(.lounge-console-active)
   --viz-accent-rgb: 179,97,123;
 }
 
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
   --watch-party-accent: var(--viz-accent) !important;
   --watch-party-accent-rgb: var(--viz-accent-rgb) !important;
   --visualizer-accent: var(--viz-accent) !important;
@@ -279,38 +279,38 @@ html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[da
   border: 0 !important;
   box-shadow: 0 12px 34px rgba(0,0,0,.15) !important;
 }
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is([class~="text-white"],[class*="text-white/"],.theme-body,.theme-heading,.watch-party-visualizer-title,.watch-party-visualizer-mode-label,.watch-party-visualizer-choice-label,.watch-party-visualizer-title-actions button) {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is([class~="text-white"],[class*="text-white/"],.theme-body,.theme-heading,.watch-party-visualizer-title,.watch-party-visualizer-mode-label,.watch-party-visualizer-choice-label,.watch-party-visualizer-title-actions button) {
   color: var(--viz-ink) !important;
   text-shadow: none !important;
 }
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-menu-titlebar,.watch-party-visualizer-titlebar) {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-menu-titlebar,.watch-party-visualizer-titlebar) {
   background: var(--viz-header) !important;
   border-color: var(--viz-line) !important;
 }
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-action,.watch-party-visualizer-choice,.watch-party-visualizer-mode-picker,.watch-party-visualizer-mode-picker button) {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-action,.watch-party-visualizer-choice,.watch-party-visualizer-mode-picker,.watch-party-visualizer-mode-picker button) {
   background: var(--viz-inset) !important;
   border-color: var(--viz-line) !important;
   color: var(--viz-ink) !important;
 }
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) .watch-party-visualizer-mode-picker {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) .watch-party-visualizer-mode-picker {
   background: var(--viz-bg) !important;
 }
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-action:not(:disabled),.watch-party-visualizer-choice,.watch-party-visualizer-mode-picker button,.watch-party-visualizer-title-actions button):is(:hover,:focus-visible,.is-selected) {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-action:not(:disabled),.watch-party-visualizer-choice,.watch-party-visualizer-mode-picker button,.watch-party-visualizer-title-actions button):is(:hover,:focus-visible,.is-selected) {
   background: var(--viz-selected) !important;
   border-color: var(--viz-accent) !important;
   box-shadow: none !important;
 }
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-preview,.watch-party-visualizer-canvas-wrap canvas) {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) :is(.watch-party-visualizer-preview,.watch-party-visualizer-canvas-wrap canvas) {
   background: var(--viz-plot) !important;
   border-color: var(--viz-line) !important;
 }
-html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) .watch-party-visualizer-inactive {
+html:is([data-lounge-chat-theme="original"],[data-lounge-chat-theme="stars"],[data-lounge-chat-theme="paws"]) body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) .watch-party-visualizer-inactive {
   background: var(--viz-inset) !important;
   color: var(--viz-ink) !important;
 }
 
 /* Transparent uses the same neutral navy as its watch-party window. */
-html[data-lounge-chat-theme="original"] body.lounge-only:not(.lounge-console-active) :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
+html[data-lounge-chat-theme="original"] body.lounge-only :is(#chatWatchPartyVisualizerMenu#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window):is(:not([data-theme]),[data-theme="default"]) {
   --viz-bg: #0c121c;
   --viz-ink: #e4e7ed;
   --viz-header: rgba(255,255,255,.035);

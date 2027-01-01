@@ -500,9 +500,9 @@ html.mobile-site body.lounge-only {
 }
 html.mobile-site body.lounge-only.video-backdrop-active,
 html.mobile-site.mobile-keyboard body.lounge-only { --lounge-top-row: 0px; }
-html.mobile-site:not([data-mobile-view="chat"]) body.lounge-only :is(#loungeBackgroundPicker,#loungeConsoleToggle),
-html.mobile-site.mobile-keyboard body.lounge-only :is(#loungeBackgroundPicker,#loungeConsoleToggle) { display:none !important; }
-html.mobile-site body.lounge-only :is(#loungeBackgroundPicker,#loungeConsoleToggle) {
+html.mobile-site:not([data-mobile-view="chat"]) body.lounge-only #loungeBackgroundPicker,
+html.mobile-site.mobile-keyboard body.lounge-only #loungeBackgroundPicker { display:none !important; }
+html.mobile-site body.lounge-only #loungeBackgroundPicker {
   position:relative !important;
   inset:auto !important;
   margin:0 !important;
@@ -511,7 +511,6 @@ html.mobile-site body.lounge-only :is(#loungeBackgroundPicker,#loungeConsoleTogg
   align-self:center;
 }
 html.mobile-site body.lounge-only #loungeBackgroundPicker { justify-self:start; }
-html.mobile-site body.lounge-only #loungeConsoleToggle { justify-self:end; min-height:40px; padding:6px 12px; font-size:12px; }
 html.mobile-site[data-mobile-view="chat"] body.lounge-only #chatWindow#chatWindow[data-chat-theme] {
   position: relative !important;
   inset:auto !important;
@@ -538,7 +537,7 @@ html.mobile-site body.lounge-only #chatWindow#chatWindow #chatTitleBar :is(#chat
   line-height:1.25 !important;
 }
 html.mobile-site body.lounge-only #chatWindow#chatWindow #chatTitle { font-size:15px !important; }
-html.mobile-site body.lounge-only #chatWindow:not(.lounge-console-mode) :is(.chatText,.chatMessageName) { font-size:14px !important; line-height:1.45 !important; }
+html.mobile-site body.lounge-only #chatWindow :is(.chatText,.chatMessageName) { font-size:14px !important; line-height:1.45 !important; }
 html.mobile-site body.lounge-only #chatWindow .jami-lounge-emoji-panel { max-height:calc(100% - 64px) !important; overflow-y:auto !important; }
 html.mobile-site body.lounge-only #chatWindow #chatMembersPanel.hidden { display:none !important; }
 html.mobile-site body.lounge-only #chatWindow :is(input:not([type="range"]):not([type="file"]):not([type="checkbox"]),textarea) { font-size:16px !important; }
@@ -790,10 +789,6 @@ html.mobile-site.mobile-landscape.mobile-keyboard[data-mobile-view="chat"] body.
 }
 html.mobile-site.mobile-landscape[data-mobile-view="chat"] body.lounge-only #chatWindow#chatWindow#chatWindow[data-chat-theme]:not(.h-10) {
   height: max(160px,calc(var(--mobile-vh) - var(--landscape-pad-top) - var(--landscape-pad-bottom) - var(--lounge-top-row))) !important;
-}
-html.mobile-site.mobile-landscape body.lounge-only #loungeConsoleToggle {
-  min-height: 30px;
-  padding: 4px 8px;
 }
 html.mobile-site.mobile-landscape body.lounge-only #loungeBackgroundPicker { padding: 2px; }
 html.mobile-site.mobile-landscape body.lounge-only #loungeBackgroundPicker button {
