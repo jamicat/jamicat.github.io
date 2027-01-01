@@ -257,3 +257,7 @@ html.mobile-site body :is(#blogWindow .blog-comment-form,.jami-art-comment-form)
 html.mobile-site.mobile-landscape .site-guestbook-attachment-tile{max-width:min(100%,170px)}
 html.mobile-site.mobile-landscape .site-guestbook-attachment .site-guestbook-image{max-height:clamp(60px,19vh,95px)}
 @media(prefers-reduced-motion:reduce){.site-comment-submit{transition:none!important}}
+
+.jami-art-comments-head>span{font-size:12px!important;line-height:1.35!important}
+@media(min-width:951px) and (pointer:fine){.jami-art-comments-head>span{font-size:14px!important}}
+html.mobile-site .jami-art-comments-head>span{font-size:15px!important}
