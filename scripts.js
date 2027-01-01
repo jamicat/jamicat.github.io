@@ -5975,6 +5975,10 @@ async function loadGuestbookComments() {
       const attachment=window.JmeowComments.imageEditor();
       form._guestbookImage=attachment;
       form.querySelector('.site-comment-content-row').after(attachment.root);
+      const submit=form.querySelector('.guestbook-submit');
+      const actions=submit.parentElement;
+      actions.classList.add('site-guestbook-actions');
+      actions.prepend(attachment.controls);
       form.elements.message.required=false;
     }
 

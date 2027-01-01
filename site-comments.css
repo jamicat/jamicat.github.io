@@ -228,11 +228,18 @@ html[data-chat-theme="stars"] body #chatSavedRemixManager :is(.jami-saved-remix-
 html.theme-default[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-card:hover :is(.jami-saved-remix-date,.jami-saved-remix-saved-by){color:var(--desktop-ink)!important}
 
 .site-guestbook-attachment{min-width:0;display:grid;gap:6px}
-.site-guestbook-attachment-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.site-guestbook-attachment-controls button{font:inherit;color:var(--desktop-accent,inherit);background:transparent;border:1px solid var(--desktop-divider,currentColor);border-radius:3px;padding:5px 8px;cursor:pointer}
-.site-guestbook-attachment-controls button:hover,.site-guestbook-attachment-controls button:focus-visible{background:var(--desktop-hover,transparent)}
+.site-guestbook-actions{display:flex;align-items:center;justify-content:center;gap:4px}
+.site-guestbook-attachment-controls{display:inline-flex;align-items:center;gap:2px;flex:none}
+.site-guestbook-actions .site-guestbook-attachment-controls button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-height:0;min-width:0;padding:0!important;margin:0!important;color:var(--desktop-accent,inherit)!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:3px;cursor:pointer}
+.site-guestbook-actions .site-guestbook-attachment-controls button:hover,.site-guestbook-actions .site-guestbook-attachment-controls button:focus-visible{background:var(--desktop-hover,transparent)!important}
+.site-guestbook-actions .site-guestbook-attachment-controls button:focus-visible{outline:1px solid var(--desktop-accent,currentColor);outline-offset:2px}
+.site-guestbook-attachment-controls svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .site-guestbook-image-notice{font-size:11px;overflow-wrap:anywhere}
+.site-guestbook-image-notice:empty{display:none}
 .site-guestbook-image{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(100px,45vh,300px);object-fit:contain;border-radius:3px;margin:6px 0}
 .site-guestbook-attachment .site-guestbook-image{max-height:clamp(65px,22vh,140px);margin:0}
-.site-guestbook-attachment [hidden]{display:none!important}
-@media(pointer:coarse){.site-guestbook-attachment-controls button{min-height:44px}}
+.site-guestbook-attachment[hidden],.site-guestbook-attachment [hidden],.site-guestbook-attachment-controls [hidden]{display:none!important}
+#guestBookWindow .site-guestbook-actions .guestbook-submit{width:auto!important;min-width:0}
+html.mobile-site #guestBookWindow .site-guestbook-actions .site-guestbook-attachment-controls button{width:44px;height:44px}
+@media(pointer:coarse){.site-guestbook-actions .site-guestbook-attachment-controls button{width:44px;height:44px}}
+

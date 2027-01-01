@@ -29,15 +29,18 @@ function guestbookImage(key,pendingKey){
 }
 function imageEditor(existingKey){
  const root=el('div',null,'site-guestbook-attachment'),controls=el('div',null,'site-guestbook-attachment-controls');
- const pick=el('button','attach image','site-guestbook-attach'),remove=el('button','remove image','site-guestbook-remove'),input=el('input'),preview=el('img',null,'site-guestbook-image'),notice=el('span',null,'site-guestbook-image-notice');
+ const pick=el('button',null,'site-guestbook-attach'),remove=el('button',null,'site-guestbook-remove'),input=el('input'),preview=el('img',null,'site-guestbook-image'),notice=el('span',null,'site-guestbook-image-notice');
+ pick.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';
+ remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+ remove.title='remove image';remove.setAttribute('aria-label','remove image');
  pick.type=remove.type='button';input.type='file';input.accept='image/jpeg,image/png,image/gif,image/webp';input.hidden=true;preview.alt='image preview';notice.setAttribute('role','status');
  let file=null,keep=Boolean(guestbookImageUrl(existingKey)),revision=0;
- const render=()=>{remove.hidden=!file&&!keep;preview.hidden=!file&&!keep;pick.textContent=file||keep?'replace image':'attach image';if(!file){if(keep)preview.src=guestbookImageUrl(existingKey);else preview.removeAttribute('src')}};
+ const render=()=>{const attached=Boolean(file||keep);remove.hidden=!attached;preview.hidden=!attached;root.hidden=!attached&&!notice.textContent;const label=attached?'replace image':'attach image';pick.title=label;pick.setAttribute('aria-label',label);if(!file){if(keep)preview.src=guestbookImageUrl(existingKey);else preview.removeAttribute('src')}};
  pick.onclick=()=>input.click();
- input.onchange=()=>{const chosen=input.files?.[0];input.value='';if(!chosen)return;if(!['image/jpeg','image/png','image/gif','image/webp'].includes(chosen.type)||!chosen.size||chosen.size>5*1024*1024){notice.textContent='choose a jpg, png, gif or webp up to 5 mb';return}notice.textContent='';file=chosen;const id=++revision;const reader=new FileReader();reader.onload=()=>{if(id===revision)preview.src=reader.result};reader.onerror=()=>{if(id===revision){file=null;notice.textContent='could not read image';render()}};reader.readAsDataURL(chosen);render()};
+ input.onchange=()=>{const chosen=input.files?.[0];input.value='';if(!chosen)return;if(!['image/jpeg','image/png','image/gif','image/webp'].includes(chosen.type)||!chosen.size||chosen.size>5*1024*1024){notice.textContent='choose a jpg, png, gif or webp up to 5 mb';render();return}notice.textContent='';file=chosen;const id=++revision;const reader=new FileReader();reader.onload=()=>{if(id===revision)preview.src=reader.result};reader.onerror=()=>{if(id===revision){file=null;notice.textContent='could not read image';render()}};reader.readAsDataURL(chosen);render()};
  remove.onclick=()=>{revision++;file=null;keep=false;notice.textContent='';render()};
- controls.append(pick,remove,notice);root.append(input,controls,preview);render();
- return {root,getFile:()=>file,hasImage:()=>Boolean(file||keep),action:()=>keep?'keep':'remove',reset:()=>{revision++;file=null;keep=false;notice.textContent='';render()}};
+ controls.append(input,pick,remove);root.append(notice,preview);render();
+ return {root,controls,getFile:()=>file,hasImage:()=>Boolean(file||keep),action:()=>keep?'keep':'remove',reset:()=>{revision++;file=null;keep=false;notice.textContent='';render()}};
 }
 function card(c,{pendingKey}={}){
  const item=el('article',null,'site-comment-card'),head=el('div',null,'site-comment-head');
