@@ -203,6 +203,12 @@
     if (homeLabel) homeLabel.textContent = "home";
     if (musicLabel) musicLabel.textContent = (lounge || party) ? "party" : "music";
     musicButton?.setAttribute("aria-label", (lounge || party) ? "watch party" : "music player");
+    if (!lounge) {
+      const chatButton = nav.querySelector(':scope > button[data-mobile-view="chat"]');
+      const chatLabel = chatButton?.querySelector("span");
+      if (chatLabel) chatLabel.textContent = party ? "chat" : "watch party";
+      chatButton?.setAttribute("aria-label", party ? "chat" : "watch party");
+    }
     if (lounge && musicButton) musicButton.disabled = !party;
   }
 
@@ -256,6 +262,10 @@
     } else if (next === "chat") {
       const panel = byId("chatWindow");
       panel?.classList.remove("jami-chat-hidden-by-visitor");
+      if (!lounge) {
+        initialChatHidden = false;
+        document.querySelector('#buttonRow button[onclick="toggleHomepageChat()"]')?.setAttribute("aria-pressed","true");
+      }
       if (window.chat?.isMinimized) window.chat.setMinimized?.(false, false);
       requestAnimationFrame(() => {
         if (!window.chat?.userHasScrolledUp) window.chat?.scrollMessagesToBottom?.();

@@ -1168,3 +1168,6 @@ html.mobile-site.mobile-video-expanded #bgndVideo:fullscreen {
   width: 100vw !important;
   height: 100dvh !important;
 }
+
+html.mobile-site body:not(.lounge-only) #mobileSiteNav button[data-mobile-view="chat"][aria-label="watch party"]{font-size:10px;line-height:1.05}
+html.mobile-site body:not(.lounge-only) #mobileSiteNav button[data-mobile-view="chat"]>span{max-width:100%;white-space:normal}

@@ -1,3 +1,4 @@
+window.JmeowContentCommentsEnabled = false;
 const jamiResourceLoads = new Map();
 
 function setTerminalContent(html) {
@@ -490,7 +491,7 @@ if (terminalMinimizedLabel) {
 const pastelButtons = document.querySelectorAll('.terminal-button:not(.jami-gallery-back)');
 pastelButtons.forEach((btn, index) => {
   const navAction = btn.getAttribute('onclick') || '';
-  const navLabel = navAction.includes('showArt(') ? 'gallery' : navAction.includes('showList(') ? 'music player' : navAction.includes('showGuestBook(') ? 'guestbook' : navAction.includes('toggleHomepageChat(') ? 'chat' : '';
+  const navLabel = navAction.includes('showArt(') ? 'gallery' : navAction.includes('showList(') ? 'music player' : navAction.includes('showGuestBook(') ? 'guestbook' : navAction.includes('toggleHomepageChat(') ? 'watch party' : '';
   const buttonText = navLabel || btn.textContent.trim().replace(/\s+/g, ' ');
   const isMainTerminalButton = Boolean(navLabel);
 
@@ -5120,7 +5121,7 @@ function jamiArtCard(art, index) {
     <div class="jami-gallery-caption"><div class="jami-gallery-name">${jamiArtEscape(art.title)}</div></div>
     ${art.caption ? `<p class="jami-gallery-detail">${jamiArtEscape(art.caption)}</p>` : ''}
     ${art.artist ? `<p class="jami-gallery-credit">${art.group.startsWith('kemono-') ? 'drawn by' : 'art by'} ${jamiArtEscape(art.artist)}</p>` : ''}
-    <div class="jami-gallery-stats">${jamiArtHeart(art,true)}<button type="button" class="jami-gallery-note-stat" data-jami-open="${jamiArtEscape(art.id)}" data-jami-notes="true" aria-label="view notes for ${jamiArtEscape(art.title)}"><span class="site-icon site-icon-comment" aria-hidden="true"></span><span data-art-note-count="${jamiArtEscape(art.id)}">${jamiArtCount(art.id,'notes')}</span></button></div>
+    <div class="jami-gallery-stats">${jamiArtHeart(art,true)}${window.JmeowContentCommentsEnabled ? `<button type="button" class="jami-gallery-note-stat" data-jami-open="${jamiArtEscape(art.id)}" data-jami-notes="true" aria-label="view notes for ${jamiArtEscape(art.title)}"><span class="site-icon site-icon-comment" aria-hidden="true"></span><span data-art-note-count="${jamiArtEscape(art.id)}">${jamiArtCount(art.id,'notes')}</span></button>` : ''}</div>
   </article>` ;
 }
 
@@ -5273,7 +5274,7 @@ function jamiRenderArtGallery() {
     const art = jamiArtEntries[jamiArtSelected];
     const siblings = jamiArtNewestFirst(entry => entry.group === art.group);
     const at = siblings.findIndex(entry => entry.id === art.id);
-    content = `<div class="jami-gallery-viewer"><button class="jami-gallery-viewer-frame" type="button" data-jami-enlarge="true" aria-label="view ${jamiArtEscape(art.title)} fullscreen"><img src="${art.url}" alt="${jamiArtEscape(art.title)}"></button><div class="jami-gallery-caption"><strong class="jami-gallery-name">${jamiArtEscape(art.title)}</strong>${jamiArtHeart(art,true)}</div>${art.caption ? `<p class="jami-gallery-detail">${jamiArtEscape(art.caption)}</p>` : ''}${art.artist ? `<p class="jami-gallery-credit">${art.group.startsWith('kemono-') ? 'drawn by' : 'art by'} ${jamiArtEscape(art.artist)}</p>` : ''}<div class="jami-gallery-viewer-actions"><button type="button" data-jami-step="-1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="previous artwork">‹</button><span>${at + 1} / ${siblings.length}</span><button type="button" data-jami-step="1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="next artwork">›</button><a href="${art.url}" target="_blank" rel="noopener noreferrer">original ↗</a></div><section class="jami-art-comments" data-jami-comments="${jamiArtEscape(art.id)}" aria-label="artwork comments"><div class="jami-art-comments-head"><span>comments</span></div><div class="jami-art-comment-list" aria-live="polite">loading comments...</div><form class="jami-art-comment-form" data-jami-comment-form><input name="name" type="text" required maxlength="40" placeholder="your name" aria-label="your name"><textarea name="comment" required minlength="2" maxlength="500" rows="2" placeholder="leave a comment..." aria-label="your comment"></textarea><input class="jami-art-honey" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">submit</button><span class="jami-art-comment-status" role="status"></span></form></section></div>`;
+    content = `<div class="jami-gallery-viewer"><button class="jami-gallery-viewer-frame" type="button" data-jami-enlarge="true" aria-label="view ${jamiArtEscape(art.title)} fullscreen"><img src="${art.url}" alt="${jamiArtEscape(art.title)}"></button><div class="jami-gallery-caption"><strong class="jami-gallery-name">${jamiArtEscape(art.title)}</strong>${jamiArtHeart(art,true)}</div>${art.caption ? `<p class="jami-gallery-detail">${jamiArtEscape(art.caption)}</p>` : ''}${art.artist ? `<p class="jami-gallery-credit">${art.group.startsWith('kemono-') ? 'drawn by' : 'art by'} ${jamiArtEscape(art.artist)}</p>` : ''}<div class="jami-gallery-viewer-actions"><button type="button" data-jami-step="-1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="previous artwork">‹</button><span>${at + 1} / ${siblings.length}</span><button type="button" data-jami-step="1" ${siblings.length < 2 ? 'disabled' : ''} aria-label="next artwork">›</button><a href="${art.url}" target="_blank" rel="noopener noreferrer">original ↗</a></div>${window.JmeowContentCommentsEnabled ? `<section class="jami-art-comments" data-jami-comments="${jamiArtEscape(art.id)}" aria-label="artwork comments"><div class="jami-art-comments-head"><span>comments</span></div><div class="jami-art-comment-list" aria-live="polite">loading comments...</div><form class="jami-art-comment-form" data-jami-comment-form><input name="name" type="text" required maxlength="40" placeholder="your name" aria-label="your name"><textarea name="comment" required minlength="2" maxlength="500" rows="2" placeholder="leave a comment..." aria-label="your comment"></textarea><input class="jami-art-honey" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">submit</button><span class="jami-art-comment-status" role="status"></span></form></section>` : ''}</div>`;
   } else {
     const entries = jamiArtNewestFirst(jamiArtInView);
     const label = jamiUploadedFolders.find(folder => folder.id === jamiArtView)?.name || section?.title || '';
@@ -6060,6 +6061,10 @@ function toggleHomepageChat() {
   const chat = document.getElementById('chatWindow');
   if (!chat) return;
   const hidden = chat.classList.toggle('jami-chat-hidden-by-visitor');
+  if (!hidden) requestAnimationFrame(() => {
+    window.chat?.keepTitleBarInViewport?.();
+    if (!window.chat?.userHasScrolledUp) window.chat?.scrollMessagesToBottom?.();
+  });
   document.querySelectorAll('#buttonRow button[onclick="toggleHomepageChat()"]')
     .forEach(button => {
       button.setAttribute('aria-pressed', String(!hidden));
@@ -6080,7 +6085,7 @@ terminal.classList.add('sm:w-[480px]');
 <button class="terminal-button ml-2 theme-body text-xs" onclick="showArt()">gallery</button>
 <button class="terminal-button theme-body text-xs" onclick="showList()">music player</button>
 <button class="terminal-button ml-5 theme-body text-xs" onclick="showGuestBook()">guestbook</button>
-<button class="terminal-button theme-body text-xs" type="button" onclick="toggleHomepageChat()" aria-controls="chatWindow" aria-pressed="true">chat</button>
+<button class="terminal-button theme-body text-xs" type="button" onclick="toggleHomepageChat()" aria-controls="chatWindow" aria-pressed="${Boolean(document.getElementById('chatWindow') && !document.getElementById('chatWindow').classList.contains('jami-chat-hidden-by-visitor'))}">watch party</button>
   </div>
 `);
 const currentTheme = getSiteTheme();

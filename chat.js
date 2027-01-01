@@ -22387,7 +22387,7 @@ if (minimized) {
 }
 
 keepTitleBarInViewport() {
-    if (!this.window || !this.titleBar) {
+    if (!this.window || !this.titleBar || this.window.classList.contains("jami-chat-hidden-by-visitor")) {
         return;
     }
 
@@ -25671,5 +25671,8 @@ keepTitleBarInViewport() {
 window.addEventListener("DOMContentLoaded", () => {
 
     window.chat = new ChatWidget();
+    if (!document.body.classList.contains("lounge-only")) {
+        window.chat.window.classList.add("jami-chat-hidden-by-visitor");
+    }
 
 });
