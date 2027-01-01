@@ -142,6 +142,7 @@ function attach(form,field){
  if(!form||form.dataset.commentReady)return;form.dataset.commentReady='1';
  const name=form.elements.name;if(name){name.maxLength=40;if(!name.value)name.value=get('site_comment_name')||get('chat_name');name.addEventListener('change',()=>set('site_comment_name',name.value.trim()))}
  if(field)field.maxLength=500;
+ if(form.matches('.blog-comment-form,.jami-art-comment-form')){const submit=form.querySelector('button[type="submit"]');if(submit){submit.textContent='submit';submit.classList.add('site-comment-submit')}}
  const wrap=el('div',null,'site-comment-name-row'),avatar=el('button');avatar.type='button';avatar.className='site-avatar-select';avatar.setAttribute('aria-label','choose avatar');avatar.setAttribute('aria-expanded','false');avatar.setAttribute('aria-haspopup','dialog');avatar.append(glyph(avatarValue));if(name){name.before(wrap);wrap.append(avatar,name)}else{form.prepend(wrap);wrap.append(avatar)}
  avatar.onclick=()=>openPicker(avatar,v=>{avatarValue=v;set('site_comment_avatar',v);document.querySelectorAll('.site-avatar-select:not([data-reply-avatar])').forEach(b=>b.replaceChildren(glyph(v)))},{avatars:true});
  if(field){const next=field.nextSibling;const holder=replyPicker(field);form.insertBefore(holder,next?.parentNode===form?next:null);}
