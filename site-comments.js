@@ -29,17 +29,17 @@ function guestbookImage(key,pendingKey){
 }
 function imageEditor(existingKey){
  const root=el('div',null,'site-guestbook-attachment'),tile=el('div',null,'site-guestbook-attachment-tile'),controls=el('div',null,'site-guestbook-attachment-controls');
- const add=el('button',null,'site-guestbook-attach'),pick=el('button',null,'site-guestbook-replace'),remove=el('button',null,'site-guestbook-remove'),input=el('input'),preview=el('img',null,'site-guestbook-image'),notice=el('span',null,'site-guestbook-image-notice');
+ const add=el('button',null,'site-guestbook-attach'),remove=el('button',null,'site-guestbook-remove'),input=el('input'),preview=el('img',null,'site-guestbook-image'),notice=el('span',null,'site-guestbook-image-notice');
  const picture='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';
- add.innerHTML=picture;pick.innerHTML=picture;remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
- for(const [button,label] of [[add,'attach image'],[pick,'replace image'],[remove,'remove image']]){button.type='button';button.title=label;button.setAttribute('aria-label',label)}
+ add.innerHTML=picture;remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+ for(const [button,label] of [[add,'attach image'],[remove,'remove image']]){button.type='button';button.title=label;button.setAttribute('aria-label',label)}
  input.type='file';input.accept='image/jpeg,image/png,image/gif,image/webp';input.hidden=true;preview.alt='image preview';notice.setAttribute('role','status');
  let file=null,keep=Boolean(guestbookImageUrl(existingKey)),revision=0;
  const render=()=>{const attached=Boolean(file||keep);tile.hidden=!attached;root.hidden=!attached&&!notice.textContent;add.title=attached?'replace image':'attach image';add.setAttribute('aria-label',add.title);if(!file){if(keep)preview.src=guestbookImageUrl(existingKey);else preview.removeAttribute('src')}};
- add.onclick=pick.onclick=()=>input.click();
+ add.onclick=()=>input.click();
  input.onchange=()=>{const chosen=input.files?.[0];input.value='';if(!chosen)return;if(!['image/jpeg','image/png','image/gif','image/webp'].includes(chosen.type)||!chosen.size||chosen.size>5*1024*1024){notice.textContent='choose a jpg, png, gif or webp up to 5 mb';render();return}notice.textContent='';file=chosen;const id=++revision;const reader=new FileReader();reader.onload=()=>{if(id===revision)preview.src=reader.result};reader.onerror=()=>{if(id===revision){file=null;notice.textContent='could not read image';render()}};reader.readAsDataURL(chosen);render()};
  remove.onclick=()=>{revision++;file=null;keep=false;notice.textContent='';render();add.focus({preventScroll:true})};
- controls.append(pick,remove);tile.append(preview,controls);root.append(input,tile,notice);render();
+ controls.append(remove);tile.append(preview,controls);root.append(input,tile,notice);render();
  const mount=row=>{row.classList.add('site-comment-with-image');row.querySelector('.site-comment-tools').prepend(add);row.after(root)};
  return {root,mount,getFile:()=>file,hasImage:()=>Boolean(file||keep),action:()=>keep?'keep':'remove',reset:()=>{revision++;file=null;keep=false;notice.textContent='';render()}};
 }
