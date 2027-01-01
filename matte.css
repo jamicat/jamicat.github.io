@@ -1,22 +1,22 @@
 html.theme-pastel {
-  --desktop-bg: #7b9abe;
-  --desktop-paper: #e8b2cc;
-  --desktop-header: #dba1c1;
-  --desktop-inset: #f0c9db;
-  --desktop-hover: #f2c1d9;
-  --desktop-line: #6c87a9;
-  --desktop-divider: #c489a6;
-  --desktop-ink: #4e586a;
-  --desktop-muted: #53698e;
-  --desktop-accent: #486b99;
-  --desktop-accent2: #4b719a;
-  --desktop-pattern: #f4c8df;
+  --desktop-bg: #7b94b1;
+  --desktop-paper: #e4b4cb;
+  --desktop-header: #d5a2b8;
+  --desktop-inset: #efc9d8;
+  --desktop-hover: #b3c9df;
+  --desktop-line: #9b899f;
+  --desktop-divider: #b995aa;
+  --desktop-ink: #31465a;
+  --desktop-muted: #43586c;
+  --desktop-accent: #3a5875;
+  --desktop-accent2: #3f6455;
+  --desktop-pattern: #e4b4cb;
   --desktop-sparkle-lilac: #d9c9f0;
   --desktop-sparkle-blue: #c6e0f2;
   --desktop-sparkle-mint: #cce9d9;
   --desktop-tile: none;
-  --desktop-dog-bg: #f5cce1;
-  --desktop-dog-ink: #42618b;
+  --desktop-dog-bg: #b3c9df;
+  --desktop-dog-ink: #31465a;
 }
 html.theme-halloween {
   --desktop-bg: #1b1d23;
@@ -40,20 +40,20 @@ html.theme-halloween {
   --desktop-dog-ink: #30323a;
 }
 html.theme-default {
-  --desktop-bg: #28362f;
-  --desktop-paper: #3a4b41;
-  --desktop-header: #4a5d4d;
-  --desktop-inset: #2d3b32;
-  --desktop-hover: #536957;
-  --desktop-line: #879d82;
-  --desktop-divider: #627762;
-  --desktop-ink: #f5f0e1;
-  --desktop-muted: #d4dec9;
-  --desktop-accent: #cde1b6;
-  --desktop-accent2: #efd3a2;
+  --desktop-bg: #2a3a32;
+  --desktop-paper: #3e5145;
+  --desktop-header: #58634a;
+  --desktop-inset: #30443c;
+  --desktop-hover: #4b6453;
+  --desktop-line: #778a70;
+  --desktop-divider: #657e67;
+  --desktop-ink: #d0dfc0;
+  --desktop-muted: #b3c7ac;
+  --desktop-accent: #d0dfc0;
+  --desktop-accent2: #e0c58e;
   --desktop-pattern: #58725d;
-  --desktop-dog-bg: #dae5bf;
-  --desktop-dog-ink: #384b37;
+  --desktop-dog-bg: #9ab887;
+  --desktop-dog-ink: #31463b;
   --desktop-tile-size: 40px 40px, 40px 40px, 40px 40px, 40px 40px, 80px 80px;
   --desktop-tile:
     radial-gradient(ellipse 2.8px 4.6px at 17px 14px, #68856b 95%, transparent 100%),
@@ -347,7 +347,7 @@ html.theme-pastel body :is(#typed3,#typed2) .pastel-jamie-blue { color: #9fc8ea 
 #siteHeadingFont:focus-visible { outline: 1px solid var(--desktop-accent); }
 
 html.theme-default body #letterMakerOverlay .letter-maker-window {
-  background-color: #3a4b41 !important;
+  background-color: var(--desktop-paper) !important;
   background-image: var(--desktop-tile) !important;
   background-size: var(--desktop-tile-size) !important;
 }
@@ -583,12 +583,12 @@ html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami
   background: var(--desktop-hover) !important;
 }
 html.theme-default[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
-  --rgb-background: 58, 75, 65;
-  --rgb-color: 245, 240, 225;
-  --rgb-accent: 205, 225, 182;
-  --rgb-input: 45, 59, 50;
-  --rgb-input-border: 98, 119, 98;
-  --rgb-border: 135, 157, 130;
+  --rgb-background: 62, 81, 69;
+  --rgb-color: 208, 223, 192;
+  --rgb-accent: 154, 184, 135;
+  --rgb-input: 48, 68, 60;
+  --rgb-input-border: 101, 126, 103;
+  --rgb-border: 119, 138, 112;
   --border-radius: 4px;
   --shadow: 2px 2px 0 rgba(0,0,0,.24);
   --font-family: Nunito, sans-serif;
@@ -911,12 +911,12 @@ html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="
   box-shadow: none !important;
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatEmojiPicker,.jami-reaction-emoji-picker-host,.jami-emoji-animation-picker,.jami-emoji-party-picker,.jami-remix-emoji-picker) em-emoji-picker {
-  --rgb-background: 232, 178, 204;
-  --rgb-color: 65, 76, 96;
-  --rgb-accent: 66, 97, 139;
-  --rgb-input: 240, 201, 219;
-  --rgb-input-border: 196, 137, 166;
-  --rgb-border: 108, 135, 169;
+  --rgb-background: 228, 180, 203;
+  --rgb-color: 49, 70, 90;
+  --rgb-accent: 58, 88, 117;
+  --rgb-input: 239, 201, 216;
+  --rgb-input-border: 185, 149, 170;
+  --rgb-border: 155, 137, 159;
   --border-radius: 4px;
   --shadow: 2px 2px 0 rgba(0,0,0,.16);
   color-scheme: light;
@@ -934,7 +934,7 @@ html.theme-pastel[data-chat-theme="original"] body :is(#chatWatchPartyPanel,#cha
 }
 
 html.theme-pastel body .jami-gallery .jami-gallery-folder-photo {
-  background: #fff0f5;
+  background: var(--desktop-inset);
   box-shadow: 0 3px 8px rgba(114, 64, 89, .18);
 }
 html.theme-pastel body :is(#terminal #typed3,#guestBookWindow #typed2) {
@@ -962,17 +962,17 @@ html.theme-pastel body :is(#terminal,#guestBookWindow,#guestbookComments,#localP
   text-shadow: none !important;
 }
 html.theme-pastel body #guestBookWindow :is(#name,#message) {
-  color: #414c60 !important;
+  color: var(--desktop-ink) !important;
   text-shadow: none !important;
 }
 html.theme-pastel body #guestBookWindow :is(#name,#message)::placeholder {
-  color: #405d83 !important;
+  color: var(--desktop-muted) !important;
 }
 html.theme-pastel[data-chat-theme="original"] body :is(#chatWindow[data-chat-theme="original"],#chatAvatarPicker,#chatEmojiPicker,#chatThemeMenu,#chatWatchPartyPanel,#chatWatchPartyVisualizerMenu,.watch-party-visualizer-window,.jami-chat-theme-menu,.jami-admin-glass-panel,.jami-name-history-manager,.jami-saved-remix-manager,.jami-chat-context-menu,.jami-chat-context-submenu,.jami-reaction-picker,.jami-reaction-tooltip,.jami-reaction-toast,.jami-emoji-animation-picker,.jami-emoji-combine-menu,.jami-emoji-party-picker,.jami-emoji-party-menu,.jami-emoji-animation-recording-status,.jami-chat-tree-reveal,.jami-remix-editor,.jami-remix-emoji-picker,.jami-remix-program-message) {
-  --desktop-ink: #414c60;
-  --desktop-muted: #405d83;
-  --desktop-accent: #42618b;
-  --desktop-accent2: #4b719a;
+  --desktop-ink: #31465a;
+  --desktop-muted: #43586c;
+  --desktop-accent: #3a5875;
+  --desktop-accent2: #3f6455;
 }
 
 html:is(.theme-pastel,.theme-halloween,.theme-default) body .letter-maker-trigger {
@@ -1068,13 +1068,13 @@ html.theme-pastel[data-chat-theme="original"] body #chatWindow[data-chat-theme="
 }
 
 html.theme-pastel body :is(#siteClock,#discordStatus,#siteBackgroundSelector,.homepage-media-controls) {
-  --desktop-paper: #526c92;
-  --desktop-header: #46628a;
-  --desktop-inset: #526c92;
-  --desktop-line: #a5bedc;
-  --desktop-ink: #e2edf8;
-  --desktop-muted: #d1e1f3;
-  --desktop-accent: #d8e7f8;
+  --desktop-paper: #b3c9df;
+  --desktop-header: #a4bdd6;
+  --desktop-inset: #c1d3e6;
+  --desktop-line: #617b97;
+  --desktop-ink: #31465a;
+  --desktop-muted: #40566b;
+  --desktop-accent: #31465a;
 }
 
 
@@ -1251,9 +1251,9 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
 }
 
 html.theme-pastel {
-  --desktop-title-first: #f6d98b;
-  --desktop-title-second: #9fc8ea;
-  --desktop-title-shadow: #6c84a4;
+  --desktop-title-first: #efd48c;
+  --desktop-title-second: #b6d5ed;
+  --desktop-title-shadow: #747d89;
 }
 html.theme-halloween {
   --desktop-title-first: #e1e2e9;
@@ -1261,9 +1261,9 @@ html.theme-halloween {
   --desktop-title-shadow: #1b1d23;
 }
 html.theme-default {
-  --desktop-title-first: #cde1b6;
-  --desktop-title-second: #efd3a2;
-  --desktop-title-shadow: #28362f;
+  --desktop-title-first: #edca76;
+  --desktop-title-second: #d0dfc0;
+  --desktop-title-shadow: #29382d;
 }
 #chatWindow #chatTitle .chat-title-wordmark,
 #chatWindow #chatTitle .chat-title-wordmark span {
@@ -1567,13 +1567,13 @@ html:is(.theme-pastel,.theme-halloween,.theme-default):not([data-chat-theme="sta
   --jami-disintegration-radius: 4px;
 }
 html.theme-pastel:not([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) {
-  --jami-disintegration-ink: #414c60;
+  --jami-disintegration-ink: var(--desktop-ink);
 }
 html:is(.theme-pastel,.theme-halloween,.theme-default):not([data-chat-theme="stars"],[data-chat-theme="paws"]) body:not(.lounge-only) :is(#chatNameHistoryManager#chatNameHistoryManager,#chatNameHistoryManager#chatNameHistoryManager *) {
   font-family: var(--site-body-family, "Site Fredoka", sans-serif) !important;
 }
 html.theme-pastel:not([data-chat-theme="stars"],[data-chat-theme="paws"]) body :is(#chatNameHistoryManager#chatNameHistoryManager,#chatNameHistoryManager#chatNameHistoryManager *) {
-  color: #414c60 !important;
+  color: var(--desktop-ink) !important;
   -webkit-text-fill-color: currentColor !important;
   text-shadow: none !important;
 }
@@ -1584,8 +1584,148 @@ html.theme-pastel:not([data-chat-theme="stars"],[data-chat-theme="paws"]) body #
   color: #303d56 !important;
 }
 html.theme-pastel:not([data-chat-theme="stars"],[data-chat-theme="paws"]) body #chatNameHistoryManager#chatNameHistoryManager .jami-name-history-time {
-  color: #405d83 !important;
+  color: var(--desktop-muted) !important;
 }
 html.theme-pastel:not([data-chat-theme="stars"],[data-chat-theme="paws"]) body #chatNameHistoryManager#chatNameHistoryManager .jami-name-history-delete {
   color: #922d49 !important;
+}
+
+
+html.theme-pastel {
+  --desktop-control-fill: #b3c9df;
+  --desktop-control-ink: #31465a;
+  --desktop-section-blue: #b3c9df;
+  --desktop-section-leaf: #b9cfb1;
+  --desktop-section-gold: #e4c781;
+  --desktop-section-ink: #31465a;
+}
+html.theme-default {
+  --desktop-control-fill: #9ab887;
+  --desktop-control-ink: #293d32;
+  --desktop-section-blue: #849e9f;
+  --desktop-section-leaf: #9ab887;
+  --desktop-section-gold: #c2a36d;
+  --desktop-section-ink: #293d32;
+}
+html.theme-halloween {
+  --desktop-control-fill: #424550;
+  --desktop-control-ink: #e1e2e9;
+  --desktop-section-blue: #555963;
+  --desktop-section-leaf: #555963;
+  --desktop-section-gold: #555963;
+  --desktop-section-ink: #e1e2e9;
+}
+
+html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-sleepy-letter {
+  display: inline-block;
+  -webkit-text-stroke: .35px #81838b;
+  paint-order: stroke fill;
+  text-shadow: 1px 1px 0 #7f7d8b !important;
+  font-family: inherit !important;
+  font-weight: inherit !important;
+}
+html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-sleepy-0 { color:#efd48c !important; transform:rotate(-4deg); }
+html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-sleepy-1 { color:#b6d5ed !important; transform:rotate(3deg); }
+html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-sleepy-2 { color:#d9c6ed !important; transform:rotate(-2deg); }
+html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-sleepy-3 { color:#f4afa0 !important; transform:rotate(6deg); }
+html.theme-pastel[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) .pastel-sleepy-4 { color:#b6d8b5 !important; transform:rotate(-3deg); }
+html.theme-default[data-site-heading] body :is(#terminal #typed3,#guestBookWindow #typed2) {
+  color:#edca76 !important;
+  text-shadow: 1px 1px 0 #926b37, 2px 2px 0 #29382d !important;
+  text-decoration: none !important;
+}
+html.theme-default body #terminalMinimizedLabel { color:#edca76 !important; }
+
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) :is(#localPlaylistWindow .local-playlist-header,#blogWindow .blog-header,.jami-gallery .jami-gallery-header,.letter-maker-window .letter-maker-header) {
+  box-shadow: inset 0 3px 0 var(--desktop-section-accent,var(--desktop-section-blue)) !important;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) :is(#localPlaylistWindow .local-playlist-header,#blogWindow .blog-header) {
+  --desktop-section-accent: var(--desktop-section-gold);
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) .jami-gallery .jami-gallery-header {
+  --desktop-section-accent: var(--desktop-section-leaf);
+  background: var(--desktop-header);
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) :is(#chatWindow[data-chat-theme="original"] #chatTitleBar,.jami-saved-remix-header,.jami-name-history-header,#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-drag-area) {
+  box-shadow: inset 0 3px 0 var(--desktop-section-blue) !important;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #terminal:not(.terminal-minimized) #buttonRow .terminal-button {
+  background: var(--desktop-inset) !important;
+  box-shadow: inset 0 0 0 1px var(--desktop-divider) !important;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #terminal:not(.terminal-minimized) #buttonRow .terminal-button:is(:hover,:focus-visible),
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #mobileSiteNav button[aria-current="page"] {
+  background: var(--desktop-control-fill) !important;
+  color: var(--desktop-control-ink) !important;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #terminal:not(.terminal-minimized) #buttonRow .terminal-button:is(:hover,:focus-visible) span {
+  color: inherit !important;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #mobileSiteNav button[aria-current="page"] svg {
+  stroke: currentColor;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) :is(#localPlaylistWindow .local-playlist-track.is-current,#guestBookWindow .guestbook-submit:hover,#siteBackgroundSelector button[aria-pressed="true"]) {
+  background: var(--desktop-control-fill) !important;
+  color: var(--desktop-control-ink) !important;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #localPlaylistWindow .local-playlist-track.is-current :is(.local-playlist-track-pick,.local-playlist-title,.local-playlist-track-title) {
+  color: var(--desktop-control-ink) !important;
+}
+
+html:is(.theme-pastel,.theme-default)[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] .jami-original-send-button {
+  background: var(--desktop-control-fill) !important;
+  color: var(--desktop-control-ink) !important;
+}
+html:is(.theme-pastel,.theme-default)[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] .jami-original-send-button:is(:hover,:focus-visible) {
+  background: var(--desktop-section-leaf) !important;
+  color: var(--desktop-section-ink) !important;
+}
+html.theme-pastel[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle :is(.chat-title-cat,.chat-title-chat) {
+  color: var(--desktop-ink) !important;
+  text-shadow: none !important;
+}
+html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-cat {
+  color:#edca76 !important;
+}
+html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-chat {
+  color:#d0dfc0 !important;
+}
+html.theme-pastel body:not(.lounge-only) #blogWindow .blog-header h2 {
+  color: var(--desktop-ink) !important;
+  text-shadow: none !important;
+}
+html.theme-default body:not(.lounge-only) #blogWindow .blog-header h2,
+html.theme-default body:not(.lounge-only) #localPlaylistWindow .local-playlist-heading {
+  color:#e6c682 !important;
+}
+html.theme-pastel body:not(.lounge-only) #blogPost h2 {
+  color: var(--desktop-accent);
+}
+html.theme-pastel[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow {
+  --jami-confetti-ink: var(--desktop-ink);
+  --jami-confetti-haze: 58,88,117;
+  --jami-confetti-colour-1: #efd48c;
+  --jami-confetti-colour-2: #b6d5ed;
+  --jami-confetti-colour-3: #d9c6ed;
+  --jami-confetti-colour-4: #f4afa0;
+  --jami-confetti-colour-5: #b6d8b5;
+  --jami-confetti-colour-6: #8eb5d7;
+  --jami-confetti-colour-7: #c2a8df;
+  --jami-confetti-colour-8: #e4a6c2;
+}
+html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindow#chatWindow {
+  --jami-confetti-haze: 154,184,135;
+  --jami-confetti-colour-1: #edca76;
+  --jami-confetti-colour-2: #c2a36d;
+  --jami-confetti-colour-3: #d0dfc0;
+  --jami-confetti-colour-4: #9ab887;
+  --jami-confetti-colour-5: #849e9f;
+  --jami-confetti-colour-6: #b3c7ac;
+  --jami-confetti-colour-7: #dba585;
+  --jami-confetti-colour-8: #a5c08d;
+}
+
+html.theme-pastel body:not(.lounge-only) #siteBackgroundSelector { --desktop-control-fill: #9eb9d4; }
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #localPlaylistWindow .local-playlist-track.is-current :is(span,button,small,svg) {
+  color: var(--desktop-control-ink) !important;
 }

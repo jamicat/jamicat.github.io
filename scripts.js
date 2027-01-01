@@ -298,6 +298,12 @@ function pastelLetterText(text, offset = 0) {
   ).join('');
 }
 
+function pastelHeadingText(text) {
+  return [...String(text)].map((letter, index) =>
+    `<span class="pastel-sleepy-letter pastel-sleepy-${index % 5}">${letter === ' ' ? '&nbsp;' : letter}</span>`
+  ).join('');
+}
+
 function pastelFullText(text, index = 0) {
   return `<span class="pastel-jamie-letter ${pastelColors[index % pastelColors.length]}">${text}</span>`;
 }
@@ -441,7 +447,7 @@ const typed3El = document.getElementById('typed3');
 if (typed3El) {
   const title = theme.typed3Text || 'jamie';
   if (themeName === 'Pastel' && title.toLowerCase() === 'jamie') {
-    typed3El.innerHTML = pastelLetterText(title);
+    typed3El.innerHTML = pastelHeadingText(title);
   } else if (themeName === 'Halloween' && title.toLowerCase() === 'jamie') {
     typed3El.innerHTML = halloweenLetterText(title);
   } else {
@@ -453,7 +459,7 @@ const typed2El = document.getElementById('typed2');
 if (typed2El) {
   const title = theme.typed2Text || 'guest wall!';
   if (themeName === 'Pastel' && title.toLowerCase().startsWith('guestbook')) {
-    typed2El.innerHTML = pastelLetterText(title);
+    typed2El.innerHTML = pastelHeadingText(title);
   } else if (themeName === 'Halloween' && title.toLowerCase().startsWith('guestbook')) {
     typed2El.innerHTML = halloweenLetterText(title, 1);
   } else {
