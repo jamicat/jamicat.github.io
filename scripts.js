@@ -5846,7 +5846,9 @@ const name = document.getElementById("name").value.trim();
 const message = document.getElementById("message").value.trim();
 const now = Date.now();
 
-if (!name || !message) {
+const attachment = this._guestbookImage;
+const file = attachment?.getFile();
+if (!name || (!message && !file)) {
 alert("fill in the fields!");
 return;
 }
@@ -5867,7 +5869,14 @@ timestamp: new Date().toISOString(),
 
 const url = `${API}/api/comments`;
 
-try {const result=await fetch(url, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!result.ok)throw Error("could not submit");}catch{lastGbSubmissionTime=0;alert("could not submit your comment");return;}
+const submit = this.querySelector('button[type="submit"]');
+submit.disabled = true;
+try {
+  let options={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)};
+  if(file){const form=new FormData();Object.entries(data).forEach(([key,value])=>form.append(key,value));form.append('image',file);options={method:"POST",body:form};}
+  const result=await fetch(url,options);if(!result.ok)throw Error("could not submit");
+}catch{lastGbSubmissionTime=0;alert("could not submit your comment");return;}finally{submit.disabled=false;}
+attachment?.reset();
 
 document.getElementById("name").value = "";
 document.getElementById("message").value = "";
@@ -5961,6 +5970,13 @@ async function loadGuestbookComments() {
     const data = await response.json();
 
     const comments = data.comments || [];
+    const form=document.querySelector('#guestBookWindow #guestbookForm');
+    if(data.guestbook_images===true&&form&&!form._guestbookImage){
+      const attachment=window.JmeowComments.imageEditor();
+      form._guestbookImage=attachment;
+      form.querySelector('.site-comment-content-row').after(attachment.root);
+      form.elements.message.required=false;
+    }
 
     container.innerHTML = '';
 

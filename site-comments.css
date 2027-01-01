@@ -226,3 +226,13 @@ html[data-chat-theme="stars"] body #chatSavedRemixManager :is(.jami-saved-remix-
 }
 
 html.theme-default[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-card:hover :is(.jami-saved-remix-date,.jami-saved-remix-saved-by){color:var(--desktop-ink)!important}
+
+.site-guestbook-attachment{min-width:0;display:grid;gap:6px}
+.site-guestbook-attachment-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.site-guestbook-attachment-controls button{font:inherit;color:var(--desktop-accent,inherit);background:transparent;border:1px solid var(--desktop-divider,currentColor);border-radius:3px;padding:5px 8px;cursor:pointer}
+.site-guestbook-attachment-controls button:hover,.site-guestbook-attachment-controls button:focus-visible{background:var(--desktop-hover,transparent)}
+.site-guestbook-image-notice{font-size:11px;overflow-wrap:anywhere}
+.site-guestbook-image{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(100px,45vh,300px);object-fit:contain;border-radius:3px;margin:6px 0}
+.site-guestbook-attachment .site-guestbook-image{max-height:clamp(65px,22vh,140px);margin:0}
+.site-guestbook-attachment [hidden]{display:none!important}
+@media(pointer:coarse){.site-guestbook-attachment-controls button{min-height:44px}}

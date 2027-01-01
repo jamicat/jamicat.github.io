@@ -9,27 +9,32 @@ async function refresh(){
   if(!pending.ok||!approved.ok)throw Error('could not load guestbook');
   const [p,a]=await Promise.all([pending.json(),approved.json()]);if(id!==generation||password!==key)return;
   if(!Array.isArray(p)||!Array.isArray(a.comments))throw Error('unexpected guestbook response');
-  render('guestPending',p,true);render('guestApproved',a.comments,false);
+  render('guestPending',p,true,a.guestbook_images===true);render('guestApproved',a.comments,false,a.guestbook_images===true);
   el('pendingCount').textContent='('+p.length+')';el('approvedCount').textContent='('+a.comments.length+')';status().textContent='';
  }catch(e){if(id===generation)status().textContent=String(e.message||"").toLowerCase();}
 }
-function render(id,comments,pending){
+function render(id,comments,pending,imagesEnabled){
  const container=el(id);container.replaceChildren();
  if(!comments.length)container.append(make('p',pending?'nothing awaiting approval':'no approved comments yet'));
  for(const comment of comments){
   const entry=make('article',undefined,'guest-entry'), actions=make('div',undefined,'actions');
-  entry.append(window.JmeowComments.card(comment));
+  entry.append(window.JmeowComments.card(comment,{pendingKey:pending?password:null}));
   const button=(label,action,danger=false)=>{const b=make('button',label,danger?'danger-button':'');b.type='button';b.addEventListener('click',action);actions.append(b);return b;};
-  const request=async (path,reply,replyAvatar)=>{const key=password,id=generation;if(!key)return;entry.querySelectorAll('button').forEach(b=>b.disabled=true);status().textContent='saving…';try{
-    const res=await fetch(API+'/api/'+path+'/'+encodeURIComponent(comment.id)+'?key='+encodeURIComponent(key),reply===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reply,reply_avatar:replyAvatar}),cache:'no-store'});
+  const request=async (path,reply,replyAvatar,attachment)=>{const key=password,id=generation;if(!key)return;entry.querySelectorAll('button').forEach(b=>b.disabled=true);status().textContent='saving…';try{
+    const data={reply,reply_avatar:replyAvatar};if(attachment)data.image_action=attachment.action();
+    let options=reply===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store'};
+    const file=attachment?.getFile();if(file){const form=new FormData();Object.entries(data).forEach(([key,value])=>{if(value!==undefined)form.append(key,value)});form.append('image',file);options={method:'POST',body:form,cache:'no-store'};}
+    const res=await fetch(API+'/api/'+path+'/'+encodeURIComponent(comment.id)+'?key='+encodeURIComponent(key),options);
     if(!res.ok)throw Error('guestbook action failed');if(id===generation&&key===password)await refresh();
    }catch(e){if(id===generation)status().textContent=String(e.message||"").toLowerCase();}finally{entry.querySelectorAll('button').forEach(b=>b.disabled=false);}};
   if(pending)button('approve',()=>request('approve'));
   else{
-   if(comment.reply){button('delete reply',()=>{if(confirm('delete this reply?'))request('reply','');},true);}
+   if(comment.reply||comment.reply_image_key){button('delete reply',()=>{if(confirm('delete this reply?'))request('reply','');},true);}
    const form=make('div',undefined,'reply-form'),input=make('textarea');input.value=comment.reply||'';input.placeholder='write a reply…';input.setAttribute('aria-label','reply');form.hidden=true;
-   const editor=window.JmeowComments.adminReplyEditor(input,comment.reply_avatar);const send=make('button','save reply');send.type='button';send.addEventListener('click',()=>{if(input.value.trim())request('reply',input.value.trim(),editor.getAvatar());});form.append(editor,send);
-   button(comment.reply?'edit reply':'reply',()=>{form.hidden=!form.hidden;if(!form.hidden)input.focus();});entry.append(form);
+   const editor=window.JmeowComments.adminReplyEditor(input,comment.reply_avatar);input.maxLength=500;
+   const attachment=imagesEnabled?window.JmeowComments.imageEditor(comment.reply_image_key):null;
+   const send=make('button','save reply');send.type='button';send.addEventListener('click',()=>{if(input.value.trim()||attachment?.hasImage()||(comment.reply_image_key&&attachment))request('reply',input.value.trim(),editor.getAvatar(),attachment);});form.append(editor);if(attachment)form.append(attachment.root);form.append(send);
+   button(comment.reply||comment.reply_image_key?'edit reply':'reply',()=>{form.hidden=!form.hidden;if(!form.hidden)input.focus();});entry.append(form);
   }
   button('delete',()=>{if(confirm('delete this guestbook comment?'))request(pending?'deletePending':'delete');},true);entry.append(actions);container.append(entry);
  }

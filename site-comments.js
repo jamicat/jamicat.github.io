@@ -18,12 +18,34 @@ function richText(node,value){
  return node;
 }
 function date(value){const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',hourCycle:'h23',timeZone:'Europe/London'}).format(d):''}
-function card(c){
+const guestbookImageUrl=key=>/^[a-f0-9-]{36}\.(jpg|png|gif|webp)$/.test(key||'')?'https://api.jmeow.co.uk/api/guestbook/media/'+key:'';
+function guestbookImage(key,pendingKey){
+ const url=guestbookImageUrl(key);if(!url)return null;
+ const img=el('img',null,'site-guestbook-image');img.alt='attached image';img.decoding='async';
+ if(pendingKey){
+   fetch(url,{headers:{Authorization:'Bearer '+pendingKey},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('image unavailable');return r.blob()}).then(blob=>{if(!img.isConnected)return;const object=URL.createObjectURL(blob);img.onload=img.onerror=()=>URL.revokeObjectURL(object);img.src=object}).catch(()=>{img.alt='image unavailable'});
+ }else{img.loading='lazy';img.src=url}
+ return img;
+}
+function imageEditor(existingKey){
+ const root=el('div',null,'site-guestbook-attachment'),controls=el('div',null,'site-guestbook-attachment-controls');
+ const pick=el('button','attach image','site-guestbook-attach'),remove=el('button','remove image','site-guestbook-remove'),input=el('input'),preview=el('img',null,'site-guestbook-image'),notice=el('span',null,'site-guestbook-image-notice');
+ pick.type=remove.type='button';input.type='file';input.accept='image/jpeg,image/png,image/gif,image/webp';input.hidden=true;preview.alt='image preview';notice.setAttribute('role','status');
+ let file=null,keep=Boolean(guestbookImageUrl(existingKey)),revision=0;
+ const render=()=>{remove.hidden=!file&&!keep;preview.hidden=!file&&!keep;pick.textContent=file||keep?'replace image':'attach image';if(!file){if(keep)preview.src=guestbookImageUrl(existingKey);else preview.removeAttribute('src')}};
+ pick.onclick=()=>input.click();
+ input.onchange=()=>{const chosen=input.files?.[0];input.value='';if(!chosen)return;if(!['image/jpeg','image/png','image/gif','image/webp'].includes(chosen.type)||!chosen.size||chosen.size>5*1024*1024){notice.textContent='choose a jpg, png, gif or webp up to 5 mb';return}notice.textContent='';file=chosen;const id=++revision;const reader=new FileReader();reader.onload=()=>{if(id===revision)preview.src=reader.result};reader.onerror=()=>{if(id===revision){file=null;notice.textContent='could not read image';render()}};reader.readAsDataURL(chosen);render()};
+ remove.onclick=()=>{revision++;file=null;keep=false;notice.textContent='';render()};
+ controls.append(pick,remove,notice);root.append(input,controls,preview);render();
+ return {root,getFile:()=>file,hasImage:()=>Boolean(file||keep),action:()=>keep?'keep':'remove',reset:()=>{revision++;file=null;keep=false;notice.textContent='';render()}};
+}
+function card(c,{pendingKey}={}){
  const item=el('article',null,'site-comment-card'),head=el('div',null,'site-comment-head');
  if(c.avatar)head.append(glyph(c.avatar));
  head.append(el('strong',c.name||'anonymous'),el('time',date(c.created_at||c.timestamp)));
- item.append(head,richText(el('div',null,'site-comment-text'),c.comment));
- if(c.reply){const r=el('div',null,'site-comment-reply');const author=el('div',null,'site-comment-reply-head');if(c.reply_avatar)author.append(glyph(c.reply_avatar));author.append(el('strong','jamie replied:'));r.append(author,richText(el('div',null,'site-comment-text'),c.reply));if(c.reply_timestamp)r.append(el('time',date(c.reply_timestamp)));item.append(r)}
+ item.append(head);if(c.comment)item.append(richText(el('div',null,'site-comment-text'),c.comment));
+ const image=guestbookImage(c.image_key,pendingKey);if(image)item.append(image);
+ if(c.reply||c.reply_image_key){const r=el('div',null,'site-comment-reply');const author=el('div',null,'site-comment-reply-head');if(c.reply_avatar)author.append(glyph(c.reply_avatar));author.append(el('strong','jamie replied:'));r.append(author);if(c.reply)r.append(richText(el('div',null,'site-comment-text'),c.reply));const replyImage=guestbookImage(c.reply_image_key);if(replyImage)r.append(replyImage);if(c.reply_timestamp)r.append(el('time',date(c.reply_timestamp)));item.append(r)}
  return item;
 }
 let emojiLoader,emojiData;
@@ -138,5 +160,5 @@ function adminReplyEditor(field,existingAvatar){
  editor.getAvatar=()=>selected;return editor;
 }
 let visitor=get('blog_visitor');if(!/^[a-f0-9-]{36}$/.test(visitor)){visitor=crypto.randomUUID();set('blog_visitor',visitor)}
-window.JmeowComments={el,glyph,richText,card,picker,openPicker,closePicker,icon,replyPicker,adminReplyEditor,attach,avatar:()=>avatarValue,visitor,date};
+window.JmeowComments={el,glyph,richText,card,picker,openPicker,closePicker,icon,replyPicker,adminReplyEditor,imageEditor,attach,avatar:()=>avatarValue,visitor,date};
 })();

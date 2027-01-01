@@ -1684,7 +1684,7 @@ html.theme-pastel body:not(.lounge-only) #localPlaylistWindow #localPlaylistCat 
   color: #f4afa0 !important;
 }
 html.theme-pastel body:not(.lounge-only) #localPlaylistWindow #localPlaylistCat .local-playlist-cat-fur {
-  color: #b6d5ed !important;
+  color: #f4afa0 !important;
 }
 html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-cat {
   color:#edca76 !important;
@@ -1692,11 +1692,10 @@ html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindo
 html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-chat {
   color:#d0dfc0 !important;
 }
-html.theme-pastel body:not(.lounge-only) #blogWindow .blog-header h2 {
-  color: var(--desktop-ink) !important;
-  text-shadow: none !important;
+html:is(.theme-pastel,.theme-halloween,.theme-default) body:not(.lounge-only) #blogWindow .blog-header h2 {
+  color: var(--desktop-title-first) !important;
+  text-shadow: 1px 1px 0 var(--desktop-title-shadow) !important;
 }
-html.theme-default body:not(.lounge-only) #blogWindow .blog-header h2,
 html.theme-default body:not(.lounge-only) #localPlaylistWindow .local-playlist-heading {
   color:#e6c682 !important;
 }
