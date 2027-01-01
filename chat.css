@@ -12514,12 +12514,6 @@ html[data-lounge-chat-theme="original"] body.lounge-only #chatWindow {
     --remix-trigger-ink: #e4e7ed;
     --remix-trigger-line: #586373;
 }
-html[data-lounge-chat-theme="vaporwave"] body.lounge-only #chatWindow {
-    --remix-trigger-bg: linear-gradient(135deg,#58315e,#293d64);
-    --remix-trigger-hover: linear-gradient(135deg,#713d73,#315477);
-    --remix-trigger-ink: #ffe7f6;
-    --remix-trigger-line: #b9a0d8;
-}
 html[data-lounge-chat-theme="halloween"] body.lounge-only #chatWindow {
     --remix-trigger-bg: #29292e;
     --remix-trigger-hover: #42424a;
@@ -12720,23 +12714,22 @@ html[data-lounge-chat-theme="halloween"] body.lounge-only #chatWindow {
     --jami-confetti-hover: rgba(255,255,255,.09);
 }
 
-html[data-lounge-chat-theme="vaporwave"] body.lounge-only #chatWindow,
 html body.lounge-only #chatWindow#chatWindow.lounge-console-mode {
-    --jami-confetti-surface: linear-gradient(110deg,#351d46,#1c1c35,#173043);
-    --jami-confetti-ink: #efe9f7;
-    --jami-confetti-line: #a99ac7;
-    --jami-confetti-hover: rgba(185,103,255,.20);
-    --jami-confetti-haze: 185,103,255;
+    --jami-confetti-surface: #17212e;
+    --jami-confetti-ink: #e4e7ed;
+    --jami-confetti-line: #586373;
+    --jami-confetti-hover: rgba(172,190,212,.20);
+    --jami-confetti-haze: 172,190,212;
     --jami-confetti-font: "Nunito", sans-serif;
-    --jami-confetti-shadow: 0 8px 24px rgba(11,8,25,.30);
-    --jami-confetti-colour-1: #ff71ce;
-    --jami-confetti-colour-2: #ffa5c8;
-    --jami-confetti-colour-3: #fffb96;
-    --jami-confetti-colour-4: #92f8d8;
-    --jami-confetti-colour-5: #01cdfe;
-    --jami-confetti-colour-6: #65a2ff;
-    --jami-confetti-colour-7: #b967ff;
-    --jami-confetti-colour-8: #f5a1ff;
+    --jami-confetti-shadow: 0 8px 24px rgba(12,18,28,.30);
+    --jami-confetti-colour-1: #b7d8ef;
+    --jami-confetti-colour-2: #cbd6e5;
+    --jami-confetti-colour-3: #d6c8ef;
+    --jami-confetti-colour-4: #b4dfd2;
+    --jami-confetti-colour-5: #a8c9e3;
+    --jami-confetti-colour-6: #e2c2d6;
+    --jami-confetti-colour-7: #b7bdd6;
+    --jami-confetti-colour-8: #c9d9aa;
 }
 
 html body #chatWindow#chatWindow#chatWindow .jami-confetti-message,

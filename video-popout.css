@@ -7,7 +7,6 @@
 html[data-lounge-chat-theme="original"] { --video-window-line:#64748b; --video-window-header:#272a35; --video-window-ink:#e3e7ef; }
 html[data-lounge-chat-theme="stars"] { --video-window-line:#b5afe4; --video-window-header:#a39bd8; --video-window-ink:#332952; }
 html[data-lounge-chat-theme="paws"] { --video-window-line:#c98ba8; --video-window-header:#e4adc7; --video-window-ink:#65405a; }
-html[data-lounge-chat-theme="vaporwave"] { --video-window-line:#9873b5; --video-window-header:#39234e; --video-window-ink:#f0d4fa; }
 #siteVideoWallpaper { display:none; position:fixed; inset:0; z-index:0; pointer-events:none; background:#0d1421; }
 body.video-popout-active #siteVideoWallpaper { display:block; }
 body.lounge-only[data-lounge-background="none"] #siteVideoWallpaper { background:#000!important; }
@@ -49,7 +48,6 @@ html:is(.theme-pastel,.theme-halloween,.theme-default) body:not(.lounge-only) .s
 html[data-lounge-chat-theme="original"] body.lounge-only .site-video-popout-title { font-family:var(--body-font,"Nunito",sans-serif); }
 html[data-lounge-chat-theme="stars"] body.lounge-only .site-video-popout-title { font-family:"JamiFredoka","Fredoka","Nunito",sans-serif; }
 html[data-lounge-chat-theme="paws"] body.lounge-only .site-video-popout-title { font-family:"nintendoh","Nunito",sans-serif; }
-html[data-lounge-chat-theme="vaporwave"] body.lounge-only .site-video-popout-title { font-family:"nintendoh","Nunito",sans-serif; }
 .site-video-popout-header:active { cursor:grabbing; }
 .site-video-popout-grip {
   position:absolute; right:0; bottom:0; width:16px; height:16px; z-index:3;

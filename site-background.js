@@ -132,32 +132,53 @@
 
 (() => {
   const root = document.documentElement;
-  const colors = ['var(--desktop-pattern)', 'var(--desktop-sparkle-lilac)', 'var(--desktop-sparkle-blue)', 'var(--desktop-sparkle-mint)'];
-  const sequence = [0,1,2,3,1,3,0,2,3,2,1,0,2,0,3,1];
+  const pastel = ['#efbed0','#d2bce5','#c5dce9','#c0d8bd','#e0c68a'];
+  const greens = ['#718d73','#64816d','#819875','#5d8177'];
+  const sequence = [0,1,2,3,1,4,0,3,4,2,1,0,2,0,4,1];
   const surfaces = new Map();
   let frame = 0;
 
+  function add(fragment, x, y, color, other, angle, mark) {
+    const motif = document.createElement('span');
+    motif.dataset.mark = mark;
+    motif.style.left = x + 'px';
+    motif.style.top = y + 'px';
+    motif.style.setProperty('--pattern-ink', color);
+    motif.style.setProperty('--pattern-other', other);
+    motif.style.setProperty('--pattern-angle', angle + 'deg');
+    fragment.appendChild(motif);
+  }
+
   function draw() {
     frame = 0;
-    if (!root.classList.contains('theme-pastel') || root.dataset.siteBackground !== 'theme') return;
+    const pattern = root.classList.contains('theme-pastel') ? 'notebook' : root.classList.contains('theme-default') ? 'leaves' : '';
+    if (!pattern || root.dataset.siteBackground !== 'theme') return;
+    const step = pattern === 'notebook' ? 26 : 48;
+    const dy = pattern === 'notebook' ? 26 : 46;
     for (const [surface, state] of surfaces) {
       if (surface.classList.contains('is-video-playing') || surface.classList.contains('is-video-popout')) continue;
-      const cols = Math.ceil(surface.clientWidth / 52) + 1;
-      const rows = Math.ceil(surface.clientHeight / 46) + 1;
-      if (!surface.clientWidth || !surface.clientHeight || (state.cols === cols && state.rows === rows)) continue;
+      const cols = Math.ceil(surface.clientWidth / step) + 1;
+      const rows = Math.ceil(surface.clientHeight / dy) + 1;
+      if (!surface.clientWidth || !surface.clientHeight || (state.pattern === pattern && state.cols === cols && state.rows === rows)) continue;
+      state.pattern = pattern;
       state.cols = cols;
       state.rows = rows;
+      state.layer.dataset.pattern = pattern;
       const fragment = document.createDocumentFragment();
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const motif = document.createElement('span');
-          const phase = (x + 5 * y) % sequence.length;
-          const color = sequence[phase];
-          motif.style.left = (26 + 52 * x + (y % 2 ? 26 : 0)) + 'px';
-          motif.style.top = (24 + 46 * y) + 'px';
-          motif.style.setProperty('--stardust-large', colors[color]);
-          motif.style.setProperty('--stardust-small', colors[(color + 1 + phase % 2) % colors.length]);
-          fragment.appendChild(motif);
+      for (let row = 0; row < rows; row++) {
+        for (let col = pattern === 'leaves' ? -1 : 0; col < cols; col++) {
+          if (pattern === 'notebook') {
+            if ((col + row * 3 + Math.floor(row / 2)) % 3 !== 1) continue;
+            const phase = (col + row * 5) % sequence.length;
+            const idx = sequence[phase];
+            const mark = (col + row * 2) % 3 === 1 ? 'dot' : 'sparkle';
+            add(fragment, 13 + 26 * col, 13 + 26 * row, pastel[idx], pastel[(idx + 1 + phase % 2) % pastel.length], 0, mark);
+          } else {
+            const phase = (col + row * 3 + 32) % 4;
+            const angle = (col + row + 32) % 2 === 0 ? -17 : 43;
+            const mark = (col + row + 32) % 3 === 0 ? 'filled' : 'outline';
+            add(fragment, 24 + 48 * col + (row % 2 ? 24 : 0), 23 + 46 * row, greens[phase], greens[(phase + 1) % 4], angle, mark);
+          }
         }
       }
       state.layer.replaceChildren(fragment);
@@ -176,10 +197,10 @@
         const surface = document.getElementById(id);
         if (!surface || surfaces.has(surface)) continue;
         const layer = document.createElement('div');
-        layer.className = 'site-pastel-stardust';
+        layer.className = 'site-theme-wallpaper-pattern';
         layer.setAttribute('aria-hidden', 'true');
         surface.prepend(layer);
-        surfaces.set(surface, { layer, cols: 0, rows: 0 });
+        surfaces.set(surface, { layer, cols: 0, rows: 0, pattern: '' });
         resize?.observe(surface);
         changes.observe(surface, { attributes: true, attributeFilter: ['class'] });
       }

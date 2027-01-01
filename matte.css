@@ -634,44 +634,103 @@ html:is(.theme-default,.theme-pastel)[data-chat-theme="original"] body :is(.jami
   border-color: var(--desktop-divider) !important;
 }
 
-.site-pastel-stardust {
+html.theme-pastel[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
+  background-color: #7b94b1;
+  background-image: radial-gradient(circle at 50% 50%,#b9cbd797 .8px,transparent 1.25px),
+    linear-gradient(90deg,#6983a18c 1px,transparent 1px),
+    linear-gradient(#6983a18c 1px,transparent 1px);
+  background-size: 26px 26px;
+  background-position: 0 0,13px 13px,13px 13px;
+}
+html.theme-default[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
+  background-color: #2a3a32;
+  background-image: none;
+}
+.site-theme-wallpaper-pattern {
   display: none;
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
-html.theme-pastel[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) > .site-pastel-stardust {
+html.theme-pastel[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) > .site-theme-wallpaper-pattern[data-pattern="notebook"],
+html.theme-default[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) > .site-theme-wallpaper-pattern[data-pattern="leaves"] {
   display: block;
 }
-.site-pastel-stardust > span {
+.site-theme-wallpaper-pattern > span {
   position: absolute;
-  width: 18px;
-  height: 18px;
-  transform: translate(-50%, -50%);
+  display: block;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%,-50%) rotate(var(--pattern-angle,0deg));
+  color: var(--pattern-ink);
+  box-shadow: none;
+  outline: none;
+  border: 0;
+  background: none;
   pointer-events: none;
 }
-.site-pastel-stardust > span::before,
-.site-pastel-stardust > span::after {
+.site-theme-wallpaper-pattern > span::before,
+.site-theme-wallpaper-pattern > span::after {
   content: "";
   position: absolute;
   display: block;
 }
-.site-pastel-stardust > span::before {
-  width: 12px;
-  height: 15px;
-  left: 0;
-  top: 2px;
-  background: var(--stardust-large);
-  clip-path: polygon(50% 0%,61% 33%,72% 41%,100% 50%,72% 59%,61% 67%,50% 100%,39% 67%,28% 59%,0 50%,28% 41%,39% 33%);
+.site-theme-wallpaper-pattern[data-pattern="notebook"] > span::before {
+  width: 9px;
+  height: 11px;
+  left: 4px;
+  top: 3px;
+  background: currentColor;
+  clip-path: polygon(50% 0,61% 34%,71% 41%,100% 50%,71% 59%,61% 66%,50% 100%,39% 66%,29% 59%,0 50%,29% 41%,39% 34%);
 }
-.site-pastel-stardust > span::after {
-  width: 6px;
-  height: 7px;
-  left: 12px;
-  top: 0;
-  background: var(--stardust-small);
-  clip-path: polygon(50% 0%,64% 37%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 37%);
+.site-theme-wallpaper-pattern[data-pattern="notebook"] > span::after {
+  width: 5px;
+  height: 6px;
+  left: 13px;
+  top: 1px;
+  background: var(--pattern-other);
+  clip-path: polygon(50% 0,64% 37%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 37%);
+}
+.site-theme-wallpaper-pattern[data-pattern="notebook"] > span[data-mark="dot"]::before {
+  clip-path: none;
+  width: 4px;
+  height: 4px;
+  left: 6.5px;
+  top: 6.5px;
+  border-radius: 50%;
+}
+.site-theme-wallpaper-pattern[data-pattern="notebook"] > span[data-mark="dot"]::after {
+  display: none;
+}
+.site-theme-wallpaper-pattern[data-pattern="leaves"] > span {
+  width: 19px;
+  height: 18px;
+}
+.site-theme-wallpaper-pattern[data-pattern="leaves"] > span::before {
+  width: 15px;
+  height: 10px;
+  left: 2px;
+  top: 4px;
+  box-sizing: border-box;
+  border: 1.2px solid currentColor;
+  border-radius: 85% 0 85% 0;
+  background: linear-gradient(145deg,transparent 46%,currentColor 48% 53%,transparent 55%);
+}
+.site-theme-wallpaper-pattern[data-pattern="leaves"] > span::after {
+  width: 4px;
+  height: 1.1px;
+  left: 0;
+  top: 12px;
+  background: currentColor;
+  border-radius: 1px;
+  transform: rotate(-35deg);
+}
+.site-theme-wallpaper-pattern[data-pattern="leaves"] > span[data-mark="filled"]::before {
+  background: linear-gradient(145deg,transparent 46%,#2a3a32 48% 53%,transparent 55%),currentColor;
+}
+.site-theme-wallpaper-pattern[data-pattern="leaves"] > span[data-mark="filled"]::after {
+  opacity: .8;
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-pink {
   color: inherit !important;

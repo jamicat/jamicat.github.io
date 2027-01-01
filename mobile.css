@@ -481,9 +481,6 @@ html.mobile-site:has(body.lounge-only) {
 html.mobile-site[data-lounge-chat-theme="original"] body.lounge-only {
   --desktop-paper:#0c121c; --desktop-ink:#e4e7ed; --desktop-inset:#192331; --desktop-line:#435266; --desktop-accent:#d0dce9;
 }
-html.mobile-site[data-lounge-chat-theme="vaporwave"] body.lounge-only {
-  --desktop-paper:#22162f; --desktop-ink:#efe9f7; --desktop-inset:#39264a; --desktop-line:#8c769d; --desktop-accent:#e3c9ef;
-}
 html.mobile-site[data-lounge-chat-theme="halloween"] body.lounge-only {
   --desktop-paper:#26262b; --desktop-ink:#e4e4e8; --desktop-inset:#36363f; --desktop-line:#63636b; --desktop-accent:#eee;
 }

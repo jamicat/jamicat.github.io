@@ -436,9 +436,6 @@ transition-[height] duration-200
             class="jami-chat-theme-menu invisible pointer-events-none opacity-0"
             role="menu"
         >
-            <button type="button" data-chat-theme-choice="vaporwave" role="menuitem">
-                vaporwave
-            </button>
             <button type="button" data-chat-theme-choice="original" role="menuitem">
                 transparent
             </button>
@@ -22404,8 +22401,7 @@ keepTitleBarInViewport() {
             "original",
             "stars",
             "paws",
-            "halloween",
-            "vaporwave"
+            "halloween"
         ].includes(
             storedTheme
         )
@@ -22413,8 +22409,8 @@ keepTitleBarInViewport() {
             : "";
 
     if (!nextTheme) {
-        nextTheme =
-            "vaporwave";
+        nextTheme = "original";
+        loungeLocalStorage.setItem("chat_theme", nextTheme);
     }
 
     this.applyChatTheme(
@@ -22434,8 +22430,7 @@ keepTitleBarInViewport() {
             "original",
             "stars",
             "paws",
-            "halloween",
-            "vaporwave"
+            "halloween"
         ].includes(
             cleaned
         )
@@ -22471,13 +22466,12 @@ keepTitleBarInViewport() {
             "original",
             "stars",
             "paws",
-            "halloween",
-            "vaporwave"
+            "halloween"
         ].includes(
             themeName
         )
             ? themeName
-            : "vaporwave";
+            : "original";
 
     const previousTheme =
         this.window.dataset.loungeTheme ||
@@ -22488,7 +22482,7 @@ keepTitleBarInViewport() {
         previousTheme !== cleaned;
 
     this.window.dataset.loungeTheme = cleaned;
-    const visualTheme = ["halloween", "vaporwave"].includes(cleaned) ? "original" : cleaned;
+    const visualTheme = cleaned === "halloween" ? "original" : cleaned;
     document.documentElement.dataset.loungeChatTheme = cleaned;
     this.window.dataset.chatTheme = visualTheme;
     document.documentElement.classList.toggle("theme-halloween", cleaned === "halloween");
