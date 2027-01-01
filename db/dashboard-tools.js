@@ -33,7 +33,7 @@ function render(id,comments,pending,imagesEnabled){
    const form=make('div',undefined,'reply-form'),input=make('textarea');input.value=comment.reply||'';input.placeholder='write a reply…';input.setAttribute('aria-label','reply');form.hidden=true;
    const editor=window.JmeowComments.adminReplyEditor(input,comment.reply_avatar);input.maxLength=500;
    const attachment=imagesEnabled?window.JmeowComments.imageEditor(comment.reply_image_key):null;
-   const send=make('button','save reply');send.type='button';send.addEventListener('click',()=>{if(input.value.trim()||attachment?.hasImage()||(comment.reply_image_key&&attachment))request('reply',input.value.trim(),editor.getAvatar(),attachment);});form.append(editor);if(attachment){form.append(attachment.root);const row=make('div',undefined,'site-guestbook-actions');row.append(attachment.controls,send);form.append(row);}else form.append(send);
+   const send=make('button','save reply');send.type='button';send.addEventListener('click',()=>{if(input.value.trim()||attachment?.hasImage()||(comment.reply_image_key&&attachment))request('reply',input.value.trim(),editor.getAvatar(),attachment);});form.append(editor);if(attachment)attachment.mount(editor.querySelector('.site-comment-content-row'));form.append(send);
    button(comment.reply||comment.reply_image_key?'edit reply':'reply',()=>{form.hidden=!form.hidden;if(!form.hidden)input.focus();});entry.append(form);
   }
   button('delete',()=>{if(confirm('delete this guestbook comment?'))request(pending?'deletePending':'delete');},true);entry.append(actions);container.append(entry);

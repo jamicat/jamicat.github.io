@@ -5974,11 +5974,7 @@ async function loadGuestbookComments() {
     if(data.guestbook_images===true&&form&&!form._guestbookImage){
       const attachment=window.JmeowComments.imageEditor();
       form._guestbookImage=attachment;
-      form.querySelector('.site-comment-content-row').after(attachment.root);
-      const submit=form.querySelector('.guestbook-submit');
-      const actions=submit.parentElement;
-      actions.classList.add('site-guestbook-actions');
-      actions.prepend(attachment.controls);
+      attachment.mount(form.querySelector('.site-comment-content-row'));
       form.elements.message.required=false;
     }
 

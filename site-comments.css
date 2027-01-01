@@ -53,16 +53,19 @@ html.theme-pastel .site-floating-picker em-emoji-picker,:root[data-dashboard-the
 html.theme-default .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="animal-crossing"] .site-floating-picker em-emoji-picker{--rgb-background:45,59,50;--rgb-color:245,240,225;--rgb-accent:205,225,182;--rgb-input:58,75,65;--border-radius:3px;--shadow:none}
 html.theme-halloween .site-floating-picker em-emoji-picker,:root[data-dashboard-theme="dark"] .site-floating-picker em-emoji-picker{--rgb-background:32,34,41;--rgb-color:242,242,245;--rgb-accent:181,186,200;--rgb-input:41,43,50;--border-radius:3px;--shadow:none}
 
-/* Show the emoji control only during composition, without altering the form height. */
-.site-comment-content-row{position:relative;display:block;width:100%;min-width:0;grid-column:1/-1}
-.site-comment-content-row>textarea{display:block;box-sizing:border-box;width:100%!important;min-width:0;margin:0!important;padding-right:36px!important}
-.site-comment-content-row>.site-comment-emoji-button,#blogWindow .site-comment-content-row>.site-comment-emoji-button{position:absolute;right:5px;top:5px;display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;min-width:0;min-height:0;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:3px;color:var(--desktop-accent)!important;font:400 18px/1 var(--site-body-family,inherit);cursor:pointer;visibility:hidden;opacity:0;pointer-events:none}
-.site-comment-content-row:focus-within>.site-comment-emoji-button,.site-comment-content-row>.site-comment-emoji-button[aria-expanded=true],#blogWindow .site-comment-content-row:focus-within>.site-comment-emoji-button,#blogWindow .site-comment-content-row>.site-comment-emoji-button[aria-expanded=true]{visibility:visible;opacity:1;pointer-events:auto}
-.site-comment-content-row>.site-comment-emoji-button:hover,.site-comment-content-row>.site-comment-emoji-button:focus-visible{background:var(--desktop-hover)!important}
-.site-comment-content-row>.site-comment-emoji-button:focus-visible{outline:1px solid var(--desktop-accent);outline-offset:1px}
-html.mobile-site .site-comment-content-row>textarea{padding-right:50px!important}
-html.mobile-site .site-comment-content-row>.site-comment-emoji-button,html.mobile-site #blogWindow .site-comment-content-row>.site-comment-emoji-button{width:44px;height:44px;top:3px;right:3px;min-height:44px}
-@media(pointer:coarse){:root[data-dashboard-theme] .site-comment-content-row>textarea{padding-right:50px!important}:root[data-dashboard-theme] .site-comment-content-row>.site-comment-emoji-button{width:44px;height:44px;top:3px;right:3px}}
+.site-comment-content-row{--site-composer-button:28px;--site-composer-count:1;position:relative;display:block;width:100%;min-width:0;grid-column:1/-1}
+.site-comment-content-row.site-comment-with-image{--site-composer-count:2}
+.site-comment-content-row>textarea{display:block;box-sizing:border-box;width:100%!important;min-width:0;margin:0!important;padding-right:calc(var(--site-composer-button)*var(--site-composer-count) + 20px)!important;min-height:calc(var(--site-composer-button) + 10px)}
+html body #guestBookWindow #guestbookForm .site-comment-content-row>#message,html body #blogWindow .site-comment-content-row>textarea,html body .jami-art-comment-form .site-comment-content-row>textarea{padding-right:calc(var(--site-composer-button)*var(--site-composer-count) + 20px)!important}
+.site-comment-tools{position:absolute;right:5px;top:5px;display:flex;align-items:center;gap:2px}
+.site-comment-tools button,#blogWindow .site-comment-tools button,.site-guestbook-attachment-controls button{display:inline-flex;align-items:center;justify-content:center;width:var(--site-composer-button,28px);height:var(--site-composer-button,28px);min-width:0;min-height:0;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:3px;color:var(--desktop-accent,inherit)!important;cursor:pointer;visibility:visible;opacity:1;pointer-events:auto}
+.site-comment-tools button:hover,.site-comment-tools button:focus-visible,.site-guestbook-attachment-controls button:hover,.site-guestbook-attachment-controls button:focus-visible{background:var(--desktop-hover,transparent)!important}
+.site-comment-tools button:focus-visible,.site-guestbook-attachment-controls button:focus-visible{outline:1px solid var(--desktop-accent,currentColor);outline-offset:1px}
+.site-comment-tools svg,.site-guestbook-attachment-controls svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.site-comment-tools button[hidden]{display:none!important}
+html.mobile-site .site-comment-content-row{--site-composer-button:44px}
+html.mobile-site .site-comment-tools{top:3px;right:3px}
+@media(pointer:coarse){.site-comment-content-row{--site-composer-button:44px}.site-comment-tools{top:3px;right:3px}}
 
 /* Keep LightGallery on its default body mount. Never change gallery geometry
    or override its internal slide visibility/transition rules. */
@@ -227,19 +230,13 @@ html[data-chat-theme="stars"] body #chatSavedRemixManager :is(.jami-saved-remix-
 
 html.theme-default[data-chat-theme="original"] body #chatSavedRemixManager .jami-saved-remix-card:hover :is(.jami-saved-remix-date,.jami-saved-remix-saved-by){color:var(--desktop-ink)!important}
 
-.site-guestbook-attachment{min-width:0;display:grid;gap:6px}
-.site-guestbook-actions{display:flex;align-items:center;justify-content:center;gap:4px}
-.site-guestbook-attachment-controls{display:inline-flex;align-items:center;gap:2px;flex:none}
-.site-guestbook-actions .site-guestbook-attachment-controls button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-height:0;min-width:0;padding:0!important;margin:0!important;color:var(--desktop-accent,inherit)!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:3px;cursor:pointer}
-.site-guestbook-actions .site-guestbook-attachment-controls button:hover,.site-guestbook-actions .site-guestbook-attachment-controls button:focus-visible{background:var(--desktop-hover,transparent)!important}
-.site-guestbook-actions .site-guestbook-attachment-controls button:focus-visible{outline:1px solid var(--desktop-accent,currentColor);outline-offset:2px}
-.site-guestbook-attachment-controls svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.site-guestbook-image-notice{font-size:11px;overflow-wrap:anywhere}
+.site-guestbook-attachment{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.site-guestbook-attachment-tile{display:flex;flex-direction:column;align-items:stretch;min-width:74px;max-width:min(100%,190px);padding:5px 5px 0;background:var(--desktop-inset,transparent);border:1px solid var(--desktop-divider,currentColor);border-radius:3px;box-sizing:border-box}
+.site-guestbook-attachment-controls{display:flex;align-items:center;justify-content:center;gap:3px;border-top:1px solid var(--desktop-divider,currentColor);margin-top:5px;padding:2px}
+.site-guestbook-image-notice{font-size:11px;overflow-wrap:anywhere;text-align:center}
 .site-guestbook-image-notice:empty{display:none}
 .site-guestbook-image{display:block;width:auto;height:auto;max-width:100%;max-height:clamp(100px,45vh,300px);object-fit:contain;border-radius:3px;margin:6px 0}
-.site-guestbook-attachment .site-guestbook-image{max-height:clamp(65px,22vh,140px);margin:0}
-.site-guestbook-attachment[hidden],.site-guestbook-attachment [hidden],.site-guestbook-attachment-controls [hidden]{display:none!important}
-#guestBookWindow .site-guestbook-actions .guestbook-submit{width:auto!important;min-width:0}
-html.mobile-site #guestBookWindow .site-guestbook-actions .site-guestbook-attachment-controls button{width:44px;height:44px}
-@media(pointer:coarse){.site-guestbook-actions .site-guestbook-attachment-controls button{width:44px;height:44px}}
-
+.site-guestbook-attachment .site-guestbook-image{align-self:center;max-height:clamp(65px,22vh,140px);margin:0}
+.site-guestbook-attachment[hidden],.site-guestbook-attachment [hidden]{display:none!important}
+html.mobile-site .site-guestbook-attachment-controls{--site-composer-button:44px}
+@media(pointer:coarse){.site-guestbook-attachment-controls{--site-composer-button:44px}}

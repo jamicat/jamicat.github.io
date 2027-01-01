@@ -28,19 +28,20 @@ function guestbookImage(key,pendingKey){
  return img;
 }
 function imageEditor(existingKey){
- const root=el('div',null,'site-guestbook-attachment'),controls=el('div',null,'site-guestbook-attachment-controls');
- const pick=el('button',null,'site-guestbook-attach'),remove=el('button',null,'site-guestbook-remove'),input=el('input'),preview=el('img',null,'site-guestbook-image'),notice=el('span',null,'site-guestbook-image-notice');
- pick.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';
- remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
- remove.title='remove image';remove.setAttribute('aria-label','remove image');
- pick.type=remove.type='button';input.type='file';input.accept='image/jpeg,image/png,image/gif,image/webp';input.hidden=true;preview.alt='image preview';notice.setAttribute('role','status');
+ const root=el('div',null,'site-guestbook-attachment'),tile=el('div',null,'site-guestbook-attachment-tile'),controls=el('div',null,'site-guestbook-attachment-controls');
+ const add=el('button',null,'site-guestbook-attach'),pick=el('button',null,'site-guestbook-replace'),remove=el('button',null,'site-guestbook-remove'),input=el('input'),preview=el('img',null,'site-guestbook-image'),notice=el('span',null,'site-guestbook-image-notice');
+ const picture='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg>';
+ add.innerHTML=picture;pick.innerHTML=picture;remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+ for(const [button,label] of [[add,'attach image'],[pick,'replace image'],[remove,'remove image']]){button.type='button';button.title=label;button.setAttribute('aria-label',label)}
+ input.type='file';input.accept='image/jpeg,image/png,image/gif,image/webp';input.hidden=true;preview.alt='image preview';notice.setAttribute('role','status');
  let file=null,keep=Boolean(guestbookImageUrl(existingKey)),revision=0;
- const render=()=>{const attached=Boolean(file||keep);remove.hidden=!attached;preview.hidden=!attached;root.hidden=!attached&&!notice.textContent;const label=attached?'replace image':'attach image';pick.title=label;pick.setAttribute('aria-label',label);if(!file){if(keep)preview.src=guestbookImageUrl(existingKey);else preview.removeAttribute('src')}};
- pick.onclick=()=>input.click();
+ const render=()=>{const attached=Boolean(file||keep);tile.hidden=!attached;root.hidden=!attached&&!notice.textContent;add.title=attached?'replace image':'attach image';add.setAttribute('aria-label',add.title);if(!file){if(keep)preview.src=guestbookImageUrl(existingKey);else preview.removeAttribute('src')}};
+ add.onclick=pick.onclick=()=>input.click();
  input.onchange=()=>{const chosen=input.files?.[0];input.value='';if(!chosen)return;if(!['image/jpeg','image/png','image/gif','image/webp'].includes(chosen.type)||!chosen.size||chosen.size>5*1024*1024){notice.textContent='choose a jpg, png, gif or webp up to 5 mb';render();return}notice.textContent='';file=chosen;const id=++revision;const reader=new FileReader();reader.onload=()=>{if(id===revision)preview.src=reader.result};reader.onerror=()=>{if(id===revision){file=null;notice.textContent='could not read image';render()}};reader.readAsDataURL(chosen);render()};
- remove.onclick=()=>{revision++;file=null;keep=false;notice.textContent='';render()};
- controls.append(input,pick,remove);root.append(notice,preview);render();
- return {root,controls,getFile:()=>file,hasImage:()=>Boolean(file||keep),action:()=>keep?'keep':'remove',reset:()=>{revision++;file=null;keep=false;notice.textContent='';render()}};
+ remove.onclick=()=>{revision++;file=null;keep=false;notice.textContent='';render();add.focus({preventScroll:true})};
+ controls.append(pick,remove);tile.append(preview,controls);root.append(input,tile,notice);render();
+ const mount=row=>{row.classList.add('site-comment-with-image');row.querySelector('.site-comment-tools').prepend(add);row.after(root)};
+ return {root,mount,getFile:()=>file,hasImage:()=>Boolean(file||keep),action:()=>keep?'keep':'remove',reset:()=>{revision++;file=null;keep=false;notice.textContent='';render()}};
 }
 function card(c,{pendingKey}={}){
  const item=el('article',null,'site-comment-card'),head=el('div',null,'site-comment-head');
@@ -147,12 +148,13 @@ function attach(form,field){
  form.addEventListener('submit',()=>{if(name)set('site_comment_name',name.value.trim());closePicker()},true);
 }
 function replyPicker(field){
- const wrap=el('div',null,'site-comment-content-row'),button=el('button','☺︎','site-comment-emoji-button');
- button.type='button';button.setAttribute('aria-label','insert emoji');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
+ const wrap=el('div',null,'site-comment-content-row'),tools=el('div',null,'site-comment-tools'),button=el('button',null,'site-comment-emoji-button');
+ button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 2.5 3 4 3s3-1 4-3M9 9h.01M15 9h.01" stroke-width="1.9"/></svg>';
+ button.type='button';button.title='insert emoji';button.setAttribute('aria-label','insert emoji');button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
  // Keep the caret and selection when the pointer activates the button.
  button._emojiReturnFocus=field;button.addEventListener('mousedown',e=>e.preventDefault());
  button.onclick=()=>openPicker(button,v=>{field.setRangeText(v,field.selectionStart??field.value.length,field.selectionEnd??field.value.length,'end');field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()});
- wrap.append(field,button);return wrap;
+ tools.append(button);wrap.append(field,tools);return wrap;
 }
 function adminReplyEditor(field,existingAvatar){
  const editor=el('div',null,'site-admin-reply-editor'),row=el('div',null,'site-comment-name-row'),button=el('button',null,'site-avatar-select');
