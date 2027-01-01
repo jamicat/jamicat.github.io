@@ -1646,8 +1646,11 @@ html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) .j
   padding: 6px 6px 6px 4px;
   align-items: center;
 }
-html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) :is(#chatWindow[data-chat-theme="original"] #chatTitleBar,.jami-saved-remix-header,.jami-name-history-header,#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-drag-area) {
+html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) :is(#chatWindow[data-chat-theme="original"] #chatTitleBar,.jami-saved-remix-header,.jami-name-history-header) {
   box-shadow: inset 0 3px 0 var(--desktop-section-blue) !important;
+}
+html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) #chatWatchPartyPanel#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) {
+  box-shadow: inset 0 3px 0 var(--desktop-section-blue), 2px 2px 0 rgba(0,0,0,.22) !important;
 }
 html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #mobileSiteNav button[aria-current="page"] {
   background: var(--desktop-control-fill) !important;
