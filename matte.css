@@ -1252,7 +1252,7 @@ html:is(.theme-pastel,.theme-halloween,.theme-default)[data-chat-theme="original
 
 html.theme-pastel {
   --desktop-title-first: #efd48c;
-  --desktop-title-second: #b6d5ed;
+  --desktop-title-second: #b6d8b5;
   --desktop-title-shadow: #747d89;
 }
 html.theme-halloween {
@@ -1636,30 +1636,22 @@ html.theme-default[data-site-heading] body :is(#terminal #typed3,#guestBookWindo
 }
 html.theme-default body #terminalMinimizedLabel { color:#edca76 !important; }
 
-html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) :is(#localPlaylistWindow .local-playlist-header,#blogWindow .blog-header,.jami-gallery .jami-gallery-header,.letter-maker-window .letter-maker-header) {
+html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) :is(#localPlaylistWindow .local-playlist-header,#blogWindow .blog-header,.letter-maker-window .letter-maker-header) {
   box-shadow: inset 0 3px 0 var(--desktop-section-accent,var(--desktop-section-blue)) !important;
 }
 html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) :is(#localPlaylistWindow .local-playlist-header,#blogWindow .blog-header) {
   --desktop-section-accent: var(--desktop-section-gold);
 }
 html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) .jami-gallery .jami-gallery-header {
-  --desktop-section-accent: var(--desktop-section-leaf);
-  background: var(--desktop-header);
+  padding: 6px 6px 6px 4px;
+  align-items: center;
 }
 html:is(.theme-pastel,.theme-default,.theme-halloween)[data-chat-theme="original"] body:not(.lounge-only) :is(#chatWindow[data-chat-theme="original"] #chatTitleBar,.jami-saved-remix-header,.jami-name-history-header,#chatWatchPartyPanel:is(:not([data-theme]),[data-theme="default"]) .watch-party-drag-area) {
   box-shadow: inset 0 3px 0 var(--desktop-section-blue) !important;
 }
-html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #terminal:not(.terminal-minimized) #buttonRow .terminal-button {
-  background: var(--desktop-inset) !important;
-  box-shadow: inset 0 0 0 1px var(--desktop-divider) !important;
-}
-html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #terminal:not(.terminal-minimized) #buttonRow .terminal-button:is(:hover,:focus-visible),
 html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #mobileSiteNav button[aria-current="page"] {
   background: var(--desktop-control-fill) !important;
   color: var(--desktop-control-ink) !important;
-}
-html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #terminal:not(.terminal-minimized) #buttonRow .terminal-button:is(:hover,:focus-visible) span {
-  color: inherit !important;
 }
 html:is(.theme-pastel,.theme-default,.theme-halloween) body:not(.lounge-only) #mobileSiteNav button[aria-current="page"] svg {
   stroke: currentColor;
@@ -1680,9 +1672,19 @@ html:is(.theme-pastel,.theme-default)[data-chat-theme="original"] body:not(.loun
   background: var(--desktop-section-leaf) !important;
   color: var(--desktop-section-ink) !important;
 }
-html.theme-pastel[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle :is(.chat-title-cat,.chat-title-chat) {
-  color: var(--desktop-ink) !important;
-  text-shadow: none !important;
+html.theme-pastel[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-cat {
+  color: var(--desktop-title-first) !important;
+  text-shadow: 1px 1px 0 var(--desktop-title-shadow) !important;
+}
+html.theme-pastel[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-chat {
+  color: var(--desktop-title-second) !important;
+  text-shadow: 1px 1px 0 var(--desktop-title-shadow) !important;
+}
+html.theme-pastel body:not(.lounge-only) #localPlaylistWindow #localPlaylistCat .local-playlist-cat-ear {
+  color: #f4afa0 !important;
+}
+html.theme-pastel body:not(.lounge-only) #localPlaylistWindow #localPlaylistCat .local-playlist-cat-fur {
+  color: #b6d5ed !important;
 }
 html.theme-default[data-chat-theme="original"] body:not(.lounge-only) #chatWindow[data-chat-theme="original"] #chatTitle .chat-title-cat {
   color:#edca76 !important;
