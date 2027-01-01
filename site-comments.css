@@ -261,3 +261,27 @@ html.mobile-site.mobile-landscape .site-guestbook-attachment .site-guestbook-ima
 .jami-art-comments-head>span{font-size:12px!important;line-height:1.35!important}
 @media(min-width:951px) and (pointer:fine){.jami-art-comments-head>span{font-size:14px!important}}
 html.mobile-site .jami-art-comments-head>span{font-size:15px!important}
+
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#blogWindow .blog-comment-form,.jami-art-comment-form){
+  display:grid;gap:6px;--comment-field-size:10px;--comment-name-height:38px;--comment-message-height:50px;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#blogWindow .blog-comment-form,.jami-art-comment-form) :is(.site-comment-name-row>input,.site-comment-content-row>textarea){
+  box-sizing:border-box;font-family:var(--site-body-family,inherit)!important;font-size:var(--comment-field-size)!important;font-weight:400!important;line-height:1.4!important;padding:7px 9px;
+}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#blogWindow .blog-comment-form,.jami-art-comment-form) .site-comment-name-row>input{min-height:var(--comment-name-height);height:var(--comment-name-height)}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#blogWindow .blog-comment-form,.jami-art-comment-form) .site-comment-content-row>textarea{min-height:var(--comment-message-height);height:auto}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#blogWindow .blog-comment-form,.jami-art-comment-form) .site-comment-name-row>.site-avatar-select{height:var(--comment-name-height);min-height:var(--comment-name-height);flex-basis:var(--comment-name-height);width:var(--comment-name-height);min-width:var(--comment-name-height)}
+html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#blogWindow .blog-comment-form,.jami-art-comment-form) button.site-comment-submit{min-height:0}
+#blogWindow .blog-comments-title{font-size:12px!important;line-height:1.35!important;font-weight:700!important;padding:0 2px 7px}
+#blogWindow .blog-engagement{gap:6px}
+#blogWindow .blog-comments-list:empty{display:none}
+#blogWindow .blog-comments-list{display:grid;gap:6px}
+#blogWindow .blog-comment-form{margin-top:0}
+html:not(.mobile-site) #blogWindow :is(.blog-comments-title,.blog-comments-list,.blog-comment-form){zoom:.9}
+@media(min-width:951px) and (pointer:fine){
+  html:is(.theme-pastel,.theme-halloween,.theme-default) body :is(#blogWindow .blog-comment-form,.jami-art-comment-form){--comment-field-size:13px}
+  #blogWindow .blog-comments-title{font-size:14px!important}
+}
+html.mobile-site body :is(#blogWindow .blog-comment-form,.jami-art-comment-form){--comment-field-size:16px;--comment-name-height:44px;--comment-message-height:64px}
+html.mobile-site body :is(#blogWindow .blog-comment-form,.jami-art-comment-form) button.site-comment-submit{min-height:44px;min-width:44px}
+html.mobile-site #blogWindow .blog-comments-title{font-size:15px!important}
