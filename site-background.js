@@ -1,36 +1,32 @@
 (() => {
   const root = document.documentElement;
   const storageKey = 'jami-site-background';
-  const darkStorageKey = storageKey + ':Halloween';
   const valid = ['theme', 'stars', 'blank'];
-  const darkValid = ['diamonds', 'stars', 'blank'];
   let theme = root.dataset.theme;
   let choice = 'theme';
-  let darkChoice = 'diamonds';
   try {
     theme ||= localStorage.getItem('theme');
     const stored = localStorage.getItem(storageKey);
-    const darkStored = localStorage.getItem(darkStorageKey);
     if (valid.includes(stored)) choice = stored;
-    if (darkValid.includes(darkStored)) darkChoice = darkStored;
   } catch {}
   function refresh() {
     const dark = theme === 'Halloween';
-    const active = dark ? darkChoice : choice;
+    const active = dark ? 'blank' : choice;
     root.dataset.siteBackground = active;
+    const selector = document.getElementById('siteBackgroundSelector');
+    if (selector) selector.hidden = dark;
     document.querySelectorAll('#siteBackgroundSelector [data-background-choice]').forEach(button => {
       const value = button.dataset.backgroundChoice;
-      button.hidden = !(dark ? darkValid : valid).includes(value);
+      button.hidden = dark || !valid.includes(value);
       button.setAttribute('aria-pressed', String(value === active));
     });
     window.dispatchEvent(new CustomEvent('site-background-change', { detail: { choice: active } }));
   }
   function select(value) {
     const dark = theme === 'Halloween';
-    if (!(dark ? darkValid : valid).includes(value)) return;
-    if (dark) darkChoice = value;
-    else choice = value;
-    try { localStorage.setItem(dark ? darkStorageKey : storageKey, value); } catch {}
+    if (dark || !valid.includes(value)) return;
+    choice = value;
+    try { localStorage.setItem(storageKey, value); } catch {}
     refresh();
   }
   window.addEventListener('site-theme-change', event => {
