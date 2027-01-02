@@ -633,7 +633,7 @@ html.theme-pastel[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpap
   background-image: none;
 }
 html.theme-default[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
-  background-color: #2a3a32;
+  background-color: #2b3b34;
   background-image: none;
 }
 .site-theme-wallpaper-pattern {
@@ -644,62 +644,14 @@ html.theme-default[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpa
   pointer-events: none;
 }
 html.theme-pastel[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) > .site-theme-wallpaper-pattern[data-pattern="smoke"],
-html.theme-default[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) > .site-theme-wallpaper-pattern[data-pattern="leaves"] {
+html.theme-default[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) > .site-theme-wallpaper-pattern[data-pattern="topography"] {
   display: block;
 }
-.site-theme-wallpaper-pattern > span {
-  position: absolute;
-  display: block;
-  width: 17px;
-  height: 17px;
-  transform: translate(-50%,-50%) rotate(var(--pattern-angle,0deg));
-  color: var(--pattern-ink);
-  box-shadow: none;
-  outline: none;
-  border: 0;
-  background: none;
-  pointer-events: none;
-}
-.site-theme-wallpaper-pattern > span::before,
-.site-theme-wallpaper-pattern > span::after {
-  content: "";
-  position: absolute;
-  display: block;
-}
-.site-theme-wallpaper-pattern[data-pattern="smoke"] > canvas {
+.site-theme-wallpaper-pattern > canvas {
   display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-.site-theme-wallpaper-pattern[data-pattern="leaves"] > span {
-  width: 19px;
-  height: 18px;
-}
-.site-theme-wallpaper-pattern[data-pattern="leaves"] > span::before {
-  width: 15px;
-  height: 10px;
-  left: 2px;
-  top: 4px;
-  box-sizing: border-box;
-  border: 1.2px solid currentColor;
-  border-radius: 85% 0 85% 0;
-  background: linear-gradient(145deg,transparent 46%,currentColor 48% 53%,transparent 55%);
-}
-.site-theme-wallpaper-pattern[data-pattern="leaves"] > span::after {
-  width: 4px;
-  height: 1.1px;
-  left: 0;
-  top: 12px;
-  background: currentColor;
-  border-radius: 1px;
-  transform: rotate(-35deg);
-}
-.site-theme-wallpaper-pattern[data-pattern="leaves"] > span[data-mark="filled"]::before {
-  background: linear-gradient(145deg,transparent 46%,#2a3a32 48% 53%,transparent 55%),currentColor;
-}
-.site-theme-wallpaper-pattern[data-pattern="leaves"] > span[data-mark="filled"]::after {
-  opacity: .8;
 }
 html.theme-pastel body :is(#terminal #buttonRow,#guestbookComments .gb-name,#guestBookWindow .guestbook-submit) .pastel-jamie-pink {
   color: inherit !important;
