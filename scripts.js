@@ -1,6 +1,7 @@
 window.JmeowContentCommentsEnabled = false;
 window.JmeowContentVotesEnabled = false;
 const jamiResourceLoads = new Map();
+const jamiHomeButtonRow = document.querySelector('#terminalContent > #buttonRow')?.outerHTML || '';
 
 function setTerminalContent(html) {
   const terminalContent =
@@ -6016,14 +6017,15 @@ terminal.classList.add('sm:w-[480px]');
   
   setTerminalContent(`
   <div id="typed" class="text-pink-300 text-lg mb-4 mt-4 text-center"></div>
-  <div id="buttonRow" class="flex justify-center space-x-4 flex-wrap sm:flex-nowrap">
-<!--button id="aboutButton" class="terminal-button theme-body text-xs" onclick="siteFAQ()">about!</button-->
-<button class="terminal-button ml-2 theme-body text-xs" onclick="showArt()">gallery</button>
-<button class="terminal-button theme-body text-xs" onclick="showList()">music player</button>
-<button class="terminal-button ml-5 theme-body text-xs" onclick="showGuestBook()">guestbook</button>
-<button class="terminal-button theme-body text-xs" type="button" onclick="toggleHomepageChat()" aria-controls="chatWindow" aria-pressed="${Boolean(document.getElementById('chatWindow') && !document.getElementById('chatWindow').classList.contains('jami-chat-hidden-by-visitor'))}">watch party</button>
-  </div>
+  ${jamiHomeButtonRow}
 `);
+const row = document.getElementById('buttonRow');
+const watchParty = row?.querySelector('[onclick="toggleHomepageChat()"]');
+const chat = document.getElementById('chatWindow');
+const open = Boolean(chat && !chat.classList.contains('jami-chat-hidden-by-visitor'));
+watchParty?.setAttribute('aria-pressed', String(open));
+const blogButton = row?.querySelector('#blogTerminalButton');
+if (blogButton) blogButton.hidden = !document.documentElement.classList.contains('site-blog-enabled');
 const currentTheme = getSiteTheme();
 applyTheme(currentTheme);
 initTyped(currentTheme);
