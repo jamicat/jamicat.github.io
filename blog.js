@@ -6,9 +6,11 @@
   let enabled=false,offset=0,sequence=0,refreshing=false,tagFilter='',lastMonth='',loadedPosts=[];const C=window.JmeowComments;
   function syncTerminal(){
     const row=document.querySelector('#buttonRow');
-    if(!row?.querySelector('[onclick="toggleHomepageChat()"]'))return;
+    const watchParty=row?.querySelector('[onclick="toggleHomepageChat()"]');
+    if(!watchParty)return;
     let button=row.querySelector('#blogTerminalButton');
-    if(!button){button=B.el('button','blog','terminal-button theme-body text-xs');button.id='blogTerminalButton';button.type='button';button.setAttribute('aria-controls','blogWindow');row.append(button);}
+    if(!button){button=B.el('button','blog','terminal-button theme-body text-xs');button.id='blogTerminalButton';button.type='button';button.setAttribute('aria-controls','blogWindow');}
+    if(button.nextElementSibling!==watchParty)row.insertBefore(button,watchParty);
     button.hidden=!enabled;
   }
   function availability(value){
