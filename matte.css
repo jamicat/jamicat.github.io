@@ -31,11 +31,7 @@ html.theme-halloween {
   --desktop-accent: #e1e2e9;
   --desktop-accent2: #b5bac8;
   --desktop-pattern: #2c3039;
-  --desktop-tile-size: 56px 56px;
-  --desktop-tile:
-    linear-gradient(45deg, transparent 49.2%, var(--desktop-pattern) 49.5% 50.5%, transparent 50.8%),
-    linear-gradient(-45deg, transparent 49.2%, var(--desktop-pattern) 49.5% 50.5%, transparent 50.8%),
-    conic-gradient(from 45deg at 50% 50%, #20232a 0 25%, #252831 25% 50%, #20232a 50% 75%, #252831 75%);
+  --desktop-tile: none;
   --desktop-dog-bg: #d0d3dd;
   --desktop-dog-ink: #30323a;
 }
@@ -62,14 +58,14 @@ html.theme-default {
     radial-gradient(circle 1px at 2px 2px, #526958 90%, transparent 100%),
     conic-gradient(from 90deg at 50% 50%, rgba(100,137,95,.15) 0 25%, rgba(0,0,0,.06) 25% 50%, rgba(100,137,95,.15) 50% 75%, rgba(0,0,0,.06) 75%);
 }
-html[data-site-background="theme"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout),
-html.theme-halloween[data-site-background="diamonds"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
+html[data-site-background="theme"]:not(.theme-halloween) :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) {
   background-color: var(--desktop-bg, #0d1421);
   background-image: var(--desktop-tile, none);
   background-size: var(--desktop-tile-size, 34px 34px);
 }
 html[data-site-background="stars"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #0d1421; }
-html[data-site-background="blank"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #15171c; }
+html[data-site-background="blank"] :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout),
+html.theme-halloween :is(#bgndVideo,#siteVideoWallpaper):not(.is-video-playing,.is-video-popout) { background: #15171c; }
 html:not([data-site-background="stars"]) #jamiStarfield,
 body.video-backdrop-active #jamiStarfield { display: none !important; }
 
@@ -98,10 +94,8 @@ body.video-backdrop-active #jamiStarfield { display: none !important; }
   cursor: pointer;
 }
 #siteBackgroundSelector button[hidden] { display: none !important; }
-html.mobile-site.theme-halloween body #siteBackgroundSelector {
-  flex-wrap: wrap;
-  justify-content: flex-start;
-}
+html.theme-halloween body #siteBackgroundSelector,
+#siteBackgroundSelector[hidden] { display: none !important; }
 #siteBackgroundSelector button[aria-pressed="true"] {
   background: var(--desktop-header, #485367);
   color: var(--desktop-ink, #fff);
