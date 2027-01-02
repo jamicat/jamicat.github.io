@@ -4447,68 +4447,6 @@ const localPlaylistVolume = document.getElementById("localPlaylistVolume");
 const localPlaylistNoteThumb = document.getElementById("localPlaylistNoteThumb");
 const localPlaylistCat = document.getElementById("localPlaylistCat");
 const localPlaylistNotes = document.getElementById("localPlaylistNotes");
-const localPlaylistCatTrack = document.getElementById("localPlaylistCatTrack");
-const localPlaylistPixelCat = document.getElementById("localPlaylistPixelCat");
-let localPlaylistPixelFrame = 0;
-let localPlaylistPixelLastTick = 0;
-let localPlaylistPixelFrameTime = 0;
-let localPlaylistPixelAnimation = 0;
-let localPlaylistPixelSource = "";
-let localPlaylistPixelWasPlaying = false;
-function updateLocalPlaylistPixelFrame(playing) {
-  if (!localPlaylistPixelCat) return;
-  const source = playing ? "ginger-jump.png" : "ginger-idle.png";
-  if (localPlaylistPixelSource !== source) {
-    localPlaylistPixelSource = source;
-    localPlaylistPixelCat.style.backgroundImage = `url("${source}")`;
-  }
-  localPlaylistPixelCat.style.backgroundPosition = `${-18 * localPlaylistPixelFrame}px -36px`;
-  localPlaylistPixelCat.style.transform = "translateX(0px)";
-}
-function stopLocalPlaylistPixelMotion() {
-  if (localPlaylistPixelAnimation) cancelAnimationFrame(localPlaylistPixelAnimation);
-  localPlaylistPixelAnimation = 0;
-  localPlaylistPixelLastTick = 0;
-}
-function localPlaylistPixelMotionTick(now) {
-  localPlaylistPixelAnimation = 0;
-  if (!localPlaylistPixelCat || !localPlaylistWindow || localPlaylistWindow.hidden || localPlaylistWindow.classList.contains("is-minimized") || document.hidden || playbackMode !== "normal" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    stopLocalPlaylistPixelMotion();
-    updateLocalPlaylistPixelFrame(false);
-    return;
-  }
-  if (!localPlaylistPixelLastTick) localPlaylistPixelLastTick = now;
-  const dt = Math.min(80, now - localPlaylistPixelLastTick);
-  localPlaylistPixelLastTick = now;
-  const playing = Boolean(isPlaying);
-  if (playing !== localPlaylistPixelWasPlaying) {
-    localPlaylistPixelWasPlaying = playing;
-    localPlaylistPixelFrame = 0;
-    localPlaylistPixelFrameTime = 0;
-  }
-  localPlaylistPixelFrameTime += dt;
-  const duration = playing ? 135 : 420;
-  if (localPlaylistPixelFrameTime >= duration) {
-    localPlaylistPixelFrame = (localPlaylistPixelFrame + Math.floor(localPlaylistPixelFrameTime / duration)) % 6;
-    localPlaylistPixelFrameTime %= duration;
-  }
-  updateLocalPlaylistPixelFrame(playing);
-  localPlaylistPixelAnimation = requestAnimationFrame(localPlaylistPixelMotionTick);
-}
-function syncLocalPlaylistPixelCat() {
-  if (!localPlaylistPixelCat || !localPlaylistCatTrack) return;
-  const visible = playbackMode === "normal" && localPlaylistWindow && !localPlaylistWindow.hidden && !localPlaylistWindow.classList.contains("is-minimized") && !document.hidden;
-  if (!visible || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    stopLocalPlaylistPixelMotion();
-    localPlaylistPixelFrame = 0;
-    localPlaylistPixelWasPlaying = false;
-    updateLocalPlaylistPixelFrame(false);
-  } else if (!localPlaylistPixelAnimation) {
-    localPlaylistPixelLastTick = 0;
-    localPlaylistPixelAnimation = requestAnimationFrame(localPlaylistPixelMotionTick);
-  }
-}
-
 const localPlaylistMusicNotes = ["", "♪", "♫", "♬", "♩", "♪", "♬", ""];
 const localPlaylistFaces = ["≽ᖰ^-⩊-^ᖳ≼", "≽ᖰ^-o-^ᖳ≼", "≽ᖰ^-O-^ᖳ≼", "≽ᖰ^˘⩊˘^ᖳ≼", "≽ᖰ^>⩊<^ᖳ≼", "≽ᖰ^ᵔoᵔ^ᖳ≼", "≽ᖰ^ᵔOᵔ^ᖳ≼"];
 const localPlaylistIdleFaces = ["≽ᖰ^-⩊-^ᖳ≼", "≽ᖰ^-ᴗ-^ᖳ≼", "≽ᖰ^-ω-^ᖳ≼", "≽ᖰ^-ᵕ-^ᖳ≼"];
@@ -4604,7 +4542,6 @@ function updateLocalPlaylistHoverTip(event) {
 }
 
 function updateLocalPlaylistCat() {
-  syncLocalPlaylistPixelCat();
   if (!localPlaylistCat) return;
   const visible = !localPlaylistWindow?.hidden && !document.hidden;
   const singing = isPlaying && playbackMode === "normal" && visible;
@@ -4783,7 +4720,6 @@ function showList() {
   if (!localPlaylistWindow || playbackMode !== "normal") return;
   if (!localPlaylistWindow.hidden) {
     localPlaylistWindow.hidden = true;
-    stopLocalPlaylistPixelMotion();
     localPlaylistWasOpenBeforeParty = false;
     return;
   }
@@ -4792,7 +4728,6 @@ function showList() {
   document.getElementById("localPlaylistMinimize").setAttribute("aria-label", "minimize playlist");
   if (localPlaylistVolume && volumeSlider) localPlaylistVolume.value = volumeSlider.value;
   updateLocalPlaylistWindow();
-  syncLocalPlaylistPixelCat();
 }
 
 function localPlaylistPreviousVideo() {
@@ -4818,12 +4753,8 @@ if (localPlaylistWindow) {
     });
   }
   window.setInterval(updateLocalPlaylistCat, 1800);
-  document.addEventListener("visibilitychange", syncLocalPlaylistPixelCat);
-  window.addEventListener("resize", syncLocalPlaylistPixelCat);
-  syncLocalPlaylistPixelCat();
   document.getElementById("localPlaylistMinimize").addEventListener("click", () => {
     const collapsed = localPlaylistWindow.classList.toggle("is-minimized");
-    syncLocalPlaylistPixelCat();
     document.getElementById("localPlaylistMinimize").setAttribute("aria-label", collapsed ? "restore playlist" : "minimize playlist");
   });
   document.getElementById("localPlaylistPlay").addEventListener("click", () => {
@@ -4921,7 +4852,7 @@ if (localPlaylistWindow) {
     renderLocalPlaylistSeek(ratio, targetTime);
     seekYouTubePrecisely(targetTime);
   });
-  window.addEventListener("site-player-state", () => { updateLocalPlaylistWindow(); syncLocalPlaylistPixelCat(); });
+  window.addEventListener("site-player-state", () => { updateLocalPlaylistWindow(); });
   if (window.interact) {
     interact("#localPlaylistWindow").draggable({
       allowFrom: ".local-playlist-header",
