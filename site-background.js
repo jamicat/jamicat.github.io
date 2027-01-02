@@ -132,11 +132,95 @@
 
 (() => {
   const root = document.documentElement;
-  const pastel = ['#efbed0','#d2bce5','#c5dce9','#c0d8bd','#e0c68a'];
   const greens = ['#718d73','#64816d','#819875','#5d8177'];
-  const sequence = [0,1,2,3,1,4,0,3,4,2,1,0,2,0,4,1];
   const surfaces = new Map();
   let frame = 0;
+  let smokeTile;
+
+  function getSmokeTile() {
+    if (smokeTile) return smokeTile;
+    const tile = document.createElement('canvas');
+    const w = 480, h = 384, tau = Math.PI * 2;
+    tile.width = w * 2;
+    tile.height = h * 2;
+    const ctx = tile.getContext('2d');
+    if (!ctx) return null;
+    ctx.scale(2, 2);
+    let seed = 951;
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    ctx.fillStyle = '#8299b4';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < w * h * .5; i++) {
+      ctx.fillStyle = random() > .5 ? 'rgba(193,213,227,.085)' : 'rgba(49,72,90,.075)';
+      ctx.fillRect(random() * w, random() * h, .5 + random(), .4 + random() * .65);
+    }
+    const colors = ['rgba(190,208,226,.58)', 'rgba(197,215,221,.45)', 'rgba(210,190,216,.46)', 'rgba(178,203,206,.47)'];
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let row = -1; row <= 4; row++) {
+      const center = row * 96 + 45;
+      const phase = row * tau / 4;
+      for (let k = -2; k <= 2; k++) {
+        ctx.beginPath();
+        for (let x = -2; x <= w + 2; x += 2) {
+          const a = x / w * tau;
+          const flow = 19 * Math.sin(a * 2 + phase) + 10 * Math.sin(a * 3 - phase) + 5 * Math.sin(a * 5 + phase);
+          const spacing = 3.4 + 1.8 * Math.sin(a + phase) + .8 * Math.cos(3 * a + phase);
+          const y = center + flow + k * spacing;
+          if (x === -2) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = colors[(row + 8) % 4];
+        ctx.lineWidth = k === 0 ? .85 : .62;
+        ctx.stroke();
+      }
+    }
+    const grains = ['#b8cddc66','#ceb4ce55','#cadbb85a'];
+    for (let i = 0; i < 35; i++) {
+      const x = random() * w, y = random() * h;
+      ctx.fillStyle = grains[Math.floor(random() * 3)];
+      ctx.fillRect(x, y, 1, 1);
+    }
+    smokeTile = tile;
+    return smokeTile;
+  }
+
+  function drawSmoke(surface, state) {
+    const width = surface.clientWidth;
+    const height = surface.clientHeight;
+    if (!width || !height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(8000000 / (width * height)));
+    if (state.pattern === 'smoke' && state.width === width && state.height === height && state.dpr === dpr) return;
+    const tile = getSmokeTile();
+    if (!tile) return;
+    const canvas = state.pattern === 'smoke' ? state.layer.querySelector('canvas') : document.createElement('canvas');
+    if (!canvas) return;
+    canvas.width = Math.max(1, Math.round(width * dpr));
+    canvas.height = Math.max(1, Math.round(height * dpr));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(dpr, dpr);
+    const pattern = ctx.createPattern(tile, 'repeat');
+    if (!pattern) return;
+    if (typeof pattern.setTransform === 'function' && typeof DOMMatrix === 'function') {
+      pattern.setTransform(new DOMMatrix().scale(.5));
+      ctx.fillStyle = pattern;
+      ctx.fillRect(0, 0, width, height);
+    } else {
+      for (let y = 0; y < height; y += 384) {
+        for (let x = 0; x < width; x += 480) ctx.drawImage(tile, x, y, 480, 384);
+      }
+    }
+    state.layer.replaceChildren(canvas);
+    state.layer.dataset.pattern = 'smoke';
+    state.pattern = 'smoke';
+    state.width = width;
+    state.height = height;
+    state.dpr = dpr;
+  }
 
   function add(fragment, x, y, color, other, angle, mark) {
     const motif = document.createElement('span');
@@ -151,12 +235,16 @@
 
   function draw() {
     frame = 0;
-    const pattern = root.classList.contains('theme-pastel') ? 'notebook' : root.classList.contains('theme-default') ? 'leaves' : '';
+    const pattern = root.classList.contains('theme-pastel') ? 'smoke' : root.classList.contains('theme-default') ? 'leaves' : '';
     if (!pattern || root.dataset.siteBackground !== 'theme') return;
-    const step = pattern === 'notebook' ? 26 : 48;
-    const dy = pattern === 'notebook' ? 26 : 46;
+    const step = 48;
+    const dy = 46;
     for (const [surface, state] of surfaces) {
       if (surface.classList.contains('is-video-playing') || surface.classList.contains('is-video-popout')) continue;
+      if (pattern === 'smoke') {
+        drawSmoke(surface, state);
+        continue;
+      }
       const cols = Math.ceil(surface.clientWidth / step) + 1;
       const rows = Math.ceil(surface.clientHeight / dy) + 1;
       if (!surface.clientWidth || !surface.clientHeight || (state.pattern === pattern && state.cols === cols && state.rows === rows)) continue;
@@ -166,19 +254,11 @@
       state.layer.dataset.pattern = pattern;
       const fragment = document.createDocumentFragment();
       for (let row = 0; row < rows; row++) {
-        for (let col = pattern === 'leaves' ? -1 : 0; col < cols; col++) {
-          if (pattern === 'notebook') {
-            if ((col + row * 3 + Math.floor(row / 2)) % 3 !== 1) continue;
-            const phase = (col + row * 5) % sequence.length;
-            const idx = sequence[phase];
-            const mark = (col + row * 2) % 3 === 1 ? 'dot' : 'sparkle';
-            add(fragment, 13 + 26 * col, 13 + 26 * row, pastel[idx], pastel[(idx + 1 + phase % 2) % pastel.length], 0, mark);
-          } else {
-            const phase = (col + row * 3 + 32) % 4;
-            const angle = (col + row + 32) % 2 === 0 ? -17 : 43;
-            const mark = (col + row + 32) % 3 === 0 ? 'filled' : 'outline';
-            add(fragment, 24 + 48 * col + (row % 2 ? 24 : 0), 23 + 46 * row, greens[phase], greens[(phase + 1) % 4], angle, mark);
-          }
+        for (let col = -1; col < cols; col++) {
+          const phase = (col + row * 3 + 32) % 4;
+          const angle = (col + row + 32) % 2 === 0 ? -17 : 43;
+          const mark = (col + row + 32) % 3 === 0 ? 'filled' : 'outline';
+          add(fragment, 24 + 48 * col + (row % 2 ? 24 : 0), 23 + 46 * row, greens[phase], greens[(phase + 1) % 4], angle, mark);
         }
       }
       state.layer.replaceChildren(fragment);
