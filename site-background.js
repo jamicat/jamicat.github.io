@@ -128,10 +128,10 @@
 
 (() => {
   const root = document.documentElement;
-  const greens = ['#718d73','#64816d','#819875','#5d8177'];
   const surfaces = new Map();
   let frame = 0;
   let smokeTile;
+  let topographyTile;
 
   function getSmokeTile() {
     if (smokeTile) return smokeTile;
@@ -184,15 +184,77 @@
     return smokeTile;
   }
 
-  function drawSmoke(surface, state) {
+  function getTopographyTile() {
+    if (topographyTile) return topographyTile;
+    const tile = document.createElement('canvas');
+    const w = 480, h = 384, tau = Math.PI * 2, step = 3;
+    tile.width = w * 2;
+    tile.height = h * 2;
+    const ctx = tile.getContext('2d');
+    if (!ctx) return null;
+    ctx.scale(2, 2);
+    let seed = 81;
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    ctx.fillStyle = '#2b3b34';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < w * h * .56; i++) {
+      ctx.fillStyle = random() > .5 ? 'rgba(143,177,146,.065)' : 'rgba(8,27,18,.12)';
+      ctx.fillRect(random() * w, random() * h, .4 + random(), .4 + random() * .6);
+    }
+    const cols = w / step + 1;
+    const rows = h / step + 1;
+    const field = new Float64Array(cols * rows);
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const a = col * step / w * tau;
+        const b = row * step / h * tau;
+        field[row * cols + col] = .72 * Math.sin(a * 2 + b) + .6 * Math.cos(b * 2 - a) + .38 * Math.sin(a * 3 - b * 2) + .18 * Math.cos(a * 4 + b * 3);
+      }
+    }
+    const levels = [-1.32,-1.08,-.84,-.60,-.36,-.12,.12,.36,.60,.84,1.08,1.32];
+    const corners = [[0,0],[step,0],[step,step],[0,step]];
+    for (let li = 0; li < levels.length; li++) {
+      const level = levels[li];
+      ctx.beginPath();
+      for (let row = 0; row < rows - 1; row++) {
+        for (let col = 0; col < cols - 1; col++) {
+          const x = col * step, y = row * step, i = row * cols + col;
+          const values = [field[i],field[i + 1],field[i + cols + 1],field[i + cols]];
+          const hits = [];
+          for (let k = 0; k < 4; k++) {
+            const next = (k + 1) % 4;
+            if ((values[k] < level) === (values[next] < level)) continue;
+            const t = (level - values[k]) / (values[next] - values[k]);
+            hits.push([x + corners[k][0] + t * (corners[next][0] - corners[k][0]), y + corners[k][1] + t * (corners[next][1] - corners[k][1])]);
+          }
+          for (let k = 0; k + 1 < hits.length; k += 2) {
+            ctx.moveTo(...hits[k]);
+            ctx.lineTo(...hits[k + 1]);
+          }
+        }
+      }
+      ctx.strokeStyle = li % 4 === 0 ? '#9aab784d' : li % 3 === 0 ? '#7ca39b4f' : '#91aa8b38';
+      ctx.lineWidth = li % 4 === 0 ? .95 : .75;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    topographyTile = tile;
+    return topographyTile;
+  }
+
+  function drawPattern(surface, state, kind) {
     const width = surface.clientWidth;
     const height = surface.clientHeight;
     if (!width || !height) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(8000000 / (width * height)));
-    if (state.pattern === 'smoke' && state.width === width && state.height === height && state.dpr === dpr) return;
-    const tile = getSmokeTile();
+    if (state.pattern === kind && state.width === width && state.height === height && state.dpr === dpr) return;
+    const tile = kind === 'smoke' ? getSmokeTile() : getTopographyTile();
     if (!tile) return;
-    const canvas = state.pattern === 'smoke' ? state.layer.querySelector('canvas') : document.createElement('canvas');
+    const canvas = state.layer.querySelector('canvas') || document.createElement('canvas');
     if (!canvas) return;
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
@@ -211,53 +273,20 @@
       }
     }
     state.layer.replaceChildren(canvas);
-    state.layer.dataset.pattern = 'smoke';
-    state.pattern = 'smoke';
+    state.layer.dataset.pattern = kind;
+    state.pattern = kind;
     state.width = width;
     state.height = height;
     state.dpr = dpr;
   }
 
-  function add(fragment, x, y, color, other, angle, mark) {
-    const motif = document.createElement('span');
-    motif.dataset.mark = mark;
-    motif.style.left = x + 'px';
-    motif.style.top = y + 'px';
-    motif.style.setProperty('--pattern-ink', color);
-    motif.style.setProperty('--pattern-other', other);
-    motif.style.setProperty('--pattern-angle', angle + 'deg');
-    fragment.appendChild(motif);
-  }
-
   function draw() {
     frame = 0;
-    const pattern = root.classList.contains('theme-pastel') ? 'smoke' : root.classList.contains('theme-default') ? 'leaves' : '';
+    const pattern = root.classList.contains('theme-pastel') ? 'smoke' : root.classList.contains('theme-default') ? 'topography' : '';
     if (!pattern || root.dataset.siteBackground !== 'theme') return;
-    const step = 48;
-    const dy = 46;
     for (const [surface, state] of surfaces) {
       if (surface.classList.contains('is-video-playing') || surface.classList.contains('is-video-popout')) continue;
-      if (pattern === 'smoke') {
-        drawSmoke(surface, state);
-        continue;
-      }
-      const cols = Math.ceil(surface.clientWidth / step) + 1;
-      const rows = Math.ceil(surface.clientHeight / dy) + 1;
-      if (!surface.clientWidth || !surface.clientHeight || (state.pattern === pattern && state.cols === cols && state.rows === rows)) continue;
-      state.pattern = pattern;
-      state.cols = cols;
-      state.rows = rows;
-      state.layer.dataset.pattern = pattern;
-      const fragment = document.createDocumentFragment();
-      for (let row = 0; row < rows; row++) {
-        for (let col = -1; col < cols; col++) {
-          const phase = (col + row * 3 + 32) % 4;
-          const angle = (col + row + 32) % 2 === 0 ? -17 : 43;
-          const mark = (col + row + 32) % 3 === 0 ? 'filled' : 'outline';
-          add(fragment, 24 + 48 * col + (row % 2 ? 24 : 0), 23 + 46 * row, greens[phase], greens[(phase + 1) % 4], angle, mark);
-        }
-      }
-      state.layer.replaceChildren(fragment);
+      drawPattern(surface, state, pattern);
     }
   }
 
@@ -276,7 +305,7 @@
         layer.className = 'site-theme-wallpaper-pattern';
         layer.setAttribute('aria-hidden', 'true');
         surface.prepend(layer);
-        surfaces.set(surface, { layer, cols: 0, rows: 0, pattern: '' });
+        surfaces.set(surface, { layer, pattern: '' });
         resize?.observe(surface);
         changes.observe(surface, { attributes: true, attributeFilter: ['class'] });
       }
